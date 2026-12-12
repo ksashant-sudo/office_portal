@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय, बल्लारपूर विधानसभा क्षेत्र, जि. चंद्रपूर</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Pie Charts and Bar Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Saffron-White-Green Tricolor Top Border */
+        .tricolor-border {
+            height: 6px;
+            background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #138808 66.66%, #138808 100%);
+        }
+        .saffron-gradient {
+            background: linear-gradient(135deg, #FF7722 0%, #FF9933 100%);
+        }
+        .green-gradient {
+            background: linear-gradient(135deg, #0E6B06 0%, #138808 100%);
+        }
+        .nav-item.active {
+            background-color: #FFF3E6;
+            color: #EA580C;
+            border-right: 4px solid #FF7722;
+            font-weight: 700;
+        }
+        .subtab-btn.active {
+            background-color: #FF7722;
+            color: #ffffff;
+            border-color: #FF7722;
+            box-shadow: 0 4px 6px -1px rgba(255, 119, 34, 0.25);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Top Tricolor Accent Bar -->
+    <div class="tricolor-border w-full sticky top-0 z-50"></div>
+
+    <!-- Main Sticky Header -->
+    <header class="bg-white shadow-sm border-b border-orange-100 sticky top-[6px] z-40">
+        <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            <!-- Left: Mobile Sidebar Toggle + Logo + Office Title -->
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" onclick="toggleSidebar()" aria-label="मेनू उघडा" class="lg:hidden p-2.5 rounded-xl text-orange-600 hover:bg-orange-50 focus:outline-none border border-orange-200">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl saffron-gradient flex items-center justify-center text-white shadow-md shrink-0">
+                    <i class="fas fa-landmark text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base md:text-lg lg:text-xl font-extrabold text-slate-900 leading-tight">
+                        मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय, बल्लारपूर विधानसभा क्षेत्र, जि. चंद्रपूर
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-semibold text-orange-600 flex items-center gap-1.5 mt-0.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-green-600"></span>
+                        ई-ऑफिस व्यवस्थापन व जनसंपर्क समन्वय प्रणाली (E-Office Portal)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Constituency Badges + Notification Bell + Quick PA Desk -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <span class="hidden xl:inline-flex items-center px-3 py-1.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200 text-xs font-bold">
+                    बल्लारपूर • मुल • पोंभुर्णा
+                </span>
+                <span class="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 text-green-800 border border-green-200 text-xs font-bold">
+                    <i class="fas fa-circle text-[8px] text-green-600 animate-pulse"></i> कार्यरत
+                </span>
+
+                <!-- Urgent Notification Bell Dropdown Wrapper -->
+                <div class="relative" id="notificationWrapper">
+                    <button id="notifBellBtn" onclick="toggleUrgentDropdown(event)" title="अतितातडीच्या बाबी (Urgently Important)" class="relative p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition focus:outline-none">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span id="urgentBadgeCount" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-sm border-2 border-white">
+                            ३
+                        </span>
+                    </button>
+
+                    <!-- Dropdown Panel for Urgently Important Matters -->
+                    <div id="urgentDropdownPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-red-200 z-50 overflow-hidden">
+                        <div class="bg-gradient-to-r from-red-600 to-orange-600 px-4 py-3 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-exclamation-triangle animate-bounce"></i>
+                                <span class="font-bold text-xs sm:text-sm">अतितातडीच्या बाबी (Urgently Important)</span>
+                            </div>
+                            <span id="urgentHeaderPill" class="bg-white/20 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                                ३ प्रलंबित
+                            </span>
+                        </div>
+                        <div id="urgentItemsContainer" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                        <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">तातडीच्या कार्यवाहीसाठी प्राधान्य</span>
+                            <button onclick="switchMainTab('nivedan'); closeUrgentDropdown();" class="font-bold text-orange-600 hover:underline">
+                                सर्व प्रकरणे पहा →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PA Desk Quick Button -->
+                <button onclick="switchMainTab('pa_duties')" class="hidden md:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition">
+                    <i class="fas fa-users-cog text-orange-400"></i>
+                    <span>PA कक्ष</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout Container -->
+    <div class="flex flex-1 relative">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+        <!-- Left Sidebar Navigation (9 Sections) -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between shadow-xl lg:shadow-none pt-16 lg:pt-0 shrink-0">
+            <div class="overflow-y-auto flex-1 py-4">
+                <!-- Constituency Info Card -->
+                <div class="mx-4 mb-4 p-3.5 rounded-xl bg-gradient-to-br from-orange-50 via-white to-green-50 border border-orange-200/80">
+                    <p class="text-[11px] font-extrabold text-orange-700 uppercase tracking-wider">जनसेवा हीच ईश्वरसेवा</p>
+                    <p class="text-xs font-extrabold text-slate-900 mt-1">मा. श्री. सुधीर भाऊ मुनगंटीवार</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">बल्लारपूर विधानसभा क्षेत्र, जि. चंद्रपूर</p>
+                </div>
+
+                <div class="px-4 mb-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">मुख्य विभाग (९ विभाग)</span>
+                </div>
+
+                <nav class="space-y-1 px-2" id="mainNav">
+                    <!-- 1. Dashboard -->
+                    <button onclick="switchMainTab('dashboard')" data-tab="dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <i class="fas fa-home w-5 text-center text-orange-600"></i>
+                        <span>मुखपृष्ठ (Dashboard)</span>
+                    </button>
+
+                    <!-- 2. Nivedan -->
+                    <button onclick="switchMainTab('nivedan')" data-tab="nivedan" class="nav-item w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-file-signature w-5 text-center text-orange-600"></i>
+                            <span>निवेदन (Petitions)</span>
+                        </div>
+                        <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2 py-0.5 rounded-full" id="navNivedanBadge">१२४</span>
+                    </button>
+
+                    <!-- 3. 354 Vikaskame -->
+                    <button onclick="switchMainTab('vikaskame')" data-tab="vikaskame" class="nav-item w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-hard-hat w-5 text-center text-green-700"></i>
+                            <span>३५४ विकासकामे</span>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">३५४</span>
+                    </button>
+
+                    <!-- 4. Swiya Sahayyak Nihay Jababdari -->
+                    <button onclick="switchMainTab('pa_duties')" data-tab="pa_duties" class="nav-item w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-users-cog w-5 text-center text-orange-600 shrink-0"></i>
+                            <span class="leading-snug">स्वीय सहाय्यक निहाय जबाबदारी व कामकाजाचा तपशील</span>
+                        </div>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full shrink-0">१२</span>
+                    </button>
+
+                    <!-- 5. Dileli Ashwasane -->
+                    <button onclick="switchMainTab('ashwasane')" data-tab="ashwasane" class="nav-item w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-handshake w-5 text-center text-green-700"></i>
+                            <span>दिलेली आश्वासने</span>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">४८</span>
+                    </button>
+
+                    <!-- 6. Daure -->
+                    <button onclick="switchMainTab('daure')" data-tab="daure" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <i class="fas fa-route w-5 text-center text-orange-600"></i>
+                        <span>दौरे व क्षेत्रभेटी</span>
+                    </button>
+
+                    <!-- 7. Batmi / Meetings -->
+                    <button onclick="switchMainTab('meetings')" data-tab="meetings" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <i class="fas fa-newspaper w-5 text-center text-green-700"></i>
+                        <span>बातमी / बैठका</span>
+                    </button>
+
+                    <!-- 8. Birthday Wishes -->
+                    <button onclick="switchMainTab('birthdays')" data-tab="birthdays" class="nav-item w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-birthday-cake w-5 text-center text-pink-600"></i>
+                            <span>वाढदिवसाच्या शुभेच्छा</span>
+                        </div>
+                        <span class="bg-pink-100 text-pink-700 text-xs font-bold px-2 py-0.5 rounded-full">६</span>
+                    </button>
+
+                    <!-- 9. PA Handover -->
+                    <button onclick="switchMainTab('pa_handover')" data-tab="pa_handover" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-slate-700 hover:bg-orange-50/70 transition text-left">
+                        <i class="fas fa-exchange-alt w-5 text-center text-green-700"></i>
+                        <span>PA Handover विनंती</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Privacy Footer -->
+            <div class="p-4 border-t border-slate-200 bg-slate-50">
+                <div class="flex items-center gap-2 text-xs text-slate-600 font-medium">
+                    <i class="fas fa-user-secret text-green-700"></i>
+                    <span>गोपनीयता: केवळ आद्याक्षरे व संकेतांक</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden max-w-full">
+
+            <!-- Toast Notification Box (No alert() used) -->
+            <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+                <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl border-l-4 border-orange-500 flex items-center gap-3 max-w-sm">
+                    <i class="fas fa-check-circle text-green-400 text-lg"></i>
+                    <p id="toastMessage" class="text-sm font-medium"></p>
+                </div>
+            </div>
+
+            <!-- ==================== 1. DASHBOARD (मुखपृष्ठ) ==================== -->
+            <section id="tab-dashboard" class="tab-section space-y-6">
+                <!-- Hero Welcome Card -->
+                <div class="rounded-2xl bg-gradient-to-r from-orange-600 via-amber-600 to-green-700 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
+                    <div class="relative z-10 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full border border-white/30">
+                                बल्लारपूर विधानसभा क्षेत्र, जि. चंद्रपूर
+                            </span>
+                            <span class="bg-red-600/90 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                <i class="fas fa-bell mr-1"></i> <span id="heroUrgentCount">३</span> अतितातडीच्या बाबी प्रलंबित
+                            </span>
+                        </div>
+                        <h2 class="text-xl sm:text-3xl font-extrabold leading-snug">
+                            मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय
+                        </h2>
+                        <p class="text-orange-50 text-xs sm:text-base mt-2">
+                            नागरिकांचे निवेदन, ३५४ विकासकामे, स्वीय सहाय्यक निहाय जबाबदारी व दैनंदिन जनसंपर्क कामांचा एकत्रित ई-ऑफिस डॅशबोर्ड.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mt-5">
+                            <button onclick="switchMainTab('nivedan'); switchNivedanSubtab('list')" class="bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                                <i class="fas fa-file-signature"></i> निवेदन नोंदणी व यादी
+                            </button>
+                            <button onclick="switchMainTab('vikaskame'); switchVikaskameSubtab('list')" class="bg-green-800 hover:bg-green-900 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                                <i class="fas fa-hard-hat"></i> ३५४ विकासकामे पहा
+                            </button>
+                            <button onclick="switchMainTab('pa_duties')" class="bg-slate-900/40 hover:bg-slate-900/60 text-white border border-white/30 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                                <i class="fas fa-users-cog"></i> स्वीय सहाय्यक जबाबदारी
+                            </button>
+                        </div>
+                    </div>
+                    <i class="fas fa-landmark text-white/10 text-9xl absolute -right-4 -bottom-6 pointer-events-none"></i>
+                </div>
+
+                <!-- Summary Metrics Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="switchMainTab('nivedan')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition border-t-4 border-t-orange-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-bold text-slate-500">एकूण प्राप्त निवेदने</p>
+                                <h3 class="text-3xl font-extrabold text-slate-900 mt-1">१२४</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-green-700 font-semibold mt-3">
+                            <i class="fas fa-check-circle"></i> ८६ निकाली | ३८ प्रलंबित
+                        </p>
+                    </div>
+
+                    <div onclick="switchMainTab('vikaskame')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition border-t-4 border-t-green-600">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-bold text-slate-500">मंजूर विकासकामे</p>
+                                <h3 class="text-3xl font-extrabold text-slate-900 mt-1">३५४</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-green-50 text-green-700 flex items-center justify-center text-lg">
+                                <i class="fas fa-road"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-green-700 font-semibold mt-3">
+                            <i class="fas fa-arrow-up"></i> २४८ पूर्ण | १०६ प्रगतीपथावर
+                        </p>
+                    </div>
+
+                    <div onclick="switchMainTab('pa_duties')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition border-t-4 border-t-amber-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-bold text-slate-500">कार्यरत स्वीय सहाय्यक</p>
+                                <h3 class="text-3xl font-extrabold text-slate-900 mt-1">१२ PA</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-amber-700 font-semibold mt-3">
+                            तालुका व विभागनिहाय कार्यविभागणी
+                        </p>
+                    </div>
+
+                    <div onclick="switchMainTab('ashwasane')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition border-t-4 border-t-blue-600">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-bold text-slate-500">दिलेली आश्वासने</p>
+                                <h3 class="text-3xl font-extrabold text-slate-900 mt-1">४८</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-blue-700 font-semibold mt-3">
+                            ३९ पूर्णत्वास | ९ पाठपुरावा सुरू
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Privacy Notice -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-orange-200 shadow-sm flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">गोपनीयता व सांकेतांक नियम (Privacy Protocol)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            पोर्टलवर कोणाचीही पूर्ण नावे न ठेवता केवळ आद्याक्षरे व सांकेतांक (उदा. <span class="font-bold text-orange-700">PA-01 (श्री. स. ख.)</span>, <span class="font-bold text-slate-800">श्री. अ. म. कु.</span>, <span class="font-bold text-blue-700">श्री. सं. वा.</span>) वापरले आहेत. वरील बेल आयकॉनवरून (🔔) <strong>अतितातडीच्या बाबी</strong> त्वरित तपासता येतात.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Two Column Recent Updates -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fas fa-clock text-orange-600"></i> अलीकडील महत्त्वाची निवेदने
+                            </h3>
+                            <button onclick="switchMainTab('nivedan')" class="text-xs font-bold text-orange-600 hover:underline">सर्व पहा →</button>
+                        </div>
+                        <div class="space-y-3" id="dashboardRecentNivedan"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fas fa-exclamation-circle text-red-600"></i> आजच्या अतितातडीच्या बाबी (Urgent)
+                            </h3>
+                            <button onclick="toggleUrgentDropdown(event)" class="text-xs font-bold text-red-600 hover:underline">बेल पॅनल उघडा →</button>
+                        </div>
+                        <div class="space-y-3" id="dashboardUrgentSummary"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 2. NIVEDAN (निवेदन) WITH 2 SUBTABS ==================== -->
+            <section id="tab-nivedan" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-file-signature text-orange-600"></i>
+                            <span>निवेदन व्यवस्थापन (Petitions)</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">निवेदन नोंदणी, जबाबदार PA नेमणूक, शोध सुविधा आणि सांख्यिकीय आलेख</p>
+                    </div>
+
+                    <!-- 2 Subtabs -->
+                    <div class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                        <button id="nivedan-subbtn-list" onclick="switchNivedanSubtab('list')" class="subtab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-700">
+                            <i class="fas fa-list-ul"></i>
+                            <span>निवेदन यादी / नोंदणी</span>
+                        </button>
+                        <button id="nivedan-subbtn-charts" onclick="switchNivedanSubtab('charts')" class="subtab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-700 hover:bg-white">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>निवेदन आलेख व पाई चार्ट</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subtab 1: Nivedan List & Registration -->
+                <div id="nivedan-subtab-list" class="space-y-6">
+                    <!-- Registration Form -->
+                    <div class="bg-white p-5 rounded-2xl border border-orange-200 shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-xs"><i class="fas fa-plus"></i></span>
+                            नवीन निवेदन नोंदवा (केवळ आद्याक्षरे वापरा)
+                        </h3>
+                        <form id="nivedanForm" onsubmit="addNivedan(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">अर्जदार आद्याक्षर *</label>
+                                <input type="text" id="nivName" required placeholder="उदा. श्री. रा. रा. पा." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">गाव / क्षेत्र *</label>
+                                <select id="nivArea" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+                                    <option value="बल्लारपूर शहर">बल्लारपूर शहर</option>
+                                    <option value="मुल तालुका">मुल तालुका</option>
+                                    <option value="पोंभुर्णा">पोंभुर्णा</option>
+                                    <option value="चंद्रपूर ग्रामीण">चंद्रपूर ग्रामीण</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">विभाग *</label>
+                                <select id="nivDept" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+                                    <option value="पाणीपुरवठा">पाणीपुरवठा</option>
+                                    <option value="रस्ते व बांधकाम">रस्ते व बांधकाम</option>
+                                    <option value="वैद्यकीय (CMRF)">वैद्यकीय (CMRF)</option>
+                                    <option value="महसूल व शेती">महसूल व शेती</option>
+                                    <option value="विद्युत विभाग">विद्युत विभाग</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">जबाबदार PA *</label>
+                                <select id="nivPa" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+                                    <option value="PA-01 (श्री. स. ख.)">PA-01 (श्री. स. ख.)</option>
+                                    <option value="PA-02 (श्री. रा. सु.)">PA-02 (श्री. रा. सु.)</option>
+                                    <option value="PA-03 (श्री. प्र. ठा.)">PA-03 (श्री. प्र. ठा.)</option>
+                                    <option value="PA-04 (श्री. वि. दे.)">PA-04 (श्री. वि. दे.)</option>
+                                    <option value="PA-05 (श्री. नि. को.)">PA-05 (श्री. नि. को.)</option>
+                                    <option value="PA-06 (श्री. अ. ब.)">PA-06 (श्री. अ. ब.)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">निवेदनाचा विषय *</label>
+                                <input type="text" id="nivSubject" required placeholder="थोडक्यात विषय..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500">
+                            </div>
+                            <div class="flex items-end">
+                                <button type="submit" class="w-full saffron-gradient text-white font-bold py-2 px-4 rounded-xl text-sm shadow-sm hover:opacity-95 transition">
+                                    <i class="fas fa-save mr-1"></i> नोंदणी करा
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Filters & Table -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button onclick="filterNivedan('ALL')" class="niv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white">सर्व</button>
+                                <button onclick="filterNivedan('निकाली')" class="niv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">निकाली</button>
+                                <button onclick="filterNivedan('प्रगतीपथावर')" class="niv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">प्रगतीपथावर</button>
+                                <button onclick="filterNivedan('प्रलंबित')" class="niv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">प्रलंबित</button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="nivPaFilter" onchange="renderNivedanTable()" class="px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">सर्व जबाबदार PA</option>
+                                    <option value="PA-01">PA-01 (श्री. स. ख.)</option>
+                                    <option value="PA-02">PA-02 (श्री. रा. सु.)</option>
+                                    <option value="PA-03">PA-03 (श्री. प्र. ठा.)</option>
+                                    <option value="PA-04">PA-04 (श्री. वि. दे.)</option>
+                                    <option value="PA-05">PA-05 (श्री. नि. को.)</option>
+                                    <option value="PA-06">PA-06 (श्री. अ. ब.)</option>
+                                </select>
+                                <div class="relative w-full sm:w-60">
+                                    <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                                    <input type="text" id="nivSearchInput" onkeyup="renderNivedanTable()" placeholder="अर्जदार, गाव, विषय किंवा PA शोधा..." class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
+                                        <th class="py-3.5 px-4">आवक क्र.</th>
+                                        <th class="py-3.5 px-4">दिनांक</th>
+                                        <th class="py-3.5 px-4">अर्जदार (संकेतांक)</th>
+                                        <th class="py-3.5 px-4">गाव / क्षेत्र</th>
+                                        <th class="py-3.5 px-4">विभाग</th>
+                                        <th class="py-3.5 px-4">निवेदनाचा विषय</th>
+                                        <th class="py-3.5 px-4 bg-orange-50 text-orange-900">जबाबदार PA</th>
+                                        <th class="py-3.5 px-4">सद्यस्थिती</th>
+                                        <th class="py-3.5 px-4 text-center">कृती</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="nivedanTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab 2: Nivedan Charts -->
+                <div id="nivedan-subtab-charts" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-orange-600"></i> निवेदन सद्यस्थिती पाई चार्ट (Pie Chart)
+                        </h3>
+                        <div class="relative w-full h-72 sm:h-80 flex items-center justify-center">
+                            <canvas id="nivedanStatusPieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-chart-bar text-green-700"></i> विभागनिहाय प्राप्त निवेदने आलेख (Bar Graph)
+                        </h3>
+                        <div class="relative w-full h-72 sm:h-80">
+                            <canvas id="nivedanDeptBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. 354 VIKASKAME (३५४ विकासकामे) WITH 2 SUBTABS ==================== -->
+            <section id="tab-vikaskame" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-hard-hat text-green-700"></i>
+                            <span>३५४ विकासकामे व्यवस्थापन व विश्लेषण</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">गावनिहाय प्रमुख कार्यकर्ते, जबाबदार PA, निधी विनियोग व सांख्यिकीय आलेख</p>
+                    </div>
+
+                    <!-- 2 Subtabs -->
+                    <div class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                        <button id="vikaskame-subbtn-list" onclick="switchVikaskameSubtab('list')" class="subtab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-700">
+                            <i class="fas fa-tasks"></i>
+                            <span>विकासकामे यादी व तपशील</span>
+                        </button>
+                        <button id="vikaskame-subbtn-charts" onclick="switchVikaskameSubtab('charts')" class="subtab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-700 hover:bg-white">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>विकासकामे आलेख व पाई चार्ट</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subtab 1: Vikaskame List -->
+                <div id="vikaskame-subtab-list" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-l-orange-500 border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-slate-500">एकूण मंजूर कामे</p>
+                            <p class="text-2xl font-extrabold text-slate-900 mt-1">३५४ कामे</p>
+                            <p class="text-xs text-orange-600 font-semibold mt-1">एकूण निधी: ₹ १८५.४० कोटी</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-l-green-600 border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-slate-500">पूर्ण झालेली कामे</p>
+                            <p class="text-2xl font-extrabold text-green-700 mt-1">२४८ कामे (७०%)</p>
+                            <p class="text-xs text-slate-500 mt-1">लोकार्पण व वापरात</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-l-blue-600 border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-slate-500">प्रगतीपथावर / निविदा स्तर</p>
+                            <p class="text-2xl font-extrabold text-blue-700 mt-1">१०६ कामे (३०%)</p>
+                            <p class="text-xs text-slate-500 mt-1">कामे वेगाने सुरू</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <h3 class="font-bold text-slate-800 text-sm">विकासकामे यादी (गावनिहाय प्रमुख कार्यकर्ता व जबाबदार PA सह)</h3>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="relative w-full sm:w-56">
+                                    <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                                    <input type="text" id="vikasSearchInput" onkeyup="renderVikaskameTable()" placeholder="गाव, कार्यकर्ता किंवा PA शोधा..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-green-600">
+                                </div>
+                                <select id="vikasPaFilter" onchange="renderVikaskameTable()" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">सर्व जबाबदार PA</option>
+                                    <option value="PA-01">PA-01 (श्री. स. ख.)</option>
+                                    <option value="PA-02">PA-02 (श्री. रा. सु.)</option>
+                                    <option value="PA-03">PA-03 (श्री. प्र. ठा.)</option>
+                                    <option value="PA-05">PA-05 (श्री. नि. को.)</option>
+                                    <option value="PA-06">PA-06 (श्री. अ. ब.)</option>
+                                </select>
+                                <select id="vikasAreaFilter" onchange="renderVikaskameTable()" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">सर्व क्षेत्र</option>
+                                    <option value="बल्लारपूर">बल्लारपूर तालुका</option>
+                                    <option value="मुल">मुल तालुका</option>
+                                    <option value="पोंभुर्णा">पोंभुर्णा तालुका</option>
+                                    <option value="चंद्रपूर ग्रामीण">चंद्रपूर ग्रामीण</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
+                                        <th class="py-3.5 px-4">काम क्र.</th>
+                                        <th class="py-3.5 px-4">विकासकामाचे नाव</th>
+                                        <th class="py-3.5 px-4">गाव / तालुका</th>
+                                        <th class="py-3.5 px-4 bg-blue-50 text-blue-900">गावनिहाय प्रमुख कार्यकर्ता</th>
+                                        <th class="py-3.5 px-4 bg-orange-50 text-orange-900">जबाबदार PA</th>
+                                        <th class="py-3.5 px-4">मंजूर रक्कम</th>
+                                        <th class="py-3.5 px-4">प्रगती</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vikaskameTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab 2: Vikaskame Charts -->
+                <div id="vikaskame-subtab-charts" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-green-700"></i> ३५४ विकासकामे प्रगती स्थिती (Doughnut Chart)
+                        </h3>
+                        <div class="relative w-full h-72 sm:h-80 flex items-center justify-center">
+                            <canvas id="vikasStatusPieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-chart-bar text-orange-600"></i> क्षेत्रनिहाय विकासकामे संख्या व निधी (Bar Graph)
+                        </h3>
+                        <div class="relative w-full h-72 sm:h-80">
+                            <canvas id="vikasTalukaBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 4. SWIYA SAHAYYAK NIHAY JABABDARI ==================== -->
+            <section id="tab-pa_duties" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-users-cog text-orange-600"></i>
+                            <span>स्वीय सहाय्यक निहाय जबाबदारी व कामकाजाचा तपशील</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            सर्व १२ स्वीय सहाय्यकांचे कार्यक्षेत्र, प्रशासकीय जबाबदारी, निवेदने, विकासकामे आणि कार्यक्षमता आढावा (केवळ आद्याक्षरे व संकेतांक)
+                        </p>
+                    </div>
+                    <span class="bg-orange-100 text-orange-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-200 self-start">
+                        एकूण कार्यरत PA: १२
+                    </span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="relative w-full sm:w-80">
+                        <i class="fas fa-search absolute left-3 top-3 text-slate-400 text-xs"></i>
+                        <input type="text" id="paDutySearch" onkeyup="renderPaDuties()" placeholder="PA-01 ते PA-12, आद्याक्षरे किंवा तालुका शोधा..." class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500">
+                    </div>
+                    <span class="text-xs text-slate-500 font-medium">
+                        * सर्व स्वीय सहाय्यकांची केवळ आद्याक्षरे प्रदर्शित केली आहेत.
+                    </span>
+                </div>
+
+                <!-- 12 PA Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="paDutiesGrid"></div>
+            </section>
+
+            <!-- ==================== 5. DILELI ASHWASANE ==================== -->
+            <section id="tab-ashwasane" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-handshake text-green-700"></i>
+                            <span>दिलेली आश्वासने व पूर्तता ट्रॅकर</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">जनसंपर्क दौऱ्यात नागरिकांना दिलेल्या आश्वासनांचा पाठपुरावा व जबाबदार PA तपशील</p>
+                    </div>
+                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-green-200 self-start">
+                        एकूण आश्वासने: ४८ | पूर्ण: ३९
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="ashwasaneGrid"></div>
+            </section>
+
+            <!-- ==================== 6. DAURE ==================== -->
+            <section id="tab-daure" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-route text-orange-600"></i>
+                        <span>दौरे व क्षेत्रभेटी नियोजन</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">बल्लारपूर, मुल व पोंभुर्णा तालुक्यातील आगामी दौरा वेळापत्रक व समन्वयक PA</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="daureGrid"></div>
+            </section>
+
+            <!-- ==================== 7. BATMI / MEETINGS ==================== -->
+            <section id="tab-meetings" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-newspaper text-green-700"></i>
+                        <span>बातमी व महत्त्वाच्या बैठका (News & Meetings)</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">जनसंपर्क कार्यालयाचे प्रसिद्धी पत्रक, आढावा बैठका आणि मीडिया अपडेट्स</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="meetingsGrid"></div>
+            </section>
+
+            <!-- ==================== 8. BIRTHDAY WISHES ==================== -->
+            <section id="tab-birthdays" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-birthday-cake text-pink-600"></i>
+                        <span>वाढदिवसाच्या शुभेच्छा व्यवस्थापन (संकेतांक यादी)</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">कार्यकर्ते व पदाधिकाऱ्यांना जनसंपर्क कार्यालयातर्फे शुभेच्छा संदेश पाठवा</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="birthdaysGrid"></div>
+            </section>
+
+            <!-- ==================== 9. PA HANDOVER REQUEST ==================== -->
+            <section id="tab-pa_handover" class="tab-section hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-exchange-alt text-green-700"></i>
+                        <span>PA Handover विनंती (कार्यभार हस्तांतरण)</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">एका स्वीय सहाय्यकाकडून दुसऱ्या स्वीय सहाय्यकाकडे प्रकरणे हस्तांतरित करणे</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-1">
+                        <h3 class="font-bold text-slate-800 mb-4">नवीन PA Handover विनंती</h3>
+                        <form onsubmit="submitPaRequest(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">प्रकरणाचा तपशील / फाइल क्र. *</label>
+                                <input type="text" id="paTitle" required placeholder="उदा. NIV-102 वैद्यकीय मदत फाइल" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-green-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">हस्तांतरित करणारे PA (From) *</label>
+                                <select id="paFromOfficer" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white">
+                                    <option value="PA-01 (श्री. स. ख.)">PA-01 (श्री. स. ख.)</option>
+                                    <option value="PA-02 (श्री. रा. सु.)">PA-02 (श्री. रा. सु.)</option>
+                                    <option value="PA-03 (श्री. प्र. ठा.)">PA-03 (श्री. प्र. ठा.)</option>
+                                    <option value="PA-04 (श्री. वि. दे.)">PA-04 (श्री. वि. दे.)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">स्वीकारणारे PA (To) *</label>
+                                <select id="paOfficer" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white">
+                                    <option value="PA-02 (श्री. रा. सु.)">PA-02 (श्री. रा. सु.)</option>
+                                    <option value="PA-01 (श्री. स. ख.)">PA-01 (श्री. स. ख.)</option>
+                                    <option value="PA-04 (श्री. वि. दे.)">PA-04 (श्री. वि. दे.)</option>
+                                    <option value="PA-05 (श्री. नि. को.)">PA-05 (श्री. नि. को.)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full green-gradient text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm hover:opacity-95 transition">
+                                विनंती हस्तांतरित करा
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2">
+                        <h3 class="font-bold text-slate-800 mb-4">हस्तांतरित केलेल्या प्रकरणांची यादी</h3>
+                        <div class="space-y-3" id="paHandoverList"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==================== URGENT NOTIFICATIONS DATA ====================
+        let urgentMatters = [
+            {
+                id: 'URG-01',
+                priority: 'अतितातडीचे (Urgent)',
+                title: 'CMRF हृदय शस्त्रक्रिया निधी मंजुरी (NIV-102)',
+                desc: 'सौ. सु. रा. पा. (ता. मुल) यांच्या शस्त्रक्रियेसाठी आजच रुग्णालयाला पत्र देणे आवश्यक.',
+                pa: 'PA-04 (श्री. वि. दे.)',
+                targetTab: 'nivedan',
+                read: false
+            },
+            {
+                id: 'URG-02',
+                priority: 'तातडीचे (High)',
+                title: 'विसापूर जलवाहिनी व रोहित्र दुरुस्ती आढावा',
+                desc: 'महावितरण व पाणीपुरवठा अधिकाऱ्यांची दुपारी ०३:०० वाजता तातडीची बैठक.',
+                pa: 'PA-01 (श्री. स. ख.)',
+                targetTab: 'vikaskame',
+                read: false
+            },
+            {
+                id: 'URG-03',
+                priority: 'अतितातडीचे (Urgent)',
+                title: 'पोंभुर्णा अतिवृष्टी नुकसान भरपाई प्रस्ताव सादरीकरण',
+                desc: 'जिल्हाधिकारी कार्यालयाकडे आज सायंकाळपर्यंत अंतिम यादी सादर करणे.',
+                pa: 'PA-03 (श्री. प्र. ठा.)',
+                targetTab: 'nivedan',
+                read: false
+            }
+        ];
+
+        // ==================== ANONYMIZED DATA (INITIALS & CODES ONLY) ====================
+        let nivedanData = [
+            { id: 'NIV-101', date: '१२/१२/२०२६', name: 'श्री. अ. म. कु. (अर्जदार १०१)', area: 'बल्लारपूर शहर', dept: 'पाणीपुरवठा', subject: 'प्रभाग क्र. ४ मधील नवीन जलवाहिनी जोडणी करणेबाबत', pa: 'PA-01 (श्री. स. ख.)', status: 'निकाली' },
+            { id: 'NIV-102', date: '११/१२/२०२६', name: 'सौ. सु. रा. पा. (अर्जदार १०२)', area: 'मुल तालुका', dept: 'वैद्यकीय (CMRF)', subject: 'हृदय शस्त्रक्रियेसाठी मुख्यमंत्री सहायता निधी मिळणेबाबत', pa: 'PA-04 (श्री. वि. दे.)', status: 'प्रगतीपथावर' },
+            { id: 'NIV-103', date: '१०/१२/२०२६', name: 'श्री. दे. ना. बो. (अर्जदार १०३)', area: 'पोंभुर्णा', dept: 'रस्ते व बांधकाम', subject: 'पोंभुर्णा ते चेक ठाणा पांदण रस्ता मजबुतीकरण', pa: 'PA-03 (श्री. प्र. ठा.)', status: 'निकाली' },
+            { id: 'NIV-104', date: '०९/१२/२०२६', name: 'श्री. प्र. शं. ठा. (अर्जदार १०४)', area: 'चंद्रपूर ग्रामीण', dept: 'विद्युत विभाग', subject: 'शेती पंपासाठी नवीन रोहित्र (DP) बसवणेबाबत', pa: 'PA-05 (श्री. नि. को.)', status: 'प्रलंबित' },
+            { id: 'NIV-105', date: '०८/१२/२०२६', name: 'डॉ. अ. दि. जो. (अर्जदार १०५)', area: 'बल्लारपूर शहर', dept: 'शिक्षण विभाग', subject: 'शासकीय ग्रंथालयासाठी स्पर्धा परीक्षा पुस्तके उपलब्ध करणे', pa: 'PA-06 (श्री. अ. ब.)', status: 'निकाली' },
+            { id: 'NIV-106', date: '०७/१२/२०२६', name: 'श्री. म. ब. आ. (अर्जदार १०६)', area: 'बामणी / विसापूर', dept: 'महसूल व शेती', subject: 'अतिवृष्टी नुकसान भरपाई अनुदान त्वरित वितरित करणे', pa: 'PA-02 (श्री. रा. सु.)', status: 'प्रगतीपथावर' }
+        ];
+
+        const vikaskameData = [
+            { code: 'VK-001', title: 'बल्लारपूर ते राजुरा मुख्य मार्ग चौपदरीकरण व पथदिवे', area: 'बल्लारपूर', village: 'बल्लारपूर शहर / विसापूर', karyakarta: 'विसापूर - श्री. सं. वा. (शाखा प्रमुख)', pa: 'PA-01 (श्री. स. ख.)', budget: '₹ १२.५० कोटी', status: 'पूर्ण झाले', percent: 100 },
+            { code: 'VK-042', title: 'मुल येथे भव्य सांस्कृतिक सभागृह व व्यायामशाळा बांधकाम', area: 'मुल', village: 'मुल शहर / बेंबाळ', karyakarta: 'बेंबाळ - श्री. चं. मा. (स्थानिक समन्वयक)', pa: 'PA-02 (श्री. रा. सु.)', budget: '₹ ३.८० कोटी', status: 'प्रगतीपथावर', percent: 75 },
+            { code: 'VK-118', title: 'पोंभुर्णा तालुक्यातील १२ गावांसाठी प्रादेशिक नळ पाणीपुरवठा योजना', area: 'पोंभुर्णा', village: 'पोंभुर्णा / चिंतलधाबा', karyakarta: 'चिंतलधाबा - श्री. सु. मो. (बूथ प्रमुख)', pa: 'PA-03 (श्री. प्र. ठा.)', budget: '₹ १८.२० कोटी', status: 'पूर्ण झाले', percent: 100 },
+            { code: 'VK-205', title: 'चंद्रपूर ग्रामीण अंतर्गत सिमेंट काँक्रीट रस्ते व भूमिगत गटार योजना', area: 'चंद्रपूर ग्रामीण', village: 'दुर्गापूर / घुग्घुस परिसर', karyakarta: 'दुर्गापूर - श्री. वि. बो. (प्रमुख)', pa: 'PA-06 (श्री. अ. ब.)', budget: '₹ ६.४० कोटी', status: 'प्रगतीपथावर', percent: 60 },
+            { code: 'VK-289', title: 'कोठारी येथे प्राथमिक आरोग्य उपकेंद्र दुरुस्ती व सोलर सिस्टीम', area: 'बल्लारपूर', village: 'कोठारी / बामणी', karyakarta: 'कोठारी - श्री. दि. खे. (सक्रिय कार्यकर्ता)', pa: 'PA-05 (श्री. नि. को.)', budget: '₹ ४.१५ कोटी', status: 'पूर्ण झाले', percent: 100 },
+            { code: 'VK-354', title: 'बल्लारपूर विधानसभा क्षेत्रातील २५ जिल्हा परिषद शाळांचे स्मार्ट क्लासरूम', area: 'मुल', village: 'मारोडा / चिचपल्ली', karyakarta: 'मारोडा - श्री. कि. ये. (समन्वयक)', pa: 'PA-02 (श्री. रा. सु.)', budget: '₹ २.९० कोटी', status: 'निविदा स्तर', percent: 30 }
+        ];
+
+        const paDutiesData = [
+            { code: 'PA-01', name: 'श्री. स. ख.', area: 'बल्लारपूर शहर व विसापूर परिसर', role: 'विधिमंडळ कामकाज, तारांकित प्रश्न, विकासनिधी ट्रॅकिंग व मंत्रालयीन पत्रव्यवहार', nivedanStats: '१४५ एकूण (१२८ निकाली | १७ प्रलंबित)', vikasStats: '६८ कामे (४५ पूर्ण | २३ सुरू)', efficiency: '९२%' },
+            { code: 'PA-02', name: 'श्री. रा. सु.', area: 'मुल तालुका (बेंबाळ व मारोडा परिसर)', role: 'महसूल विभाग समन्वय, कार्यालयीन प्रशासन, रजा व स्थानिक दौरा नियोजन', nivedanStats: '१३२ एकूण (११० निकाली | २२ प्रलंबित)', vikasStats: '७४ कामे (५० पूर्ण | २४ सुरू)', efficiency: '८९%' },
+            { code: 'PA-03', name: 'श्री. प्र. ठा.', area: 'पोंभुर्णा तालुका संपूर्ण', role: 'कृषी, सिंचन, पांदण रस्ते व ग्रामपंचायत निधी पाठपुरावा', nivedanStats: '११८ एकूण (९६ निकाली | २२ प्रलंबित)', vikasStats: '६२ कामे (३९ पूर्ण | २३ सुरू)', efficiency: '८७%' },
+            { code: 'PA-04', name: 'श्री. वि. दे.', area: 'वैद्यकीय कक्ष (संपूर्ण विधानसभा क्षेत्र)', role: 'मुख्यमंत्री सहायता निधी (CMRF), रुग्णालय समन्वय व दिव्यांग कल्याण योजना', nivedanStats: '२१० एकूण (१९८ निकाली | १२ प्रलंबित)', vikasStats: '२५ कामे (१८ पूर्ण | ७ सुरू)', efficiency: '९५%' },
+            { code: 'PA-05', name: 'श्री. नि. को.', area: 'कोठारी, बामणी व वनव्याप्त गावे', role: 'वन विभाग परवानग्या, महावितरण (MSEDCL) व रस्ते बांधकाम पाठपुरावा', nivedanStats: '१०५ एकूण (८८ निकाली | १७ प्रलंबित)', vikasStats: '५५ कामे (३४ पूर्ण | २१ सुरू)', efficiency: '८८%' },
+            { code: 'PA-06', name: 'श्री. अ. ब.', area: 'चंद्रपूर ग्रामीण व जनसंपर्क कक्ष', role: 'प्रसिद्धी पत्रके, बैठकांचे इतिवृत्त, शुभेच्छा संदेश व निमंत्रण व्यवस्थापन', nivedanStats: '८८ एकूण (७९ निकाली | ९ प्रलंबित)', vikasStats: '७० कामे (३२ पूर्ण | ३८ सुरू)', efficiency: '९१%' },
+            { code: 'PA-07', name: 'श्री. म. जा.', area: 'शिक्षण व क्रीडा विभाग समन्वय', role: 'शाळा सुधारणा, स्मार्ट क्लासरूम, शिष्यवृत्ती व युवा क्रीडा महोत्सव नियोजन', nivedanStats: '७६ एकूण (६५ निकाली | ११ प्रलंबित)', vikasStats: '३२ कामे (२४ पूर्ण | ८ सुरू)', efficiency: '८६%' },
+            { code: 'PA-08', name: 'श्री. सं. दा.', area: 'जलजीवन मिशन व पाणीपुरवठा कक्ष', role: 'ग्रामीण व शहरी नळ पाणीपुरवठा योजना, जलकुंभ व स्वच्छता प्रकल्प आढावा', nivedanStats: '९४ एकूण (८० निकाली | १४ प्रलंबित)', vikasStats: '४८ कामे (३१ पूर्ण | १७ सुरू)', efficiency: '८८%' },
+            { code: 'PA-09', name: 'श्री. प्र. गा.', area: 'नगर परिषद व नागरी सुविधा (बल्लारपूर/मुल)', role: 'अंतर्गत रस्ते, भूमिगत गटार, पथदिवे व उद्यान विकास प्रकल्प समन्वय', nivedanStats: '११२ एकूण (९५ निकाली | १७ प्रलंबित)', vikasStats: '५४ कामे (४० पूर्ण | १४ सुरू)', efficiency: '९०%' },
+            { code: 'PA-10', name: 'श्री. सु. व.', area: 'महिला व बालविकास व बचत गट कक्ष', role: 'महिला बचत गट सक्षमीकरण, अंगणवाडी इमारती व सामाजिक योजना पाठपुरावा', nivedanStats: '६८ एकूण (६० निकाली | ८ प्रलंबित)', vikasStats: '२८ कामे (२० पूर्ण | ८ सुरू)', efficiency: '९२%' },
+            { code: 'PA-11', name: 'श्री. अ. शे.', area: 'रोजगार व कौशल्य विकास कक्ष', role: 'औद्योगिक वसाहत (MIDC) समन्वय, रोजगार मेळावे व प्रशिक्षण केंद्र पाठपुरावा', nivedanStats: '८२ एकूण (६८ निकाली | १४ प्रलंबित)', vikasStats: '१९ कामे (१२ पूर्ण | ७ सुरू)', efficiency: '८५%' },
+            { code: 'PA-12', name: 'श्री. रो. चि.', area: 'ई-ऑफिस डेटा व डिजिटल तक्रार निवारण', role: 'सर्व आवक-जावक नोंदी, संगणकीय डेटा संकलन व साप्ताहिक अहवाल सादरीकरण', nivedanStats: 'सर्व १२ विभागांचे डिजिटल संकलन', vikasStats: '३५४ कामांचा डॅशबोर्ड अद्ययावत ठेवणे', efficiency: '९६%' }
+        ];
+
+        const ashwasaneData = [
+            { id: 'ASH-01', title: 'बल्लारपूर बस स्थानक आधुनिकीकरण व सुशोभीकरण', location: 'बल्लारपूर शहर', pa: 'PA-01 (श्री. स. ख.)', date: '१५ ऑक्टोबर २०२६', progress: 90, status: 'पूर्णत्वास' },
+            { id: 'ASH-02', title: 'मुल उपजिल्हा रुग्णालयात डायलिसिस युनिट कार्यान्वित करणे', location: 'मुल तालुका', pa: 'PA-04 (श्री. वि. दे.)', date: '०२ नोव्हेंबर २०२६', progress: 100, status: 'पूर्ण झाले' },
+            { id: 'ASH-03', title: 'पोंभुर्णा येथील आदिवासी मुलांच्या वसतिगृहाचे नूतनीकरण', location: 'पोंभुर्णा', pa: 'PA-03 (श्री. प्र. ठा.)', date: '१८ नोव्हेंबर २०२६', progress: 65, status: 'काम सुरू' },
+            { id: 'ASH-04', title: 'विसापूर औद्योगिक वसाहतीत अंतर्गत सिमेंट रस्ते व पथदिवे', location: 'बल्लारपूर ग्रामीण', pa: 'PA-09 (श्री. प्र. गा.)', date: '२५ नोव्हेंबर २०२६', progress: 50, status: 'पाठपुरावा सुरू' }
+        ];
+
+        const daureData = [
+            { date: '१३ डिसेंबर २०२६', day: 'रविवार', place: 'बल्लारपूर शहर व विसापूर परिसर', coordinator: 'PA-01 (श्री. स. ख.) व श्री. सं. वा.', events: ['सकाळी १०:०० - नवीन जलकुंभ लोकार्पण', 'दुपारी १२:३० - कार्यकर्ता मेळावा व जनसंवाद', 'सायंकाळी ०५:०० - व्यापारी संघटना बैठक'] },
+            { date: '१४ डिसेंबर २०२६', day: 'सोमवार', place: 'मुल व बेंबाळ सीमावर्ती गावे', coordinator: 'PA-02 (श्री. रा. सु.) व श्री. चं. मा.', events: ['सकाळी ११:०० - सिंचन प्रकल्प पाहणी दौरा', 'दुपारी ०३:०० - शेतकरी संवाद व पीक विमा आढावा'] },
+            { date: '१५ डिसेंबर २०२६', day: 'मंगळवार', place: 'पोंभुर्णा तालुका दौरा', coordinator: 'PA-03 (श्री. प्र. ठा.) व श्री. सु. मो.', events: ['सकाळी १०:३० - तहसील कार्यालय आढावा बैठक', 'दुपारी ०२:०० - बचत गट महिला मेळावा'] }
+        ];
+
+        const meetingsData = [
+            { tag: 'प्रसिद्धी पत्रक', date: '११ डिसेंबर २०२६', title: 'बल्लारपूर विधानसभा क्षेत्रातील ३५४ विकासकामांसाठी निधी वितरणास गती', desc: 'मा. श्री. सुधीर भाऊ मुनगंटीवार यांच्या निर्देशानुसार सर्व विभागांनी प्रलंबित विकासकामे विहित मुदतीत पूर्ण करावीत, असे आदेश जिल्हा प्रशासनाला देण्यात आले.' },
+            { tag: 'आढावा बैठक', date: '१० डिसेंबर २०२६', title: 'महावितरण व पाणीपुरवठा विभागाची संयुक्त आढावा बैठक संपन्न', desc: 'ग्रामीण भागातील शेतकऱ्यांना दिवसा वीजपुरवठा व कृषी पंप जोडणी प्राधान्याने देण्याबाबत जनसंपर्क कार्यालयात महत्त्वाची बैठक पार पडली.' },
+            { tag: 'जनसेवा उपक्रम', date: '०८ डिसेंबर २०२६', title: 'महाआरोग्य शिबिरात १,२०० हून अधिक नागरिकांची मोफत तपासणी', desc: 'बल्लारपूर येथे आयोजित आरोग्य शिबिरात तज्ज्ञ डॉक्टरांमार्फत तपासणी व मोफत औषधोपचार करण्यात आले.' },
+            { tag: 'विकास वार्ता', date: '०५ डिसेंबर २०२६', title: 'पोंभुर्णा व मुल तालुक्यातील पांदण रस्त्यांच्या कामांचे भूमिपूजन', desc: 'शेतकऱ्यांच्या शेतापर्यंत बारमाही रस्ते उपलब्ध व्हावेत यासाठी कोट्यवधी रुपयांच्या रस्त्यांच्या कामांना सुरुवात झाली आहे.' }
+        ];
+
+        const birthdaysData = [
+            { name: 'कार्यकर्ता क्र. ०१ (श्री. प्र. दे.)', role: 'शहर प्रमुख, बल्लारपूर', phone: '98220XXXXX', wished: false },
+            { name: 'पदाधिकारी क्र. ०२ (सौ. वै. गों.)', role: 'माजी नगरसेविका, बल्लारपूर', phone: '94221XXXXX', wished: false },
+            { name: 'लोकप्रतिनिधी क्र. ०३ (श्री. सं. वा.)', role: 'शाखा प्रमुख, विसापूर', phone: '98501XXXXX', wished: true },
+            { name: 'समन्वयक क्र. ०४ (श्री. कि. ये.)', role: 'तालुका समन्वयक, मुल', phone: '97654XXXXX', wished: false },
+            { name: 'पदाधिकारी क्र. ०५ (श्री. दी. च.)', role: 'युवा पदाधिकारी, पोंभुर्णा', phone: '99234XXXXX', wished: false },
+            { name: 'सदस्य क्र. ०६ (डॉ. नी. कु.)', role: 'सामाजिक कार्यकर्ते, चंद्रपूर', phone: '94236XXXXX', wished: false }
+        ];
+
+        let paHandoverData = [
+            { id: 'PA-HO-401', title: 'NIV-102 हृदय शस्त्रक्रिया मुख्यमंत्री सहायता निधी फाइल', fromPa: 'PA-02 (श्री. रा. सु.)', toPa: 'PA-04 (श्री. वि. दे.)', status: 'पाठपुरावा सुरू' },
+            { id: 'PA-HO-402', title: 'मुल येथील शेतकरी वीज रोहित्र दुरुस्ती प्रकरण', fromPa: 'PA-02 (श्री. रा. सु.)', toPa: 'PA-05 (श्री. नि. को.)', status: 'निराकरण झाले' }
+        ];
+
+        let charts = { nivPie: null, nivBar: null, vikasPie: null, vikasTaluka: null };
+        let currentNivFilter = 'ALL';
+
+        // ==================== NOTIFICATION BELL LOGIC ====================
+        function toMarathiDigits(num) {
+            const map = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return String(num).replace(/\d/g, d => map[d]);
+        }
+
+        function renderUrgentNotifications() {
+            const unreadCount = urgentMatters.filter(u => !u.read).length;
+            const badge = document.getElementById('urgentBadgeCount');
+            const headerPill = document.getElementById('urgentHeaderPill');
+            const heroCount = document.getElementById('heroUrgentCount');
+
+            if (unreadCount > 0) {
+                badge.textContent = toMarathiDigits(unreadCount);
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+            if (headerPill) headerPill.textContent = `${toMarathiDigits(unreadCount)} प्रलंबित`;
+            if (heroCount) heroCount.textContent = toMarathiDigits(unreadCount);
+
+            const container = document.getElementById('urgentItemsContainer');
+            if (container) {
+                container.innerHTML = urgentMatters.map((item, idx) => `
+                    <div class="p-3.5 transition ${item.read ? 'bg-slate-50 opacity-70' : 'bg-red-50/40 hover:bg-orange-50/60'}">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-100 text-red-700 border border-red-200">
+                                ${item.priority}
+                            </span>
+                            <span class="text-[11px] font-bold text-orange-800">${item.pa}</span>
+                        </div>
+                        <p onclick="jumpToUrgentTab('${item.targetTab}')" class="cursor-pointer text-xs font-extrabold text-slate-900 hover:text-orange-600 mt-1">
+                            ${item.title}
+                        </p>
+                        <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${item.desc}</p>
+                        <div class="mt-2 flex items-center justify-between">
+                            <button onclick="jumpToUrgentTab('${item.targetTab}')" class="text-[11px] font-bold text-blue-600 hover:underline">
+                                विभागात पहा →
+                            </button>
+                            ${item.read
+                                ? `<span class="text-[11px] font-bold text-green-700"><i class="fas fa-check-double"></i> पाहिले</span>`
+                                : `<button onclick="markUrgentRead(${idx}, event)" class="text-[11px] font-bold bg-green-600 hover:bg-green-700 text-white px-2.5 py-1 rounded-lg transition">
+                                     पूर्ण झाले (Mark Read)
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Also update Dashboard summary box
+            const dashUrgent = document.getElementById('dashboardUrgentSummary');
+            if (dashUrgent) {
+                dashUrgent.innerHTML = urgentMatters.map(item => `
+                    <div onclick="jumpToUrgentTab('${item.targetTab}')" class="cursor-pointer p-3 rounded-xl border ${item.read ? 'bg-slate-50 border-slate-200' : 'bg-red-50/50 border-red-200'} flex items-center justify-between gap-3 hover:shadow-xs transition">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">${item.id}</span>
+                                <span class="text-xs font-bold text-orange-800">${item.pa}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">${item.title}</p>
+                        </div>
+                        <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleUrgentDropdown(e) {
+            if (e) e.stopPropagation();
+            const panel = document.getElementById('urgentDropdownPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function closeUrgentDropdown() {
+            document.getElementById('urgentDropdownPanel').classList.add('hidden');
+        }
+
+        function markUrgentRead(idx, e) {
+            if (e) e.stopPropagation();
+            urgentMatters[idx].read = true;
+            renderUrgentNotifications();
+            showToast(`बाब ${urgentMatters[idx].id} पूर्ण झाल्याची नोंद केली.`);
+        }
+
+        function jumpToUrgentTab(tabId) {
+            closeUrgentDropdown();
+            switchMainTab(tabId);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('notificationWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeUrgentDropdown();
+            }
+        });
+
+        // ==================== NAVIGATION & SUB-TAB LOGIC ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+        }
+
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+            });
+
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+
+            if (tabId === 'nivedan' && !document.getElementById('nivedan-subtab-charts').classList.contains('hidden')) {
+                initNivedanCharts();
+            }
+            if (tabId === 'vikaskame' && !document.getElementById('vikaskame-subtab-charts').classList.contains('hidden')) {
+                initVikaskameCharts();
+            }
+        }
+
+        function switchNivedanSubtab(subtab) {
+            const listDiv = document.getElementById('nivedan-subtab-list');
+            const chartsDiv = document.getElementById('nivedan-subtab-charts');
+            const btnList = document.getElementById('nivedan-subbtn-list');
+            const btnCharts = document.getElementById('nivedan-subbtn-charts');
+
+            if (subtab === 'list') {
+                listDiv.classList.remove('hidden');
+                chartsDiv.classList.add('hidden');
+                btnList.classList.add('active');
+                btnCharts.classList.remove('active');
+            } else {
+                listDiv.classList.add('hidden');
+                chartsDiv.classList.remove('hidden');
+                btnCharts.classList.add('active');
+                btnList.classList.remove('active');
+                setTimeout(() => initNivedanCharts(), 50);
+            }
+        }
+
+        function switchVikaskameSubtab(subtab) {
+            const listDiv = document.getElementById('vikaskame-subtab-list');
+            const chartsDiv = document.getElementById('vikaskame-subtab-charts');
+            const btnList = document.getElementById('vikaskame-subbtn-list');
+            const btnCharts = document.getElementById('vikaskame-subbtn-charts');
+
+            if (subtab === 'list') {
+                listDiv.classList.remove('hidden');
+                chartsDiv.classList.add('hidden');
+                btnList.classList.add('active');
+                btnCharts.classList.remove('active');
+            } else {
+                listDiv.classList.add('hidden');
+                chartsDiv.classList.remove('hidden');
+                btnCharts.classList.add('active');
+                btnList.classList.remove('active');
+                setTimeout(() => initVikaskameCharts(), 50);
+            }
+        }
+
+        // ==================== CHARTS INITIALIZATION ====================
+        function initNivedanCharts() {
+            const ctxPie = document.getElementById('nivedanStatusPieChart');
+            if (ctxPie) {
+                if (charts.nivPie) charts.nivPie.destroy();
+                charts.nivPie = new Chart(ctxPie, {
+                    type: 'pie',
+                    data: {
+                        labels: ['निकाली काढलेली (८६)', 'प्रगतीपथावर (२४)', 'प्रलंबित (१४)'],
+                        datasets: [{
+                            data: [86, 24, 14],
+                            backgroundColor: ['#138808', '#FF9933', '#EF4444'],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            const ctxBar = document.getElementById('nivedanDeptBarChart');
+            if (ctxBar) {
+                if (charts.nivBar) charts.nivBar.destroy();
+                charts.nivBar = new Chart(ctxBar, {
+                    type: 'bar',
+                    data: {
+                        labels: ['पाणीपुरवठा', 'रस्ते (PWD)', 'विद्युत', 'वैद्यकीय (CMRF)', 'महसूल/शेती', 'शिक्षण'],
+                        datasets: [{
+                            label: 'प्राप्त निवेदने',
+                            data: [32, 28, 22, 18, 15, 9],
+                            backgroundColor: '#FF7722',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+        }
+
+        function initVikaskameCharts() {
+            const ctxVikasPie = document.getElementById('vikasStatusPieChart');
+            if (ctxVikasPie) {
+                if (charts.vikasPie) charts.vikasPie.destroy();
+                charts.vikasPie = new Chart(ctxVikasPie, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['पूर्ण झालेली कामे (२४८)', 'प्रगतीपथावर कामे (७८)', 'निविदा स्तर (२८)'],
+                        datasets: [{
+                            data: [248, 78, 28],
+                            backgroundColor: ['#138808', '#FF9933', '#3B82F6'],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '58%',
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            const ctxVikasTaluka = document.getElementById('vikasTalukaBarChart');
+            if (ctxVikasTaluka) {
+                if (charts.vikasTaluka) charts.vikasTaluka.destroy();
+                charts.vikasTaluka = new Chart(ctxVikasTaluka, {
+                    type: 'bar',
+                    data: {
+                        labels: ['बल्लारपूर क्षेत्र', 'मुल तालुका', 'पोंभुर्णा तालुका', 'चंद्रपूर ग्रामीण'],
+                        datasets: [
+                            { label: 'विकासकामे संख्या', data: [118, 96, 74, 66], backgroundColor: '#138808', borderRadius: 8 },
+                            { label: 'मंजूर निधी (कोटी ₹)', data: [64.5, 48.2, 39.7, 33.0], backgroundColor: '#FF7722', borderRadius: 8 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+        }
+
+        // ==================== RENDER TABLES & CARDS ====================
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'निकाली' || status === 'पूर्ण झाले' || status === 'निराकरण झाले') {
+                return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 border border-green-200">${status}</span>`;
+            } else if (status === 'प्रगतीपथावर' || status === 'काम सुरू' || status === 'पाठपुरावा सुरू' || status === 'पूर्णत्वास') {
+                return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">${status}</span>`;
+            } else {
+                return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">${status}</span>`;
+            }
+        }
+
+        function renderNivedanTable() {
+            const tbody = document.getElementById('nivedanTableBody');
+            const search = (document.getElementById('nivSearchInput')?.value || '').toLowerCase();
+            const paFilter = document.getElementById('nivPaFilter')?.value || 'ALL';
+
+            const filtered = nivedanData.filter(item => {
+                const matchStatus = currentNivFilter === 'ALL' || item.status === currentNivFilter;
+                const matchPa = paFilter === 'ALL' || item.pa.includes(paFilter);
+                const matchSearch = item.name.toLowerCase().includes(search) ||
+                                    item.subject.toLowerCase().includes(search) ||
+                                    item.area.toLowerCase().includes(search) ||
+                                    item.pa.toLowerCase().includes(search);
+                return matchStatus && matchPa && matchSearch;
+            });
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="py-3.5 px-4 font-bold text-orange-700 text-xs">${item.id}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-500">${item.date}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-800 text-xs sm:text-sm">${item.name}</td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-600">${item.area}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-700">${item.dept}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-700 max-w-xs">${item.subject}</td>
+                    <td class="py-3.5 px-4 bg-orange-50/30">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+                            <i class="fas fa-user-shield text-[10px]"></i> ${item.pa}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4">${getStatusBadge(item.status)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="cycleNivedanStatus('${item.id}')" class="text-xs font-bold text-blue-600 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 transition">
+                            अपडेट
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const dashRecent = document.getElementById('dashboardRecentNivedan');
+            if (dashRecent) {
+                dashRecent.innerHTML = nivedanData.slice(0, 3).map(item => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">${item.name} <span class="text-xs font-semibold text-orange-700">• ${item.pa}</span></p>
+                            <p class="text-xs text-slate-600 mt-0.5 line-clamp-1">${item.subject}</p>
+                        </div>
+                        <div class="shrink-0">${getStatusBadge(item.status)}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function filterNivedan(status) {
+            currentNivFilter = status;
+            document.querySelectorAll('.niv-filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === (status === 'ALL' ? 'सर्व' : status)) {
+                    btn.className = 'niv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white';
+                } else {
+                    btn.className = 'niv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
+                }
+            });
+            renderNivedanTable();
+        }
+
+        function addNivedan(e) {
+            e.preventDefault();
+            const name = document.getElementById('nivName').value.trim();
+            const area = document.getElementById('nivArea').value;
+            const dept = document.getElementById('nivDept').value;
+            const pa = document.getElementById('nivPa').value;
+            const subject = document.getElementById('nivSubject').value.trim();
+
+            nivedanData.unshift({
+                id: 'NIV-' + (101 + nivedanData.length),
+                date: '१२/१२/२०२६',
+                name,
+                area,
+                dept,
+                subject,
+                pa,
+                status: 'प्रलंबित'
+            });
+            document.getElementById('nivedanForm').reset();
+            renderNivedanTable();
+            showToast(`नवीन निवेदन नोंदवले गेले (जबाबदार: ${pa})`);
+        }
+
+        function cycleNivedanStatus(id) {
+            const order = ['प्रलंबित', 'प्रगतीपथावर', 'निकाली'];
+            const item = nivedanData.find(x => x.id === id);
+            if (item) {
+                item.status = order[(order.indexOf(item.status) + 1) % order.length];
+                renderNivedanTable();
+                showToast(`निवेदन ${id} ची स्थिती '${item.status}' करण्यात आली.`);
+            }
+        }
+
+        function renderVikaskameTable() {
+            const tbody = document.getElementById('vikaskameTableBody');
+            const areaFilter = document.getElementById('vikasAreaFilter')?.value || 'ALL';
+            const paFilter = document.getElementById('vikasPaFilter')?.value || 'ALL';
+            const search = (document.getElementById('vikasSearchInput')?.value || '').toLowerCase();
+
+            const filtered = vikaskameData.filter(v => {
+                const matchArea = areaFilter === 'ALL' || v.area === areaFilter;
+                const matchPa = paFilter === 'ALL' || v.pa.includes(paFilter);
+                const matchSearch = v.village.toLowerCase().includes(search) ||
+                                    v.karyakarta.toLowerCase().includes(search) ||
+                                    v.title.toLowerCase().includes(search) ||
+                                    v.pa.toLowerCase().includes(search);
+                return matchArea && matchPa && matchSearch;
+            });
+
+            tbody.innerHTML = filtered.map(v => `
+                <tr class="hover:bg-green-50/40 transition">
+                    <td class="py-3.5 px-4 font-bold text-green-800 text-xs">${v.code}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-800 text-xs sm:text-sm">${v.title}</td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">
+                        <div>${v.village}</div>
+                        <span class="text-[11px] text-slate-400">(${v.area})</span>
+                    </td>
+                    <td class="py-3.5 px-4 bg-blue-50/30">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                            <i class="fas fa-user-tag text-[10px] text-blue-600"></i>
+                            ${v.karyakarta}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 bg-orange-50/30">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+                            <i class="fas fa-user-shield text-[10px]"></i>
+                            ${v.pa}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 font-bold text-green-800 text-xs">${v.budget}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-2">
+                            ${getStatusBadge(v.status)}
+                            <span class="text-xs font-bold text-slate-600">${v.percent}%</span>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPaDuties() {
+            const grid = document.getElementById('paDutiesGrid');
+            const search = (document.getElementById('paDutySearch')?.value || '').toLowerCase();
+
+            const filtered = paDutiesData.filter(p =>
+                p.code.toLowerCase().includes(search) ||
+                p.name.toLowerCase().includes(search) ||
+                p.area.toLowerCase().includes(search) ||
+                p.role.toLowerCase().includes(search)
+            );
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between border-t-4 border-t-orange-500">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="inline-block bg-orange-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md">${p.code}</span>
+                                <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">${p.name}</h3>
+                                <p class="text-xs font-semibold text-green-700 mt-0.5"><i class="fas fa-map-marker-alt mr-1"></i>${p.area}</p>
+                            </div>
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-green-200">
+                                कार्यक्षमता: ${p.efficiency}
+                            </span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5 text-xs text-slate-700">
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <span class="font-bold text-slate-900 block mb-0.5">मुख्य प्रशासकीय जबाबदारी:</span>
+                                <span>${p.role}</span>
+                            </div>
+                            <div class="flex items-center justify-between px-1">
+                                <span class="font-bold text-slate-600"><i class="fas fa-file-alt text-orange-600 mr-1"></i>निवेदन आढावा:</span>
+                                <span class="font-semibold text-slate-800">${p.nivedanStats}</span>
+                            </div>
+                            <div class="flex items-center justify-between px-1">
+                                <span class="font-bold text-slate-600"><i class="fas fa-hard-hat text-green-700 mr-1"></i>विकासकामे आढावा:</span>
+                                <span class="font-semibold text-slate-800">${p.vikasStats}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderOtherSections() {
+            document.getElementById('ashwasaneGrid').innerHTML = ashwasaneData.map(a => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-lg">${a.id} • ${a.location}</span>
+                            ${getStatusBadge(a.status)}
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mt-2">${a.title}</h3>
+                        <p class="text-xs text-slate-500 mt-1">आश्वासन दिनांक: ${a.date} | जबाबदार: <strong class="text-orange-700">${a.pa}</strong></p>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                            <span>पूर्तता प्रगती</span>
+                            <span>${a.progress}%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-green-600 h-full rounded-full" style="width: ${a.progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('daureGrid').innerHTML = daureData.map(d => `
+                <div class="bg-white p-5 rounded-2xl border-t-4 border-t-green-600 border border-slate-200 shadow-sm">
+                    <span class="text-xs font-extrabold text-green-700 bg-green-50 px-3 py-1 rounded-full">${d.date} (${d.day})</span>
+                    <h3 class="font-extrabold text-slate-900 text-base mt-3 flex items-center gap-2">
+                        <i class="fas fa-map-pin text-orange-600"></i> ${d.place}
+                    </h3>
+                    <p class="text-xs font-semibold text-orange-700 mt-1">समन्वयक: ${d.coordinator}</p>
+                    <ul class="mt-3 space-y-2 border-t border-slate-100 pt-3">
+                        ${d.events.map(ev => `<li class="text-xs text-slate-700 flex items-start gap-2"><i class="fas fa-check text-green-600 mt-0.5"></i><span>${ev}</span></li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            document.getElementById('meetingsGrid').innerHTML = meetingsData.map(m => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="font-bold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-lg">${m.tag}</span>
+                        <span class="text-slate-400">${m.date}</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">${m.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${m.desc}</p>
+                </div>
+            `).join('');
+
+            renderBirthdays();
+            renderPaHandover();
+        }
+
+        function renderBirthdays() {
+            document.getElementById('birthdaysGrid').innerHTML = birthdaysData.map((b, i) => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-lg shrink-0">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">${b.name}</h3>
+                            <p class="text-xs text-slate-500">${b.role}</p>
+                            <p class="text-xs font-semibold text-slate-600 mt-0.5"><i class="fas fa-phone-alt text-[10px] mr-1"></i>${b.phone}</p>
+                        </div>
+                    </div>
+                    <button onclick="sendBirthdayWish(${i})" class="mt-4 w-full py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${b.wished ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-pink-600 hover:bg-pink-700 text-white'}">
+                        <i class="fas ${b.wished ? 'fa-check-double' : 'fa-paper-plane'}"></i>
+                        <span>${b.wished ? 'शुभेच्छा पाठवल्या आहेत' : 'शुभेच्छा संदेश पाठवा'}</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function sendBirthdayWish(idx) {
+            birthdaysData[idx].wished = true;
+            renderBirthdays();
+            showToast(`${birthdaysData[idx].name} यांना वाढदिवसाच्या शुभेच्छा पाठवल्या!`);
+        }
+
+        function renderPaHandover() {
+            document.getElementById('paHandoverList').innerHTML = paHandoverData.map(p => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-green-700">${p.id}</span>
+                        <h4 class="font-bold text-slate-800 text-sm mt-0.5">${p.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1">
+                            <strong>${p.fromPa}</strong> <i class="fas fa-arrow-right mx-1 text-orange-600"></i> <strong>${p.toPa}</strong>
+                        </p>
+                    </div>
+                    <div>${getStatusBadge(p.status)}</div>
+                </div>
+            `).join('');
+        }
+
+        function submitPaRequest(e) {
+            e.preventDefault();
+            const title = document.getElementById('paTitle').value.trim();
+            const fromPa = document.getElementById('paFromOfficer').value;
+            const toPa = document.getElementById('paOfficer').value;
+
+            paHandoverData.unshift({
+                id: 'PA-HO-' + (401 + paHandoverData.length),
+                title,
+                fromPa,
+                toPa,
+                status: 'पाठपुरावा सुरू'
+            });
+            e.target.reset();
+            renderPaHandover();
+            showToast('PA Handover विनंती यशस्वीरित्या नोंदवली गेली!');
+        }
+
+        window.onload = function() {
+            renderUrgentNotifications();
+            renderNivedanTable();
+            renderVikaskameTable();
+            renderPaDuties();
+            renderOtherSections();
+        };
+    </script>
+</body>
+</html>
