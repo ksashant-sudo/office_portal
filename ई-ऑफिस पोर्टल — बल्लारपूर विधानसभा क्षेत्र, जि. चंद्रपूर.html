@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय, बल्लारपूर विधानसभा क्षेत्र, जि. चंद्रपूर</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome 6 Vector Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #FFF5EB;
+            color: #431407;
+        }
+        .bjp-header-gradient {
+            background: linear-gradient(135deg, #FF7700 0%, #EA580C 60%, #D95300 100%);
+        }
+        .saffron-gradient {
+            background: linear-gradient(135deg, #FF7700 0%, #EA580C 100%);
+        }
+        .green-gradient {
+            background: linear-gradient(135deg, #138808 0%, #14532D 100%);
+        }
+        .tricolor-bottom-stripe {
+            height: 6px;
+            background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, #138808 35%, #14532D 100%);
+        }
+        .top-nav-btn {
+            border-radius: 0.75rem 0.75rem 0 0;
+            border-bottom: 3px solid transparent;
+            color: #7C2D12;
+        }
+        .top-nav-btn:hover {
+            color: #EA580C;
+            background-color: rgba(255, 255, 255, 0.65);
+        }
+        .top-nav-btn.active {
+            background-color: #EA580C !important;
+            color: #FFFFFF !important;
+            border-bottom: 3px solid #14532D !important;
+            box-shadow: 0 -2px 8px rgba(234, 88, 12, 0.25);
+        }
+        .top-nav-btn.active i,
+        .top-nav-btn.active span {
+            color: #FFFFFF !important;
+        }
+        .subtab-btn.active {
+            background-color: #EA580C;
+            color: #FFFFFF;
+            border-color: #EA580C;
+            box-shadow: 0 4px 10px -2px rgba(234, 88, 12, 0.35);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0E0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDBA74;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EA580C;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== OFFICIAL SAFFRON HEADER ==================== -->
+    <header class="sticky top-0 z-50 shadow-md">
+        <div class="bjp-header-gradient">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <!-- Left: Large White Circular Emblem + Full Un-truncated Title -->
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-[#14532D] shadow-lg flex items-center justify-center shrink-0">
+                            <i class="fas fa-landmark text-[#EA580C] text-2xl sm:text-3xl"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white leading-snug tracking-tight">
+                                मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय
+                            </h1>
+                            <p class="text-xs sm:text-sm font-bold text-[#FFF5EB] flex flex-wrap items-center gap-2 mt-1">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#4ADE80] ring-2 ring-white/60"></span>
+                                <span>बल्लारपूर • मुल • पोंभुर्णा • चंद्रपूर</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Translucent White Search Pill + Notification Bell -->
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="relative flex-1 sm:flex-initial sm:w-64 lg:w-72">
+                            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-white/90 text-xs"></i>
+                            <input type="text" id="globalSearchInput" oninput="handleGlobalSearch(this.value)" placeholder="विभाग किंवा तपशील शोधा..." class="w-full pl-9 pr-4 py-2.5 text-xs font-semibold rounded-full bg-white/20 text-white placeholder-white/85 border border-white/40 focus:outline-none focus:bg-white/30 focus:border-white transition">
+                        </div>
+
+                        <!-- Urgent Notification Bell -->
+                        <div class="relative" id="notificationWrapper">
+                            <button onclick="toggleUrgentDropdown(event)" title="अतितातडीच्या बाबी" aria-label="अतितातडीच्या बाबी" class="relative w-11 h-11 rounded-full bg-white text-[#EA580C] border-2 border-[#14532D] shadow-md hover:bg-[#FFF5EB] flex items-center justify-center transition">
+                                <i class="fas fa-bell text-lg"></i>
+                                <span id="urgentBadgeCount" class="absolute -top-1.5 -right-1.5 bg-[#14532D] text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">3</span>
+                            </button>
+                            <div id="urgentDropdownPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border-2 border-orange-200 z-50 overflow-hidden">
+                                <div class="bjp-header-gradient px-4 py-3 text-white flex items-center justify-between">
+                                    <span class="font-bold text-xs sm:text-sm flex items-center gap-2"><i class="fas fa-exclamation-triangle"></i> अतितातडीच्या बाबी</span>
+                                    <span id="urgentHeaderPill" class="bg-[#14532D] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">3 प्रलंबित</span>
+                                </div>
+                                <div id="urgentItemsContainer" class="max-h-80 overflow-y-auto divide-y divide-orange-100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thin Crisp White & Deep Green Bottom Accent Stripe -->
+        <div class="tricolor-bottom-stripe w-full"></div>
+
+        <!-- Warm Saffron-Tinted Horizontal Scrollable Navigation Bar -->
+        <div class="bg-[#FFF0E0] border-b border-orange-200">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pt-2 text-xs sm:text-[13px] font-bold no-scrollbar" id="topHorizontalNav">
+                    <button onclick="switchMainTab('dashboard')" data-tab="dashboard" class="top-nav-btn active px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-chart-pie"></i> <span>मुख्य आढावा</span></button>
+                    <button onclick="switchMainTab('nivedan')" data-tab="nivedan" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-file-signature"></i> <span>निवेदन</span></button>
+                    <button onclick="switchMainTab('vikaskame')" data-tab="vikaskame" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-city"></i> <span>३५४ विकासकामे</span></button>
+                    <button onclick="switchMainTab('visitors')" data-tab="visitors" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-user-friends"></i> <span>अभ्यागत</span></button>
+                    <button onclick="switchMainTab('special_files')" data-tab="special_files" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-folder-open"></i> <span>विशेष फाइल्स व समरी</span></button>
+                    <button onclick="switchMainTab('adhiveshan')" data-tab="adhiveshan" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-landmark"></i> <span>अधिवेशन कामकाज</span></button>
+                    <button onclick="switchMainTab('assurances')" data-tab="assurances" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-handshake"></i> <span>मा. भाऊंची आश्वासने</span></button>
+                    <button onclick="switchMainTab('followup')" data-tab="followup" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-clock"></i> <span>फॉलो-अप रिमाइंडर</span></button>
+                    <button onclick="switchMainTab('invitations')" data-tab="invitations" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-envelope-open-text"></i> <span>निमंत्रणे</span></button>
+                    <button onclick="switchMainTab('pa_duties')" data-tab="pa_duties" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-users-cog"></i> <span>१२ स्वीय सहाय्यक</span></button>
+                    <button onclick="switchMainTab('daure')" data-tab="daure" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-car"></i> <span>दौरे व क्षेत्रभेटी</span></button>
+                    <button onclick="switchMainTab('birthdays')" data-tab="birthdays" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-gift"></i> <span>वाढदिवस</span></button>
+                    <button onclick="switchMainTab('pa_handover')" data-tab="pa_handover" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-exchange-alt"></i> <span>PA Handover</span></button>
+                    <button onclick="switchMainTab('audit_log')" data-tab="audit_log" class="top-nav-btn px-3.5 py-2 whitespace-nowrap transition flex items-center gap-1.5"><i class="fas fa-shield-alt"></i> <span>ऑडिट लॉग रिपोर्ट</span></button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Prominent Active Tab Indicator Bar -->
+        <div class="bg-white border-b-2 border-[#14532D] shadow-sm">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-[#FFEDD5] border border-orange-300 flex items-center justify-center text-[#EA580C] shrink-0">
+                        <i id="activeTabIcon" class="fas fa-chart-pie text-sm"></i>
+                    </span>
+                    <p class="text-xs sm:text-sm font-extrabold text-[#7C2D12] truncate">
+                        सध्या उघडलेला विभाग: <span id="activeTabName" class="text-[#EA580C]">मुख्य आढावा</span>
+                    </p>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold bg-[#14532D] text-white px-3 py-1 rounded-full shrink-0">
+                    <i class="fas fa-check-circle text-green-300"></i> सक्रिय विभाग
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Box -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden">
+        <div class="bg-[#431407] text-white px-5 py-3.5 rounded-2xl shadow-xl border-l-4 border-[#138808] flex items-center gap-3 max-w-sm">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <p id="toastMessage" class="text-xs sm:text-sm font-semibold"></p>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== 1. मुख्य आढावा (ASYMMETRICAL 2-COLUMN EDITORIAL OVERVIEW) ==================== -->
+        <section id="tab-dashboard" class="tab-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Wider Column (~68% -> 8 cols) -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Editorial Feature Card 1: Vikaskame -->
+                    <div class="bg-white rounded-3xl border border-orange-200 border-l-4 border-l-[#14532D] shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-5 bg-gradient-to-br from-[#FF7700] to-[#EA580C] text-white p-6 flex flex-col justify-between">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/20 px-3 py-1 rounded-full w-fit">
+                                <i class="fas fa-city"></i> प्रमुख प्रगती
+                            </span>
+                            <div class="mt-6">
+                                <p class="text-5xl font-extrabold leading-none">३५४</p>
+                                <p class="text-xs font-bold text-[#FFF5EB] mt-2">मंजूर विकासकामे (४ तालुके)</p>
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 p-6 flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-[#431407] flex items-center gap-2">
+                                    <i class="fas fa-chart-line text-[#14532D]"></i> ३५४ विकासकामे व निधी समन्वय
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    बल्लारपूर, मुल, पोंभुर्णा आणि चंद्रपूर या चारही तालुक्यांमधील सार्वजनिक बांधकाम, पाणीपुरवठा, ग्रामविकास, आरोग्य व शिक्षण विभागातील कामांचा संपूर्ण तपशील आणि पदाधिकारी निहाय आढावा.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-orange-100">
+                                <span class="text-xs font-bold text-[#14532D] bg-green-50 px-3 py-1 rounded-full border border-green-200">
+                                    पूर्ण: २४८ | सुरू: ७८ | निविदा: २८
+                                </span>
+                                <button onclick="switchMainTab('vikaskame')" class="saffron-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow hover:opacity-95 transition flex items-center gap-1.5">
+                                    <span>तपशील पहा</span> <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editorial Feature Card 2: Alternating Nivedan & Visitors -->
+                    <div class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-7 p-6 flex flex-col justify-between gap-4 order-2 md:order-1">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-[#431407] flex items-center gap-2">
+                                    <i class="fas fa-file-signature text-[#EA580C]"></i> निवेदन व अभ्यागत समन्वय
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    पत्र अपलोड करताच तारीख, जावक क्रमांक, विषय, प्रति आणि प्रतुलिपी आपोआप भरून जतन होते. तसेच अभ्यागत नोंदवहीत चारही तालुक्यांतील नागरिकांच्या भेटींचा अचूक तपशील उपलब्ध आहे.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-orange-100">
+                                <button onclick="switchMainTab('nivedan')" class="green-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow hover:opacity-95 transition flex items-center gap-1.5">
+                                    <i class="fas fa-file-alt"></i> निवेदने (१२४)
+                                </button>
+                                <button onclick="switchMainTab('visitors')" class="bg-[#FFEDD5] text-[#C2410C] border border-orange-300 text-xs font-bold px-4 py-2 rounded-xl hover:bg-orange-200 transition flex items-center gap-1.5">
+                                    <i class="fas fa-user-friends"></i> अभ्यागत (४२)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 bg-[#FFF0E0] p-6 flex flex-col justify-center gap-3 order-1 md:order-2 border-b md:border-b-0 md:border-l border-orange-200">
+                            <div class="bg-white p-4 rounded-2xl border border-orange-200 flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#7C2D12]"><i class="fas fa-file-signature text-[#EA580C] mr-1.5"></i>एकूण निवेदने</span>
+                                <span class="text-2xl font-extrabold text-[#EA580C]">१२४</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-green-200 flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#14532D]"><i class="fas fa-user-friends text-[#14532D] mr-1.5"></i>अभ्यागत नोंदवही</span>
+                                <span class="text-2xl font-extrabold text-[#14532D]">४२</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom 2-Column Summary Row: Adhiveshan & Assurances -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div onclick="switchMainTab('adhiveshan')" class="cursor-pointer bg-white p-6 rounded-3xl border border-orange-200 border-t-4 border-t-[#14532D] shadow-sm hover:shadow-md transition space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-11 h-11 rounded-2xl bg-green-50 border border-green-200 text-[#14532D] flex items-center justify-center text-lg">
+                                    <i class="fas fa-landmark"></i>
+                                </span>
+                                <span class="text-3xl font-extrabold text-[#14532D]">४४</span>
+                            </div>
+                            <h3 class="font-extrabold text-[#431407]">अधिवेशन कामकाज</h3>
+                            <p class="text-xs text-slate-600">लक्षवेधी सूचना (०८), तारांकित प्रश्न (१४) आणि अतारांकित प्रश्न (२२) यांचा प्रस्तावित विरुद्ध प्रत्यक्ष आढावा.</p>
+                        </div>
+
+                        <div onclick="switchMainTab('assurances')" class="cursor-pointer bg-white p-6 rounded-3xl border border-orange-200 border-t-4 border-t-[#EA580C] shadow-sm hover:shadow-md transition space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-11 h-11 rounded-2xl bg-[#FFEDD5] border border-orange-300 text-[#EA580C] flex items-center justify-center text-lg">
+                                    <i class="fas fa-handshake"></i>
+                                </span>
+                                <span id="dashAssuranceCount" class="text-3xl font-extrabold text-[#EA580C]">०६</span>
+                            </div>
+                            <h3 class="font-extrabold text-[#431407]">मा. भाऊंची आश्वासने</h3>
+                            <p class="text-xs text-slate-600">दिलेले आश्वासन, ठिकाण, दिनांक व वेळ, सद्यस्थिती (पूर्ण / सुरू / प्रलंबित) आणि संबंधित स्वीय सहाय्यक.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Narrower Column (~32% -> 4 cols): 2x3 Quick Access Grid + 12-PA Desk Overview -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- 2x3 Quick Access Grid -->
+                    <div class="bg-[#FFF0E0] p-6 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="text-sm font-extrabold text-[#7C2D12] mb-4 flex items-center gap-2">
+                            <i class="fas fa-th-large text-[#EA580C]"></i> जलद प्रवेश (Quick Access)
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="switchMainTab('special_files')" class="bg-white hover:bg-[#FFEDD5] p-4 rounded-2xl border border-orange-200 flex flex-col items-center gap-2 text-center transition shadow-sm">
+                                <span class="w-11 h-11 rounded-full bg-[#FFEDD5] text-[#EA580C] flex items-center justify-center text-base"><i class="fas fa-folder-open"></i></span>
+                                <span class="text-xs font-bold text-[#431407]">विशेष फाइल्स</span>
+                            </button>
+                            <button onclick="switchMainTab('invitations')" class="bg-white hover:bg-[#FFEDD5] p-4 rounded-2xl border border-orange-200 flex flex-col items-center gap-2 text-center transition shadow-sm">
+                                <span class="w-11 h-11 rounded-full bg-green-50 text-[#14532D] border border-green-200 flex items-center justify-center text-base"><i class="fas fa-envelope-open-text"></i></span>
+                                <span class="text-xs font-bold text-[#431407]">निमंत्रणे</span>
+                            </button>
+                            <button onclick="switchMainTab('daure')" class="bg-white hover:bg-[#FFEDD5] p-4 rounded-2xl border border-orange-200 flex flex-col items-center gap-2 text-center transition shadow-sm">
+                                <span class="w-11 h-11 rounded-full bg-[#FFEDD5] text-[#EA580C] flex items-center justify-center text-base"><i class="fas fa-car"></i></span>
+                                <span class="text-xs font-bold text-[#431407]">दौरे व क्षेत्रभेटी</span>
+                            </button>
+                            <button onclick="switchMainTab('birthdays')" class="bg-white hover:bg-[#FFEDD5] p-4 rounded-2xl border border-orange-200 flex flex-col items-center gap-2 text-center transition shadow-sm">
+                                <span class="w-11 h-11 rounded-full bg-green-50 text-[#14532D] border border-green-200 flex items-center justify-center text-base"><i class="fas fa-gift"></i></span>
+                                <span class="text-xs font-bold text-[#431407]">वाढदिवस</span>
+                            </button>
+                            <button onclick="switchMainTab('pa_handover')" class="bg-white hover:bg-[#FFEDD5] p-4 rounded-2xl border border-orange-200 flex flex-col items-center gap-2 text-center transition shadow-sm">
+                                <span class="w-11 h-11 rounded-full bg-[#FFEDD5] text-[#EA580C] flex items-center justify-center text-base"><i class="fas fa-exchange-alt"></i></span>
+                                <span class="text-xs font-bold text-[#431407]">PA Handover</span>
+                            </button>
+                            <button onclick="switchMainTab('pa_duties')" class="bg-white hover:bg-[#FFEDD5] p-4 rounded-2xl border border-orange-200 flex flex-col items-center gap-2 text-center transition shadow-sm">
+                                <span class="w-11 h-11 rounded-full bg-green-50 text-[#14532D] border border-green-200 flex items-center justify-center text-base"><i class="fas fa-users-cog"></i></span>
+                                <span class="text-xs font-bold text-[#431407]">१२ PA कक्ष</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 12-PA Desk Overview Card -->
+                    <div class="bg-white p-6 rounded-3xl border border-orange-200 border-t-4 border-t-[#14532D] shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-[#431407] flex items-center gap-2">
+                                <i class="fas fa-users-cog text-[#14532D]"></i> १२ स्वीय सहाय्यक कक्ष
+                            </h3>
+                            <span class="text-[11px] font-bold bg-[#14532D] text-white px-2.5 py-0.5 rounded-full">PA-01 ते PA-12</span>
+                        </div>
+                        <div id="dashPaOverviewList" class="space-y-2.5 text-xs"></div>
+                        <button onclick="switchMainTab('pa_duties')" class="w-full saffron-gradient text-white text-xs font-bold py-2.5 rounded-xl shadow hover:opacity-95 transition">
+                            सर्व १२ स्वीय सहाय्यक पहा
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. निवेदन व्यवस्थापन ==================== -->
+        <section id="tab-nivedan" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-file-signature text-[#EA580C]"></i> निवेदन व्यवस्थापन</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">पत्र अपलोड करताच तारीख, जावक क्र., विषय, प्रति व प्रतुलिपी आपोआप भरून सेव्ह होते</p>
+                </div>
+                <div class="flex flex-wrap gap-2 bg-[#FFF0E0] p-1.5 rounded-2xl border border-orange-200">
+                    <button id="niv-btn-upload" onclick="switchSub('nivedan','upload')" class="subtab-btn active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-bolt"></i> ऑटो-स्कॅन नोंदणी</button>
+                    <button id="niv-btn-list" onclick="switchSub('nivedan','list')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-list-alt"></i> निवेदन यादी</button>
+                    <button id="niv-btn-stats" onclick="switchSub('nivedan','stats')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-chart-bar"></i> सांख्यिकीय विश्लेषण</button>
+                </div>
+            </div>
+
+            <div id="nivedan-sub-upload" class="bg-[#FFF0E0] p-5 rounded-3xl border border-orange-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-[#7C2D12] flex items-center gap-2"><i class="fas fa-magic text-[#EA580C]"></i> स्मार्ट पत्र अपलोड (Zero Typing — Auto Fill)</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">तयार PDF किंवा इमेज अपलोड करा; तारीख, जावक क्र., विषय, प्रति व प्रतुलिपी आपोआप भरली जाईल.</p>
+                    </div>
+                    <label class="cursor-pointer saffron-gradient text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center gap-2 shrink-0">
+                        <i class="fas fa-upload"></i> <span>पत्र अपलोड करा</span>
+                        <input type="file" id="autoLetterFile" onchange="simulateAutoExtract(event)" class="hidden" accept=".pdf,.png,.jpg,.jpeg,.txt">
+                    </label>
+                </div>
+
+                <form onsubmit="saveAutoNivedan(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-white p-5 rounded-2xl border border-orange-100">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">दिनांक (Auto)</label>
+                        <input type="text" id="autoDate" readonly placeholder="आपोआप भरेल..." class="w-full mt-1 px-3 py-2 text-xs rounded-xl bg-orange-50/50 border border-orange-200 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">जावक क्रमांक (Auto)</label>
+                        <input type="text" id="autoOutward" readonly placeholder="आपोआप भरेल..." class="w-full mt-1 px-3 py-2 text-xs rounded-xl bg-orange-50/50 border border-orange-200 font-semibold text-[#EA580C]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">जबाबदार PA</label>
+                        <select id="autoPa" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-500">विषय (Auto)</label>
+                        <input type="text" id="autoSubject" readonly placeholder="आपोआप भरेल..." class="w-full mt-1 px-3 py-2 text-xs rounded-xl bg-orange-50/50 border border-orange-200 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">प्रति — कोणास पाठवले (Auto)</label>
+                        <input type="text" id="autoTo" readonly placeholder="आपोआप भरेल..." class="w-full mt-1 px-3 py-2 text-xs rounded-xl bg-orange-50/50 border border-orange-200 font-semibold">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-500">प्रतुलिपी — कोणाकोणाला पाठवली (Auto)</label>
+                        <input type="text" id="autoCc" readonly placeholder="आपोआप भरेल..." class="w-full mt-1 px-3 py-2 text-xs rounded-xl bg-orange-50/50 border border-orange-200 font-semibold">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full green-gradient text-white text-xs font-bold py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                            <i class="fas fa-save"></i> ऑटो-माहिती सेव्ह करा
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="nivedan-sub-list" class="hidden bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#FFF0E0] border-b border-orange-200 text-xs font-bold text-[#7C2D12]">
+                        <tr>
+                            <th class="p-3">जावक क्र.</th>
+                            <th class="p-3">दिनांक</th>
+                            <th class="p-3">विषय</th>
+                            <th class="p-3">प्रति</th>
+                            <th class="p-3">प्रतुलिपी</th>
+                            <th class="p-3 bg-orange-100/70">जबाबदार PA</th>
+                            <th class="p-3 text-center">हटवा</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nivedanAutoTable" class="divide-y divide-orange-100"></tbody>
+                </table>
+            </div>
+
+            <div id="nivedan-sub-stats" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">विभागनिहाय निवेदने (संख्या व %)</h3>
+                        <div class="h-64"><canvas id="nivDeptChart"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">लिंगनिहाय विश्लेषण</h3>
+                        <div class="h-64"><canvas id="nivGenderChart"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">वयोगटानुसार विश्लेषण</h3>
+                        <div class="h-64"><canvas id="nivAgeChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">मासिक निवेदन ट्रेंड</h3>
+                        <div class="h-64"><canvas id="nivTrendChart"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">अर्जांची सद्यस्थिती</h3>
+                        <div class="h-64"><canvas id="nivStatusChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ३५४ विकासकामे ==================== -->
+        <section id="tab-vikaskame" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-city text-[#14532D]"></i> ३५४ विकासकामे</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">बल्लारपूर, मुल, पोंभुर्णा व चंद्रपूर तालुक्यातील विकासकामे व पदाधिकारी समन्वय</p>
+                </div>
+                <div class="flex gap-2 bg-[#FFF0E0] p-1.5 rounded-2xl border border-orange-200">
+                    <button id="vik-btn-list" onclick="switchSub('vikas','list')" class="subtab-btn active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-table"></i> यादी व तपशील</button>
+                    <button id="vik-btn-stats" onclick="switchSub('vikas','stats')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-chart-line"></i> तालुका व विभागनिहाय आलेख</button>
+                </div>
+            </div>
+
+            <div id="vikas-sub-list" class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-green-50 text-[#14532D] border-b border-green-200 text-xs font-bold">
+                        <tr>
+                            <th class="p-3">काम क्र.</th>
+                            <th class="p-3">तालुका / गाव</th>
+                            <th class="p-3">विभाग</th>
+                            <th class="p-3">विकासकामाचे नाव</th>
+                            <th class="p-3 bg-[#FFF0E0] text-[#7C2D12]">पदाधिकारी</th>
+                            <th class="p-3 bg-orange-100/70 text-[#C2410C]">जबाबदार PA</th>
+                            <th class="p-3">रक्कम</th>
+                            <th class="p-3">स्थिती</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vikaskameTableBody" class="divide-y divide-orange-100"></tbody>
+                </table>
+            </div>
+
+            <div id="vikas-sub-stats" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">तालुका निहाय विकासकामे</h3>
+                        <div class="h-64"><canvas id="vikTalukaChart"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">विभागनिहाय विकासकामे</h3>
+                        <div class="h-64"><canvas id="vikDeptChart"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">प्रगती स्थिती</h3>
+                        <div class="h-64"><canvas id="vikProgressChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">निधी वाटप (कोटी ₹)</h3>
+                        <div class="h-64"><canvas id="vikBudgetChart"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                        <h3 class="font-bold text-[#431407] text-sm mb-2">वर्षनिहाय कामकाज प्रगती</h3>
+                        <div class="h-64"><canvas id="vikYearChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. अभ्यागत नोंदवही ==================== -->
+        <section id="tab-visitors" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-user-friends text-[#EA580C]"></i> अभ्यागत नोंदवही</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">कार्यालयात येणाऱ्या नागरिकांची नोंद व सांख्यिकीय विश्लेषण</p>
+                </div>
+                <div class="flex gap-2 bg-[#FFF0E0] p-1.5 rounded-2xl border border-orange-200">
+                    <button id="vis-btn-list" onclick="switchSub('visitors','list')" class="subtab-btn active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-pen-square"></i> नोंदणी / यादी</button>
+                    <button id="vis-btn-stats" onclick="switchSub('visitors','stats')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-chart-pie"></i> सांख्यिकीय विश्लेषण</button>
+                </div>
+            </div>
+
+            <div id="visitors-sub-list" class="space-y-4">
+                <form onsubmit="addVisitor(event)" class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <input type="text" id="visName" required placeholder="अभ्यागत नाव (उदा. श्री. पाटील)" class="px-3 py-2 text-xs rounded-xl border border-orange-200">
+                    <select id="visTaluka" class="px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold">
+                        <option value="बल्लारपूर">बल्लारपूर</option>
+                        <option value="मुल">मुल</option>
+                        <option value="पोंभुर्णा">पोंभुर्णा</option>
+                        <option value="चंद्रपूर">चंद्रपूर</option>
+                    </select>
+                    <input type="text" id="visPurpose" required placeholder="भेटीचे कारण (उदा. वैद्यकीय मदत)" class="px-3 py-2 text-xs rounded-xl border border-orange-200">
+                    <select id="visMeet" class="px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                    <button type="submit" class="saffron-gradient text-white text-xs font-bold rounded-xl py-2.5 shadow hover:opacity-95 transition flex items-center justify-center gap-1.5"><i class="fas fa-plus"></i> नोंद करा</button>
+                </form>
+                <div class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-[#FFF0E0] border-b border-orange-200 text-xs font-bold text-[#7C2D12]">
+                            <tr><th class="p-3">वेळ</th><th class="p-3">अभ्यागताचे नाव</th><th class="p-3">तालुका</th><th class="p-3">भेटीचे कारण</th><th class="p-3">कोणास भेटले</th></tr>
+                        </thead>
+                        <tbody id="visitorTableBody" class="divide-y divide-orange-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="visitors-sub-stats" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-[#431407] text-sm mb-2">तालुका निहाय अभ्यागत</h3>
+                    <div class="h-64"><canvas id="visTalukaChart"></canvas></div>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-[#431407] text-sm mb-2">भेटीच्या कारणांनुसार विश्लेषण</h3>
+                    <div class="h-64"><canvas id="visPurposeChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. विशेष फाइल्स व समरी ==================== -->
+        <section id="tab-special_files" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-folder-open text-[#14532D]"></i> विशेष फाइल्स व समरी</h2>
+                <p class="text-xs text-slate-500 mt-0.5">महत्त्वाच्या विषयांच्या बैठका, पत्रव्यवहार आणि अद्ययावत सारांश एकाच ठिकाणी</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="specialFilesGrid"></div>
+        </section>
+
+        <!-- ==================== 6. अधिवेशन कामकाज ==================== -->
+        <section id="tab-adhiveshan" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-landmark text-[#EA580C]"></i> अधिवेशन कामकाज</h2>
+                <p class="text-xs text-slate-500 mt-0.5">लक्षवेधी, तारांकित प्रश्न व अतारांकित प्रश्नांचा अचूक ट्रॅकर</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-3xl border-t-4 border-t-[#EA580C] border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-[#431407] text-sm flex items-center gap-2"><i class="fas fa-thumbtack text-[#EA580C]"></i> लक्षवेधी सूचना</h3>
+                    <p class="text-xs text-slate-600 mt-2">प्रस्तावित: <strong>०८</strong> | प्रत्यक्षात लागलेल्या: <strong class="text-[#14532D]">०५</strong></p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border-t-4 border-t-[#14532D] border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-[#431407] text-sm flex items-center gap-2"><i class="fas fa-star text-[#14532D]"></i> तारांकित प्रश्न</h3>
+                    <p class="text-xs text-slate-600 mt-2">प्रस्तावित: <strong>१४</strong> | प्रत्यक्षात लागलेले: <strong class="text-[#14532D]">०९</strong></p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border-t-4 border-t-[#D95300] border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-[#431407] text-sm flex items-center gap-2"><i class="fas fa-file-alt text-[#D95300]"></i> अतारांकित प्रश्न</h3>
+                    <p class="text-xs text-slate-600 mt-2">प्रस्तावित: <strong>२२</strong> | प्रत्यक्षात लागलेले: <strong class="text-[#14532D]">१८</strong></p>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#FFF0E0] border-b border-orange-200 text-xs font-bold text-[#7C2D12]">
+                        <tr><th class="p-3">प्रकार</th><th class="p-3">विषय</th><th class="p-3">विभाग</th><th class="p-3">स्थिती</th><th class="p-3">जबाबदार PA</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-orange-100">
+                        <tr><td class="p-3 font-bold text-[#EA580C]">लक्षवेधी</td><td class="p-3">बेंबाळ अप्पर तहसील कार्यालय स्थापना मंजुरी</td><td class="p-3">महसूल</td><td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-[#14532D] text-xs font-bold">प्रत्यक्षात लागलेली</span></td><td class="p-3 font-bold">PA-02 (श्री. काळे)</td></tr>
+                        <tr><td class="p-3 font-bold text-[#14532D]">तारांकित प्रश्न</td><td class="p-3">चंद्रपूर जिल्ह्यातील ९ तालुक्यांचे नक्षलग्रस्त प्रोत्साहन भत्ते</td><td class="p-3">सामान्य प्रशासन</td><td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-[#C2410C] text-xs font-bold">प्रस्तावित (दाखल)</span></td><td class="p-3 font-bold">PA-01 (श्री. पाटील)</td></tr>
+                        <tr><td class="p-3 font-bold text-[#D95300]">अतारांकित प्रश्न</td><td class="p-3">पोंभुर्णा व मुल शेतकरी पीक विमा नुकसान भरपाई</td><td class="p-3">कृषी</td><td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-[#14532D] text-xs font-bold">उत्तर प्राप्त</span></td><td class="p-3 font-bold">PA-03 (श्री. गोरे)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 7. मा. भाऊंची आश्वासने ==================== -->
+        <section id="tab-assurances" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-handshake text-[#EA580C]"></i> मा. भाऊंची आश्वासने</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">दिलेले आश्वासन, ठिकाण, दिनांक व वेळ, सद्यस्थिती आणि संबंधित PA यांचा अद्ययावत ट्रॅकर</p>
+                </div>
+                <span id="assuranceCountBadge" class="bg-[#FFEDD5] text-[#C2410C] text-xs font-bold px-3 py-1.5 rounded-xl border border-orange-300">एकूण: ०६</span>
+            </div>
+
+            <div class="bg-[#FFF0E0] p-5 rounded-3xl border border-orange-200 shadow-sm space-y-3">
+                <h3 class="text-sm font-extrabold text-[#7C2D12] flex items-center gap-2"><i class="fas fa-plus-circle text-[#EA580C]"></i> नवीन आश्वासन नोंदवा</h3>
+                <form onsubmit="addAssurance(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-white p-5 rounded-2xl border border-orange-100">
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-500">दिलेले आश्वासन *</label>
+                        <input type="text" id="asText" required placeholder="उदा. विसापूर प्राथमिक आरोग्य केंद्रास रुग्णवाहिका देणे" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">ठिकाण *</label>
+                        <input type="text" id="asPlace" required placeholder="उदा. विसापूर, ता. बल्लारपूर" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">दिनांक व वेळ *</label>
+                        <input type="text" id="asDateTime" required placeholder="उदा. २४/१२/२०२६ • सकाळी ११:३०" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">सद्यस्थिती</label>
+                        <select id="asStatus" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold">
+                            <option value="प्रलंबित">प्रलंबित</option>
+                            <option value="सुरू">सुरू</option>
+                            <option value="पूर्ण">पूर्ण</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">संबंधित PA</label>
+                        <select id="asPa" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+                        <button type="submit" class="green-gradient text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center gap-1.5">
+                            <i class="fas fa-save"></i> आश्वासन जतन करा
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#FFF0E0] text-[#7C2D12] border-b border-orange-200 text-xs font-bold">
+                        <tr>
+                            <th class="p-3">क्र.</th>
+                            <th class="p-3">दिलेले आश्वासन</th>
+                            <th class="p-3">ठिकाण</th>
+                            <th class="p-3">दिनांक व वेळ</th>
+                            <th class="p-3">सद्यस्थिती</th>
+                            <th class="p-3 bg-orange-100/70">संबंधित PA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assurancesTableBody" class="divide-y divide-orange-100"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 8. फॉलो-अप रिमाइंडर ==================== -->
+        <section id="tab-followup" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-clock text-[#14532D]"></i> फॉलो-अप रिमाइंडर</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">सिस्टीममधून आपोआप जनरेट झालेले फॉलो-अप संदेश व ठरलेल्या तारीख-वेळेनुसार ऑटो अलर्ट</p>
+                </div>
+                <button onclick="sendAllAutoWhatsApp()" title="Auto WhatsApp" class="w-11 h-11 rounded-full bg-[#138808] hover:bg-[#14532D] text-white shadow-md flex items-center justify-center transition shrink-0">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                </button>
+            </div>
+
+            <div class="bg-[#FFF0E0] p-5 rounded-3xl border border-orange-200 shadow-sm space-y-3">
+                <h3 class="text-sm font-extrabold text-[#7C2D12] flex items-center gap-2"><i class="fas fa-calendar-check text-[#14532D]"></i> नवीन ऑटो रिमाइंडर सेट करा</h3>
+                <form onsubmit="addScheduledReminder(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-white p-5 rounded-2xl border border-orange-100">
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-500">प्रकरणाचा तपशील / विषय *</label>
+                        <input type="text" id="remSubject" required placeholder="उदा. NIV-118 पाणीपुरवठा दुरुस्ती फाइल" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">संबंधित PA *</label>
+                        <select id="remPa" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">तारीख *</label>
+                        <input type="date" id="remDate" required class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500">वेळ *</label>
+                        <input type="time" id="remTime" required class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 font-semibold">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-5 flex justify-end">
+                        <button type="submit" class="green-gradient text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center gap-2">
+                            <i class="fas fa-bell"></i> <span>रिमाइंडर सेट करा</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="followupGrid"></div>
+        </section>
+
+        <!-- ==================== 9. निमंत्रणे (Public / Private) ==================== -->
+        <section id="tab-invitations" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-envelope-open-text text-[#EA580C]"></i> निमंत्रणे</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">कार्यक्रमनिहाय उपस्थितीचा निर्णय (मा. भाऊ स्वतः जातील / PA जातील / शुभेच्छा संदेश पाठवावा)</p>
+                </div>
+                <div class="flex gap-2 bg-[#FFF0E0] p-1.5 rounded-2xl border border-orange-200">
+                    <button id="inv-btn-public" onclick="switchSub('invitations','public')" class="subtab-btn active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-trophy"></i> सार्वजनिक (Public)</button>
+                    <button id="inv-btn-private" onclick="switchSub('invitations','private')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-user-shield"></i> खाजगी (Private)</button>
+                </div>
+            </div>
+            <div id="invitations-sub-public" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="invitations-sub-private" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== 10. १२ स्वीय सहाय्यक ==================== -->
+        <section id="tab-pa_duties" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-users-cog text-[#14532D]"></i> १२ स्वीय सहाय्यक कार्यविभागणी</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">PA-01 ते PA-12 कार्यक्षेत्र, कामवाटप, जबाबदारी, प्रलंबित व पूर्ण कामे</p>
+                </div>
+                <span class="bg-[#FFEDD5] text-[#C2410C] text-xs font-bold px-3 py-1.5 rounded-xl border border-orange-300">एकूण: १२ PA</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="paDutiesGrid"></div>
+        </section>
+
+        <!-- ==================== 11. दौरे व क्षेत्रभेटी (3 Sub-tabs) ==================== -->
+        <section id="tab-daure" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-car text-[#EA580C]"></i> दौरे व क्षेत्रभेटी</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">बल्लारपूर, मुल, पोंभुर्णा व चंद्रपूर तालुक्यातील आगामी दौरे, बैठका आणि प्रसिद्धी बातम्या</p>
+                </div>
+                <div class="flex flex-wrap gap-2 bg-[#FFF0E0] p-1.5 rounded-2xl border border-orange-200">
+                    <button id="dau-btn-tours" onclick="switchSub('daure','tours')" class="subtab-btn active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-car"></i> दौरे व क्षेत्रभेटी</button>
+                    <button id="dau-btn-meetings" onclick="switchSub('daure','meetings')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-handshake"></i> बैठक</button>
+                    <button id="dau-btn-news" onclick="switchSub('daure','news')" class="subtab-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fas fa-newspaper"></i> बातमी</button>
+                </div>
+            </div>
+
+            <!-- Sub-tab 1: दौरे व क्षेत्रभेटी -->
+            <div id="daure-sub-tours" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-3xl border-t-4 border-t-[#14532D] border border-orange-200 shadow-sm">
+                    <span class="text-xs font-bold text-[#14532D] bg-green-50 px-2.5 py-1 rounded-full">२४ डिसेंबर २०२६</span>
+                    <h3 class="font-bold text-[#431407] mt-3 flex items-center gap-2"><i class="fas fa-car text-[#14532D]"></i> बल्लारपूर व विसापूर लोकार्पण दौरा</h3>
+                    <p class="text-xs text-slate-600 mt-1.5">समन्वयक: PA-01 (श्री. पाटील)</p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border-t-4 border-t-[#EA580C] border border-orange-200 shadow-sm">
+                    <span class="text-xs font-bold text-[#EA580C] bg-[#FFEDD5] px-2.5 py-1 rounded-full">२६ डिसेंबर २०२६</span>
+                    <h3 class="font-bold text-[#431407] mt-3 flex items-center gap-2"><i class="fas fa-car text-[#EA580C]"></i> पोंभुर्णा व मुल विकासकामे आढावा व संपर्क दौरा</h3>
+                    <p class="text-xs text-slate-600 mt-1.5">समन्वयक: PA-02 (श्री. काळे) व PA-03 (श्री. गोरे)</p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border-t-4 border-t-[#D95300] border border-orange-200 shadow-sm">
+                    <span class="text-xs font-bold text-[#D95300] bg-[#FFF0E0] px-2.5 py-1 rounded-full">२८ डिसेंबर २०२६</span>
+                    <h3 class="font-bold text-[#431407] mt-3 flex items-center gap-2"><i class="fas fa-car text-[#D95300]"></i> चंद्रपूर आढावा क्षेत्रभेट</h3>
+                    <p class="text-xs text-slate-600 mt-1.5">समन्वयक: PA-06 (श्री. फुले)</p>
+                </div>
+            </div>
+
+            <!-- Sub-tab 2: बैठक -->
+            <div id="daure-sub-meetings" class="hidden space-y-5">
+                <div class="bg-[#FFF0E0] p-5 rounded-3xl border border-orange-200 shadow-sm space-y-3">
+                    <h3 class="text-sm font-extrabold text-[#7C2D12] flex items-center gap-2"><i class="fas fa-calendar-plus text-[#EA580C]"></i> नवीन बैठक नोंदवा</h3>
+                    <form onsubmit="addMeeting(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-white p-5 rounded-2xl border border-orange-100">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">तारीख *</label>
+                            <input type="text" id="mtgDate" required placeholder="उदा. २५/१२/२०२६" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">वेळ *</label>
+                            <input type="text" id="mtgTime" required placeholder="उदा. सकाळी ११:००" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">ठिकाण *</label>
+                            <input type="text" id="mtgPlace" required placeholder="उदा. जनसंपर्क कार्यालय, बल्लारपूर" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">संबंधित PA</label>
+                            <select id="mtgPa" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-500">बैठकीचा विषय *</label>
+                            <input type="text" id="mtgSubject" required placeholder="उदा. जलजीवन मिशन अंतर्गत प्रलंबित कामांचा आढावा बैठक" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full green-gradient text-white text-xs font-bold py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-save"></i> बैठक जतन करा
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-[#FFF0E0] border-b border-orange-200 text-xs font-bold text-[#7C2D12]">
+                            <tr>
+                                <th class="p-3">तारीख</th>
+                                <th class="p-3">वेळ</th>
+                                <th class="p-3">ठिकाण</th>
+                                <th class="p-3">बैठकीचा विषय</th>
+                                <th class="p-3 bg-orange-100/70">संबंधित PA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="meetingsTableBody" class="divide-y divide-orange-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-tab 3: बातमी -->
+            <div id="daure-sub-news" class="hidden space-y-5">
+                <div class="bg-[#FFF0E0] p-5 rounded-3xl border border-orange-200 shadow-sm space-y-3">
+                    <h3 class="text-sm font-extrabold text-[#7C2D12] flex items-center gap-2"><i class="fas fa-plus-circle text-[#14532D]"></i> नवीन बातमी / प्रसिद्धी नोंदवा</h3>
+                    <form onsubmit="addNewsItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-5 rounded-2xl border border-orange-100">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">दिनांक *</label>
+                            <input type="text" id="newsDate" required placeholder="उदा. २४/१२/२०२६" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">माध्यम / वृत्तपत्र *</label>
+                            <input type="text" id="newsMedia" required placeholder="उदा. दै. लोकमत / सकाळ" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500">विभाग / तालुका *</label>
+                            <select id="newsTaluka" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold">
+                                <option value="बल्लारपूर">बल्लारपूर</option>
+                                <option value="मुल">मुल</option>
+                                <option value="पोंभुर्णा">पोंभुर्णा</option>
+                                <option value="चंद्रपूर">चंद्रपूर</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-3">
+                            <label class="block text-[11px] font-bold text-slate-500">बातमीचा मथळा *</label>
+                            <input type="text" id="newsTitle" required placeholder="उदा. बल्लारपूर विधानसभा क्षेत्रात विविध विकासकामांचे भूमिपूजन संपन्न" class="w-full mt-1 px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full saffron-gradient text-white text-xs font-bold py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-newspaper"></i> बातमी जोडा
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="newsCardsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 12. वाढदिवस ==================== -->
+        <section id="tab-birthdays" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-gift text-[#EA580C]"></i> वाढदिवसाच्या शुभेच्छा</h2>
+                <p class="text-xs text-slate-500 mt-0.5">पदाधिकारी व मान्यवरांना जनसंपर्क कार्यालयातर्फे शुभेच्छा संदेश पाठवा</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="birthdaysGrid"></div>
+        </section>
+
+        <!-- ==================== 13. PA Handover ==================== -->
+        <section id="tab-pa_handover" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm">
+                <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-exchange-alt text-[#14532D]"></i> PA Handover विनंती</h2>
+                <p class="text-xs text-slate-500 mt-0.5">PA-01 ते PA-12 या सर्व १२ स्वीय सहाय्यकांमध्ये प्रकरणे व फाइल्सचे सुरक्षित हस्तांतरण</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-[#431407] mb-4">नवीन हस्तांतरण नोंदवा</h3>
+                    <form onsubmit="submitPaHandover(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">फाइल / प्रकरणाचा तपशील *</label>
+                            <input type="text" id="hoTitle" required placeholder="उदा. NIV-112 वैद्यकीय मदत फाइल" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">हस्तांतरित करणारे PA (From) *</label>
+                            <select id="hoFrom" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">स्वीकारणारे PA (To) *</label>
+                            <select id="hoTo" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white font-semibold"></select>
+                        </div>
+                        <button type="submit" class="w-full green-gradient text-white text-xs font-bold py-2.5 rounded-xl shadow hover:opacity-95 transition">हस्तांतरण नोंदवा</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-orange-200 shadow-sm lg:col-span-2 overflow-x-auto">
+                    <h3 class="font-bold text-[#431407] mb-4">हस्तांतरण लॉग (Handover Log)</h3>
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-[#FFF0E0] border-b border-orange-200 text-xs font-bold text-[#7C2D12]">
+                            <tr><th class="p-3">क्र.</th><th class="p-3">प्रकरण</th><th class="p-3">कडून (From)</th><th class="p-3">कडे (To)</th><th class="p-3">स्थिती</th></tr>
+                        </thead>
+                        <tbody id="paHandoverTableBody" class="divide-y divide-orange-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 14. ऑडिट लॉग रिपोर्ट ==================== -->
+        <section id="tab-audit_log" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#431407] flex items-center gap-2"><i class="fas fa-shield-alt text-[#14532D]"></i> ऑडिट लॉग रिपोर्ट</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">पोर्टलवर झालेली प्रत्येक जोडणी (Create), बदल (Edit), हटवणे (Delete) आणि हस्तांतरण (Handover) कृती येथे आपोआप नोंदवली जाते.</p>
+                </div>
+                <span id="auditCountBadge" class="bg-[#14532D] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl shrink-0">एकूण नोंदी: 7</span>
+            </div>
+
+            <div class="bg-white p-4 rounded-3xl border border-orange-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-2" id="auditFilterButtons">
+                    <button onclick="setAuditFilter('all')" data-filter="all" class="audit-filter-btn bg-[#431407] text-white ring-2 ring-[#EA580C] px-3.5 py-2 rounded-xl text-xs font-bold transition">सर्व</button>
+                    <button onclick="setAuditFilter('Create')" data-filter="Create" class="audit-filter-btn bg-green-50 text-[#14532D] border border-green-200 hover:bg-green-100 px-3.5 py-2 rounded-xl text-xs font-bold transition">जोडले (Create)</button>
+                    <button onclick="setAuditFilter('Edit')" data-filter="Edit" class="audit-filter-btn bg-orange-50 text-[#C2410C] border border-orange-200 hover:bg-orange-100 px-3.5 py-2 rounded-xl text-xs font-bold transition">बदलले (Edit)</button>
+                    <button onclick="setAuditFilter('Delete')" data-filter="Delete" class="audit-filter-btn bg-red-50 text-red-800 border border-red-200 hover:bg-red-100 px-3.5 py-2 rounded-xl text-xs font-bold transition">हटवले (Delete)</button>
+                    <button onclick="setAuditFilter('Handover')" data-filter="Handover" class="audit-filter-btn bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 px-3.5 py-2 rounded-xl text-xs font-bold transition">हस्तांतरण (Handover)</button>
+                </div>
+                <div class="relative w-full lg:w-72">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="PA, विभाग किंवा तपशील शोधा..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-orange-200 focus:outline-none focus:border-[#EA580C]">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-orange-200 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#FFF0E0] border-b border-orange-200 text-xs font-bold text-[#7C2D12]">
+                        <tr>
+                            <th class="p-3">लॉग क्र.</th>
+                            <th class="p-3">वेळ (Timestamp)</th>
+                            <th class="p-3">कृती (Action)</th>
+                            <th class="p-3">विभाग</th>
+                            <th class="p-3">तपशील</th>
+                            <th class="p-3 bg-orange-100/70">जबाबदार PA / युझर</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditLogTableBody" class="divide-y divide-orange-100"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ==================== DATA STORES (Common Surnames Only) ====================
+        const paList = [
+            { code: 'PA-01', name: 'श्री. पाटील', area: 'बल्लारपूर शहर व विसापूर', role: 'विधिमंडळ कामकाज, तारांकित प्रश्न व विकासनिधी ट्रॅकिंग', pending: 12, completed: 128, phone: '919822000101' },
+            { code: 'PA-02', name: 'श्री. काळे', area: 'मुल तालुका व बेंबाळ', role: 'महसूल विभाग समन्वय, कार्यालयीन प्रशासन व दौरा नियोजन', pending: 18, completed: 110, phone: '919822000102' },
+            { code: 'PA-03', name: 'श्री. गोरे', area: 'पोंभुर्णा तालुका संपूर्ण', role: 'कृषी, सिंचन, पांदण रस्ते व ग्रामपंचायत निधी पाठपुरावा', pending: 15, completed: 96, phone: '919822000103' },
+            { code: 'PA-04', name: 'श्री. पवार', area: 'वैद्यकीय कक्ष (संपूर्ण क्षेत्र)', role: 'मुख्यमंत्री सहायता निधी (CMRF), रुग्णालय समन्वय व दिव्यांग कल्याण', pending: 8, completed: 198, phone: '919822000104' },
+            { code: 'PA-05', name: 'श्री. देशमुख', area: 'कोठारी, बामणी व वनव्याप्त गावे', role: 'वन विभाग परवानग्या, महावितरण (MSEDCL) व रस्ते बांधकाम', pending: 14, completed: 88, phone: '919822000105' },
+            { code: 'PA-06', name: 'श्री. फुले', area: 'चंद्रपूर व जनसंपर्क', role: 'प्रसिद्धी पत्रके, बैठकांचे इतिवृत्त, शुभेच्छा संदेश व निमंत्रणे', pending: 9, completed: 79, phone: '919822000106' },
+            { code: 'PA-07', name: 'श्री. मोरे', area: 'शिक्षण व क्रीडा विभाग', role: 'शाळा सुधारणा, स्मार्ट क्लासरूम, शिष्यवृत्ती व क्रीडा महोत्सव', pending: 11, completed: 65, phone: '919822000107' },
+            { code: 'PA-08', name: 'श्री. जाधव', area: 'जलजीवन मिशन व पाणीपुरवठा', role: 'नळ पाणीपुरवठा योजना, जलकुंभ व स्वच्छता प्रकल्प आढावा', pending: 14, completed: 80, phone: '919822000108' },
+            { code: 'PA-09', name: 'श्री. शिंदे', area: 'नगर परिषद व नागरी सुविधा', role: 'अंतर्गत रस्ते, भूमिगत गटार, पथदिवे व उद्यान विकास प्रकल्प', pending: 17, completed: 95, phone: '919822000109' },
+            { code: 'PA-10', name: 'श्री. कदम', area: 'महिला व बालविकास व बचत गट', role: 'महिला बचत गट सक्षमीकरण, अंगणवाडी इमारती व सामाजिक योजना', pending: 8, completed: 60, phone: '919822000110' },
+            { code: 'PA-11', name: 'श्री. गायकवाड', area: 'रोजगार व कौशल्य विकास', role: 'औद्योगिक वसाहत (MIDC) समन्वय, रोजगार मेळावे व प्रशिक्षण केंद्र', pending: 14, completed: 68, phone: '919822000111' },
+            { code: 'PA-12', name: 'श्री. चव्हाण', area: 'ई-ऑफिस डेटा व डिजिटल तक्रार', role: 'आवक-जावक नोंदी, संगणकीय डेटा संकलन व साप्ताहिक अहवाल', pending: 5, completed: 142, phone: '919822000112' }
+        ];
+
+        let urgentItems = [
+            { id: 'URG-1', title: 'CMRF हृदय शस्त्रक्रिया निधी मंजुरी (NIV-102)', pa: 'PA-04 (श्री. पवार)', read: false },
+            { id: 'URG-2', title: 'विसापूर जलवाहिनी दुरुस्ती आढावा बैठक', pa: 'PA-01 (श्री. पाटील)', read: false },
+            { id: 'URG-3', title: 'पोंभुर्णा अतिवृष्टी नुकसान भरपाई अहवाल', pa: 'PA-03 (श्री. गोरे)', read: false }
+        ];
+
+        let autoNivedans = [
+            { outward: 'OUT-2026-412', date: '२३/१२/२०२६', subject: 'बेंबाळ अप्पर तहसील कार्यालय स्थापना प्रस्ताव', to: 'मा. अपर मुख्य सचिव (महसूल)', cc: 'जिल्हाधिकारी, चंद्रपूर; उपविभागीय अधिकारी', pa: 'PA-02 (श्री. काळे)' },
+            { outward: 'OUT-2026-411', date: '२२/१२/२०२६', subject: 'पोंभुर्णा अतिवृष्टी नुकसान भरपाई अनुदान वितरण', to: 'मा. जिल्हाधिकारी, चंद्रपूर', cc: 'तहसीलदार, पोंभुर्णा; कृषी अधिकारी', pa: 'PA-03 (श्री. गोरे)' }
+        ];
+
+        const vikaskameList = [
+            { code: 'VK-001', area: 'बल्लारपूर (विसापूर)', dept: 'सार्वजनिक बांधकाम', title: 'मुख्य मार्ग चौपदरीकरण व पथदिवे', leader: 'श्री. पाटील', pa: 'PA-01 (श्री. पाटील)', budget: '₹ १२.५० कोटी', status: 'पूर्ण' },
+            { code: 'VK-034', area: 'मुल (बेंबाळ)', dept: 'ग्रामविकास', title: 'भव्य सांस्कृतिक सभागृह व व्यायामशाळा', leader: 'श्री. काळे', pa: 'PA-02 (श्री. काळे)', budget: '₹ ३.८० कोटी', status: 'सुरू' },
+            { code: 'VK-078', area: 'पोंभुर्णा (चिंतलधाबा)', dept: 'पाणीपुरवठा', title: '१२ गावांसाठी प्रादेशिक नळ योजना', leader: 'श्री. गोरे', pa: 'PA-03 (श्री. गोरे)', budget: '₹ १८.२० कोटी', status: 'पूर्ण' },
+            { code: 'VK-112', area: 'चंद्रपूर', dept: 'सार्वजनिक बांधकाम', title: 'अंतर्गत सिमेंट रस्ते व भूमिगत गटार', leader: 'श्री. पवार', pa: 'PA-06 (श्री. फुले)', budget: '₹ ६.४० कोटी', status: 'सुरू' },
+            { code: 'VK-145', area: 'बल्लारपूर (कोठारी)', dept: 'आरोग्य', title: 'प्राथमिक आरोग्य केंद्र व सोलर सिस्टीम', leader: 'श्री. देशमुख', pa: 'PA-05 (श्री. देशमुख)', budget: '₹ ४.१५ कोटी', status: 'पूर्ण' },
+            { code: 'VK-189', area: 'मुल (मारोडा)', dept: 'शिक्षण', title: '२५ जि. प. शाळांमध्ये स्मार्ट क्लासरूम', leader: 'श्री. फुले', pa: 'PA-07 (श्री. मोरे)', budget: '₹ २.९० कोटी', status: 'निविदा स्तर' },
+            { code: 'VK-223', area: 'पोंभुर्णा (चेक ठाणा)', dept: 'कृषी', title: 'शेतकऱ्यांसाठी बारमाही पांदण रस्ते', leader: 'श्री. मोरे', pa: 'PA-03 (श्री. गोरे)', budget: '₹ ५.३० कोटी', status: 'सुरू' },
+            { code: 'VK-267', area: 'बल्लारपूर शहर', dept: 'नगर विकास', title: 'नवीन जलकुंभ व उद्यान सुशोभीकरण', leader: 'श्री. जाधव', pa: 'PA-09 (श्री. शिंदे)', budget: '₹ ७.१० कोटी', status: 'पूर्ण' },
+            { code: 'VK-310', area: 'चंद्रपूर', dept: 'महिला व बालविकास', title: 'आधुनिक अंगणवाडी इमारती बांधकाम', leader: 'श्री. शिंदे', pa: 'PA-10 (श्री. कदम)', budget: '₹ ३.२० कोटी', status: 'पूर्ण' },
+            { code: 'VK-354', area: 'मुल (चिचपल्ली)', dept: 'पाणीपुरवठा', title: 'जलजीवन मिशन नळ जोडणी प्रकल्प', leader: 'श्री. कदम', pa: 'PA-08 (श्री. जाधव)', budget: '₹ ४.७५ कोटी', status: 'सुरू' }
+        ];
+
+        let assurances = [
+            { id: 'AS-01', text: 'विसापूर प्राथमिक आरोग्य केंद्रासाठी नवीन रुग्णवाहिका उपलब्ध करून देणे', place: 'विसापूर, ता. बल्लारपूर', dateTime: '१५/१२/२०२६ • सकाळी ११:००', status: 'पूर्ण', pa: 'PA-04 (श्री. पवार)' },
+            { id: 'AS-02', text: 'बेंबाळ बसस्थानक सुशोभीकरण व प्रवासी निवारा शेड उभारणे', place: 'बेंबाळ, ता. मुल', dateTime: '१८/१२/२०२६ • दुपारी २:३०', status: 'सुरू', pa: 'PA-02 (श्री. काळे)' },
+            { id: 'AS-03', text: 'पोंभुर्णा बाजार समिती परिसरात शेतकरी विश्रांतीगृह बांधकाम', place: 'पोंभुर्णा शहर', dateTime: '१९/१२/२०२६ • सायंकाळी ५:००', status: 'प्रलंबित', pa: 'PA-03 (श्री. गोरे)' },
+            { id: 'AS-04', text: 'कोठारी हायस्कूलमधील संगणक प्रयोगशाळेचे आधुनिकीकरण', place: 'कोठारी, ता. बल्लारपूर', dateTime: '२०/१२/२०२६ • सकाळी १०:४५', status: 'सुरू', pa: 'PA-07 (श्री. मोरे)' },
+            { id: 'AS-05', text: 'बल्लारपूर प्रभाग क्र. ४ मधील अंतर्गत पथदिवे व एलईडी काम पूर्ण करणे', place: 'बल्लारपूर शहर', dateTime: '२१/१२/२०२६ • सायंकाळी ६:१५', status: 'पूर्ण', pa: 'PA-09 (श्री. शिंदे)' },
+            { id: 'AS-06', text: 'चिंचपल्ली गावासाठी जलजीवन मिशन अंतर्गत स्वतंत्र जलकुंभ मंजुरी', place: 'चिंचपल्ली, ता. मुल', dateTime: '२२/१२/२०२६ • दुपारी १:००', status: 'प्रलंबित', pa: 'PA-08 (श्री. जाधव)' }
+        ];
+
+        let visitors = [
+            { time: 'सकाळी १०:३०', name: 'श्री. पाटील', taluka: 'बल्लारपूर', purpose: 'वैद्यकीय मदत (CMRF)', meet: 'PA-04 (श्री. पवार)' },
+            { time: 'सकाळी ११:१५', name: 'सौ. देशमुख', taluka: 'मुल', purpose: 'रस्ता दुरुस्ती निवेदन', meet: 'मा. भाऊ' },
+            { time: 'सकाळी ११:४५', name: 'श्री. काळे', taluka: 'पोंभुर्णा', purpose: 'पीक विमा अनुदान', meet: 'PA-03 (श्री. गोरे)' },
+            { time: 'दुपारी १२:१५', name: 'श्री. शिंदे', taluka: 'चंद्रपूर', purpose: 'पाणीपुरवठा तक्रार', meet: 'PA-08 (श्री. जाधव)' }
+        ];
+
+        const specialFiles = [
+            { id: 'FILE-01', title: '९ तालुक्यांचे नक्षलग्रस्त प्रोत्साहन भत्ते पुनर्स्थापना', summary: '१३ जुलै २०२५, ७ ऑक्टोबर २०२५ आणि २८ एप्रिल २०२६ रोजी मा. मुख्यमंत्र्यांना पत्रे पाठवली आहेत. सामान्य प्रशासन विभागाकडे प्रस्ताव अभिप्रायासाठी असून पुढील अधिवेशनात तारांकित प्रश्न दाखल केला आहे.', pa: 'PA-01 (श्री. पाटील)', updated: '२३/१२/२०२६' },
+            { id: 'FILE-02', title: 'बेंबाळ (ता. मुल) येथे नवीन अप्पर तहसील कार्यालय', summary: '९ सज्जे व २५ गावांसाठी प्रस्ताव तयार करून मा. महसूल मंत्री व जिल्हाधिकारी यांच्याकडे सादर केला आहे. संयुक्त अहवाल प्राप्त होण्याच्या टप्प्यावर आहे.', pa: 'PA-02 (श्री. काळे)', updated: '२२/१२/२०२६' }
+        ];
+
+        let followUps = [
+            { id: 'FL-01', title: 'CMRF हृदय शस्त्रक्रिया निधी मंजुरी पत्र', pa: 'PA-04 (श्री. पवार)', phone: '919822000104', due: '२४/१२/२०२६ • १७:००', autoStatus: 'ऑटो-जनरेट केलेले' },
+            { id: 'FL-02', title: 'पोंभुर्णा अतिवृष्टी पंचनामा अंतिम यादी', pa: 'PA-03 (श्री. गोरे)', phone: '919822000103', due: '२४/१२/२०२६ • १५:००', autoStatus: 'ऑटो-जनरेट केलेले' },
+            { id: 'FL-03', title: 'विसापूर जलवाहिनी दुरुस्ती आढावा बैठक', pa: 'PA-01 (श्री. पाटील)', phone: '919822000101', due: '२४/१२/२०२६ • १८:००', autoStatus: 'ऑटो-जनरेट केलेले' },
+            { id: 'FL-04', title: 'मुल सांस्कृतिक सभागृह कामाचा प्रगती अहवाल', pa: 'PA-02 (श्री. काळे)', phone: '919822000102', due: '२५/१२/२०२६ • ११:००', autoStatus: 'शेड्यूल केलेले' }
+        ];
+
+        let publicInvites = [
+            { id: 'INV-P1', title: 'जिल्हास्तरीय क्रीडा पुरस्कार वितरण सोहळा', place: 'चंद्रपूर सभागृह', date: '२७ डिसेंबर २०२६', remark: 'मा. भाऊ स्वतः जातील' },
+            { id: 'INV-P2', title: 'बल्लारपूर ग्रंथालय वर्धापनदिन कार्यक्रम', place: 'बल्लारपूर', date: '२९ डिसेंबर २०२६', remark: 'PA जातील' }
+        ];
+        let privateInvites = [
+            { id: 'INV-R1', title: 'श्री. पाटील यांच्या मुलीचा विवाह सोहळा', place: 'मुल', date: '२८ डिसेंबर २०२६', remark: 'मा. भाऊ स्वतः जातील' },
+            { id: 'INV-R2', title: 'श्री. देशमुख यांच्या वाढदिवस स्नेहभोजन', place: 'पोंभुर्णा', date: '३० डिसेंबर २०२६', remark: 'शुभेच्छा संदेश पाठवावा' }
+        ];
+
+        let birthdays = [
+            { name: 'श्री. पाटील', role: 'शहर पदाधिकारी, बल्लारपूर', wished: false },
+            { name: 'सौ. काळे', role: 'महिला पदाधिकारी, मुल', wished: false },
+            { name: 'श्री. गोरे', role: 'तालुका समन्वयक पदाधिकारी, पोंभुर्णा', wished: true },
+            { name: 'श्री. पवार', role: 'युवा पदाधिकारी, विसापूर', wished: false },
+            { name: 'श्री. देशमुख', role: 'पदाधिकारी, चंद्रपूर', wished: false },
+            { name: 'श्री. फुले', role: 'प्रभाग पदाधिकारी, बल्लारपूर', wished: false }
+        ];
+
+        let handoverLog = [
+            { id: 'HO-101', title: 'NIV-102 हृदय शस्त्रक्रिया CMRF फाइल', from: 'PA-02 (श्री. काळे)', to: 'PA-04 (श्री. पवार)', status: 'पूर्ण झाले' },
+            { id: 'HO-102', title: 'विद्युत रोहित्र दुरुस्ती प्रकरण', from: 'PA-03 (श्री. गोरे)', to: 'PA-05 (श्री. देशमुख)', status: 'पाठपुरावा सुरू' }
+        ];
+
+        let meetingsList = [
+            { date: '२४/१२/२०२६', time: 'सकाळी ११:००', place: 'जनसंपर्क कार्यालय, बल्लारपूर', subject: 'बल्लारपूर शहर विकासकामे व पथदिवे आढावा बैठक', pa: 'PA-01 (श्री. पाटील)' },
+            { date: '२५/१२/२०२६', time: 'दुपारी ०३:००', place: 'तहसील सभागृह, मुल', subject: 'बेंबाळ अप्पर तहसील कार्यालय प्रस्ताव समन्वय बैठक', pa: 'PA-02 (श्री. काळे)' },
+            { date: '२७/१२/२०२६', time: 'सकाळी १०:३०', place: 'जिल्हाधिकारी कार्यालय, चंद्रपूर', subject: 'पोंभुर्णा व चंद्रपूर रस्ते दुरुस्ती व पाणीपुरवठा आढावा', pa: 'PA-06 (श्री. फुले)' }
+        ];
+
+        let newsList = [
+            { date: '२३/१२/२०२६', media: 'दै. लोकमत', title: 'बल्लारपूर विधानसभा क्षेत्रात ३५४ विकासकामांना गती; निधीचे विक्रमी वाटप', taluka: 'बल्लारपूर' },
+            { date: '२२/१२/२०२६', media: 'दै. सकाळ', title: 'बेंबाळ अप्पर तहसील कार्यालय प्रस्तावासाठी विधानसभेत पाठपुरावा सुरू', taluka: 'मुल' },
+            { date: '२१/१२/२०२६', media: 'दै. तरुण भारत', title: 'पोंभुर्णा व चंद्रपूर भागातील पाणीपुरवठा योजनांचा आढावा संपन्न', taluka: 'पोंभुर्णा' }
+        ];
+
+        let currentAuditFilter = 'all';
+        let auditLogs = [
+            { id: 'AUD-107', time: '२३/१२/२०२६ • ११:०० PM', action: 'Edit', section: 'निवेदन', description: 'OUT-2026-412 निवेदनाची सद्यस्थिती अद्ययावत केली', user: 'PA-01 (श्री. पाटील)' },
+            { id: 'AUD-106', time: '२३/१२/२०२६ • १०:१५ PM', action: 'Create', section: 'मा. भाऊंची आश्वासने', description: 'CMRF रुग्णवाहिका आश्वासन (AS-01) जोडले', user: 'PA-04 (श्री. पवार)' },
+            { id: 'AUD-105', time: '२३/१२/२०२६ • ०९:४० PM', action: 'Delete', section: 'फॉलो-अप रिमाइंडर', description: 'डुप्लिकेट फॉलो-अप रिमाइंडर (FL-09) हटवला', user: 'PA-02 (श्री. काळे)' },
+            { id: 'AUD-104', time: '२३/१२/२०२६ • ०८:२० PM', action: 'Handover', section: 'PA Handover', description: 'विद्युत रोहित्र फाइल PA-05 (श्री. देशमुख) यांच्याकडे हस्तांतरित केली', user: 'PA-03 (श्री. गोरे)' },
+            { id: 'AUD-103', time: '२३/१२/२०२६ • ०६:५० PM', action: 'Edit', section: 'निमंत्रणे', description: 'क्रीडा पुरस्कार सोहळा अभिप्राय "मा. भाऊ स्वतः जातील" असा बदलला', user: 'PA-06 (श्री. फुले)' },
+            { id: 'AUD-102', time: '२३/१२/२०२६ • ०५:१० PM', action: 'Create', section: 'अभ्यागत नोंदवही', description: 'श्री. पाटील यांची वैद्यकीय मदत भेट नोंदवली', user: 'PA-04 (श्री. पवार)' },
+            { id: 'AUD-101', time: '२३/१२/२०२६ • ०३:३० PM', action: 'Create', section: 'निवेदन', description: 'OUT-2026-411 अतिवृष्टी अनुदान पत्र ऑटो-स्कॅन करून जोडले', user: 'PA-03 (श्री. गोरे)' }
+        ];
+
+        const tabMetaMap = {
+            dashboard: { label: 'मुख्य आढावा', icon: 'fas fa-chart-pie' },
+            nivedan: { label: 'निवेदन व्यवस्थापन', icon: 'fas fa-file-signature' },
+            vikaskame: { label: '३५४ विकासकामे', icon: 'fas fa-city' },
+            visitors: { label: 'अभ्यागत नोंदवही', icon: 'fas fa-user-friends' },
+            special_files: { label: 'विशेष फाइल्स व समरी', icon: 'fas fa-folder-open' },
+            adhiveshan: { label: 'अधिवेशन कामकाज', icon: 'fas fa-landmark' },
+            assurances: { label: 'मा. भाऊंची आश्वासने', icon: 'fas fa-handshake' },
+            followup: { label: 'फॉलो-अप रिमाइंडर', icon: 'fas fa-clock' },
+            invitations: { label: 'निमंत्रणे', icon: 'fas fa-envelope-open-text' },
+            pa_duties: { label: '१२ स्वीय सहाय्यक', icon: 'fas fa-users-cog' },
+            daure: { label: 'दौरे व क्षेत्रभेटी', icon: 'fas fa-car' },
+            birthdays: { label: 'वाढदिवसाच्या शुभेच्छा', icon: 'fas fa-gift' },
+            pa_handover: { label: 'PA Handover विनंती', icon: 'fas fa-exchange-alt' },
+            audit_log: { label: 'ऑडिट लॉग रिपोर्ट', icon: 'fas fa-shield-alt' }
+        };
+
+        let chartInstances = {};
+
+        // ==================== UTILITIES ====================
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        function getFormattedTimestamp() {
+            const now = new Date();
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const y = now.getFullYear();
+            const t = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            return `${d}/${m}/${y} • ${t}`;
+        }
+
+        function addAuditLog(actionType, section, description, userPa = 'ई-ऑफिस सिस्टीम') {
+            auditLogs.unshift({
+                id: 'AUD-' + (101 + auditLogs.length),
+                time: getFormattedTimestamp(),
+                action: actionType,
+                section,
+                description,
+                user: userPa
+            });
+            renderAuditLogs();
+        }
+
+        function handleGlobalSearch(q) {
+            const val = (q || '').trim().toLowerCase();
+            if (!val) return;
+            const match = Object.keys(tabMetaMap).find(k => tabMetaMap[k].label.toLowerCase().includes(val));
+            if (match) switchMainTab(match);
+        }
+
+        function toggleUrgentDropdown(e) {
+            if (e) e.stopPropagation();
+            document.getElementById('urgentDropdownPanel').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('notificationWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('urgentDropdownPanel').classList.add('hidden');
+            }
+        });
+
+        function markUrgentRead(idx) {
+            const item = urgentItems[idx];
+            if (item && !item.read) {
+                item.read = true;
+                addAuditLog('Edit', 'अतितातडीची सूचना', `"${item.title}" वाचले म्हणून चिन्हांकित केले`, item.pa);
+                renderUrgentItems();
+                showToast('सूचना वाचली म्हणून चिन्हांकित केली!');
+            }
+        }
+
+        function renderUrgentItems() {
+            const unreadCount = urgentItems.filter(i => !i.read).length;
+            const badge = document.getElementById('urgentBadgeCount');
+            badge.textContent = unreadCount;
+            badge.classList.toggle('hidden', unreadCount === 0);
+            document.getElementById('urgentHeaderPill').textContent = `${unreadCount} प्रलंबित`;
+
+            document.getElementById('urgentItemsContainer').innerHTML = urgentItems.map((item, idx) => `
+                <div class="p-3.5 flex items-start justify-between gap-3 ${item.read ? 'bg-orange-50/40 opacity-70' : 'bg-white'}">
+                    <div class="text-xs">
+                        <p class="font-bold ${item.read ? 'text-slate-600 line-through' : 'text-[#C2410C]'}">${item.title}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${item.pa}</p>
+                    </div>
+                    ${item.read
+                        ? '<span class="text-[10px] font-bold text-[#14532D] bg-green-50 px-2 py-1 rounded-lg border border-green-200 shrink-0">वाचले</span>'
+                        : `<button onclick="markUrgentRead(${idx})" class="text-[10px] font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white px-2.5 py-1 rounded-lg shrink-0 transition">Mark Read</button>`
+                    }
+                </div>
+            `).join('');
+        }
+
+        // ==================== NAVIGATION ====================
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.top-nav-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+            });
+            const meta = tabMetaMap[tabId] || { label: tabId, icon: 'fas fa-folder' };
+            document.getElementById('activeTabName').textContent = meta.label;
+            document.getElementById('activeTabIcon').className = meta.icon + ' text-sm';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSub(group, sub) {
+            if (group === 'nivedan') {
+                document.getElementById('nivedan-sub-upload').classList.toggle('hidden', sub !== 'upload');
+                document.getElementById('nivedan-sub-list').classList.toggle('hidden', sub !== 'list');
+                document.getElementById('nivedan-sub-stats').classList.toggle('hidden', sub !== 'stats');
+                document.getElementById('niv-btn-upload').classList.toggle('active', sub === 'upload');
+                document.getElementById('niv-btn-list').classList.toggle('active', sub === 'list');
+                document.getElementById('niv-btn-stats').classList.toggle('active', sub === 'stats');
+                if (sub === 'stats') initNivedanStats();
+            } else if (group === 'vikas') {
+                document.getElementById('vikas-sub-list').classList.toggle('hidden', sub !== 'list');
+                document.getElementById('vikas-sub-stats').classList.toggle('hidden', sub !== 'stats');
+                document.getElementById('vik-btn-list').classList.toggle('active', sub === 'list');
+                document.getElementById('vik-btn-stats').classList.toggle('active', sub === 'stats');
+                if (sub === 'stats') initVikasStats();
+            } else if (group === 'visitors') {
+                document.getElementById('visitors-sub-list').classList.toggle('hidden', sub !== 'list');
+                document.getElementById('visitors-sub-stats').classList.toggle('hidden', sub !== 'stats');
+                document.getElementById('vis-btn-list').classList.toggle('active', sub === 'list');
+                document.getElementById('vis-btn-stats').classList.toggle('active', sub === 'stats');
+                if (sub === 'stats') initVisitorStats();
+            } else if (group === 'invitations') {
+                document.getElementById('invitations-sub-public').classList.toggle('hidden', sub !== 'public');
+                document.getElementById('invitations-sub-private').classList.toggle('hidden', sub !== 'private');
+                document.getElementById('inv-btn-public').classList.toggle('active', sub === 'public');
+                document.getElementById('inv-btn-private').classList.toggle('active', sub === 'private');
+            } else if (group === 'daure') {
+                document.getElementById('daure-sub-tours').classList.toggle('hidden', sub !== 'tours');
+                document.getElementById('daure-sub-meetings').classList.toggle('hidden', sub !== 'meetings');
+                document.getElementById('daure-sub-news').classList.toggle('hidden', sub !== 'news');
+                document.getElementById('dau-btn-tours').classList.toggle('active', sub === 'tours');
+                document.getElementById('dau-btn-meetings').classList.toggle('active', sub === 'meetings');
+                document.getElementById('dau-btn-news').classList.toggle('active', sub === 'news');
+            }
+        }
+
+        function populatePaSelects() {
+            const optionsHtml = paList.map(p => `<option value="${p.code} (${p.name})">${p.code} (${p.name})</option>`).join('');
+            ['autoPa', 'asPa', 'remPa', 'mtgPa', 'hoFrom', 'hoTo'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = optionsHtml;
+            });
+            const visMeet = document.getElementById('visMeet');
+            if (visMeet) visMeet.innerHTML = `<option value="मा. भाऊ">मा. भाऊ</option>` + optionsHtml;
+            const hoTo = document.getElementById('hoTo');
+            if (hoTo) hoTo.selectedIndex = 1;
+        }
+
+        // ==================== MODULE RENDERERS & HANDLERS ====================
+        function simulateAutoExtract(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('autoDate').value = '२४/१२/२०२६';
+            document.getElementById('autoOutward').value = 'OUT-2026-' + (413 + autoNivedans.length);
+            document.getElementById('autoSubject').value = `अपलोड फाइल (${file.name}) मधून काढलेला विषय: विकासनिधी व रस्ते दुरुस्ती`;
+            document.getElementById('autoTo').value = 'मा. जिल्हाधिकारी, चंद्रपूर';
+            document.getElementById('autoCc').value = 'तहसीलदार, बल्लारपूर; कार्यकारी अभियंता (PWD)';
+            showToast('पत्रातील तारीख, जावक क्र., विषय, प्रति व प्रतुलिपी आपोआप भरली आहे!');
+        }
+
+        function saveAutoNivedan(e) {
+            e.preventDefault();
+            const outward = document.getElementById('autoOutward').value;
+            if (!outward) { showToast('कृपया आधी पत्र अपलोड करा!'); return; }
+            const entry = {
+                outward,
+                date: document.getElementById('autoDate').value,
+                subject: document.getElementById('autoSubject').value,
+                to: document.getElementById('autoTo').value,
+                cc: document.getElementById('autoCc').value,
+                pa: document.getElementById('autoPa').value
+            };
+            autoNivedans.unshift(entry);
+            addAuditLog('Create', 'निवेदन', `${entry.outward}: "${entry.subject}" ऑटो-स्कॅनद्वारे सेव्ह केले`, entry.pa);
+            renderAutoNivedan();
+            e.target.reset();
+            showToast('माहिती कोणत्याही टायपिंगशिवाय सेव्ह झाली!');
+        }
+
+        function deleteNivedan(idx) {
+            const removed = autoNivedans[idx];
+            autoNivedans.splice(idx, 1);
+            addAuditLog('Delete', 'निवेदन', `${removed.outward}: "${removed.subject}" नोंद हटवली`, removed.pa);
+            renderAutoNivedan();
+            showToast(`निवेदन ${removed.outward} हटवले गेले व ऑडिट लॉगमध्ये नोंद झाली!`);
+        }
+
+        function renderAutoNivedan() {
+            document.getElementById('nivedanAutoTable').innerHTML = autoNivedans.map((n, idx) => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="p-3 font-bold text-[#EA580C]">${n.outward}</td>
+                    <td class="p-3">${n.date}</td>
+                    <td class="p-3 font-semibold">${n.subject}</td>
+                    <td class="p-3">${n.to}</td>
+                    <td class="p-3 text-slate-500">${n.cc}</td>
+                    <td class="p-3 font-bold bg-orange-50/40 text-[#C2410C]">${n.pa}</td>
+                    <td class="p-3 text-center">
+                        <button onclick="deleteNivedan(${idx})" title="निवेदन हटवा" class="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition">
+                            <i class="fas fa-trash-alt text-xs"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function addAssurance(e) {
+            e.preventDefault();
+            const newId = 'AS-' + String(assurances.length + 1).padStart(2, '0');
+            const newAssurance = {
+                id: newId,
+                text: document.getElementById('asText').value.trim(),
+                place: document.getElementById('asPlace').value.trim(),
+                dateTime: document.getElementById('asDateTime').value.trim(),
+                status: document.getElementById('asStatus').value,
+                pa: document.getElementById('asPa').value
+            };
+            assurances.unshift(newAssurance);
+            addAuditLog('Create', 'मा. भाऊंची आश्वासने', `${newId}: "${newAssurance.text}" (${newAssurance.place}) जोडले`, newAssurance.pa);
+            renderAssurances();
+            e.target.reset();
+            showToast('नवीन आश्वासन यशस्वीरित्या नोंदवले गेले!');
+        }
+
+        function updateAssuranceStatus(idx, newStatus) {
+            const target = assurances[idx];
+            const oldStatus = target.status;
+            target.status = newStatus;
+            addAuditLog('Edit', 'मा. भाऊंची आश्वासने', `${target.id} ची स्थिती "${oldStatus}" वरून "${newStatus}" अशी बदलली`, target.pa);
+            renderAssurances();
+            showToast(`आश्वासन ${target.id} ची सद्यस्थिती "${newStatus}" अशी अद्ययावत झाली!`);
+        }
+
+        function renderAssurances() {
+            const countStr = String(assurances.length).padStart(2, '0');
+            document.getElementById('assuranceCountBadge').textContent = `एकूण: ${countStr}`;
+            document.getElementById('dashAssuranceCount').textContent = countStr;
+            document.getElementById('assurancesTableBody').innerHTML = assurances.map((a, idx) => {
+                const badgeClass = a.status === 'पूर्ण'
+                    ? 'bg-green-100 text-[#14532D] border-green-200'
+                    : a.status === 'सुरू'
+                    ? 'bg-orange-100 text-[#C2410C] border-orange-200'
+                    : 'bg-red-100 text-red-800 border-red-200';
+                return `
+                    <tr class="hover:bg-orange-50/40 transition">
+                        <td class="p-3 font-bold text-[#EA580C]">${a.id}</td>
+                        <td class="p-3 font-semibold text-[#431407]">${a.text}</td>
+                        <td class="p-3 text-slate-700">${a.place}</td>
+                        <td class="p-3 text-slate-600 text-xs">${a.dateTime}</td>
+                        <td class="p-3">
+                            <select onchange="updateAssuranceStatus(${idx}, this.value)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeClass}">
+                                <option value="प्रलंबित" ${a.status==='प्रलंबित'?'selected':''}>प्रलंबित</option>
+                                <option value="सुरू" ${a.status==='सुरू'?'selected':''}>सुरू</option>
+                                <option value="पूर्ण" ${a.status==='पूर्ण'?'selected':''}>पूर्ण</option>
+                            </select>
+                        </td>
+                        <td class="p-3 font-bold bg-orange-50/40 text-[#C2410C]">${a.pa}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function addVisitor(e) {
+            e.preventDefault();
+            const entry = {
+                time: 'आत्ताच',
+                name: document.getElementById('visName').value.trim(),
+                taluka: document.getElementById('visTaluka').value,
+                purpose: document.getElementById('visPurpose').value.trim(),
+                meet: document.getElementById('visMeet').value
+            };
+            visitors.unshift(entry);
+            addAuditLog('Create', 'अभ्यागत नोंदवही', `${entry.name} (${entry.taluka}) - "${entry.purpose}" भेट नोंदवली`, entry.meet);
+            renderVisitors();
+            e.target.reset();
+            showToast('अभ्यागत नोंदवहीत नोंद केली!');
+        }
+
+        function renderVisitors() {
+            document.getElementById('visitorTableBody').innerHTML = visitors.map(v => `
+                <tr class="hover:bg-orange-50/40 transition"><td class="p-3">${v.time}</td><td class="p-3 font-bold">${v.name}</td><td class="p-3">${v.taluka}</td><td class="p-3">${v.purpose}</td><td class="p-3 font-semibold text-[#EA580C]">${v.meet}</td></tr>
+            `).join('');
+        }
+
+        function sendWhatsApp(phone, title, pa) {
+            const msg = encodeURIComponent(`नमस्कार ${pa}, सिस्टीम ऑटो फॉलो-अप अलर्ट: आज "${title}" या प्रकरणाचा पाठपुरावा घेणे आवश्यक आहे. — जनसंपर्क कार्यालय, बल्लारपूर.`);
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+            showToast(`${pa} यांना आजचा ऑटो-अलर्ट WhatsApp वर उघडला!`);
+        }
+
+        function sendAllAutoWhatsApp() {
+            showToast(`सर्व ${followUps.length} PA ना आजचे स्वयंचलित फॉलो-अप WhatsApp अलर्ट रांगेत पाठवले गेले!`);
+        }
+
+        function addScheduledReminder(e) {
+            e.preventDefault();
+            const subject = document.getElementById('remSubject').value.trim();
+            const paText = document.getElementById('remPa').value;
+            const dateVal = document.getElementById('remDate').value;
+            const timeVal = document.getElementById('remTime').value;
+            const paObj = paList.find(p => paText.startsWith(p.code)) || paList[0];
+            const formattedDate = dateVal.split('-').reverse().join('/');
+            const dueText = `${formattedDate} • ${timeVal}`;
+            const newId = 'FL-' + String(followUps.length + 1).padStart(2, '0');
+            followUps.unshift({ id: newId, title: subject, pa: paText, phone: paObj.phone, due: dueText, autoStatus: 'Auto Alert Ready' });
+            addAuditLog('Create', 'फॉलो-अप रिमाइंडर', `${newId}: "${subject}" (${dueText}) ऑटो रिमाइंडर सेट केला`, paText);
+            renderFollowUps();
+            e.target.reset();
+            showToast(`${paText} साठी ${formattedDate} रोजी ${timeVal} चा ऑटो रिमाइंडर सेट केला!`);
+        }
+
+        function deleteFollowUp(idx) {
+            const removed = followUps[idx];
+            followUps.splice(idx, 1);
+            addAuditLog('Delete', 'फॉलो-अप रिमाइंडर', `${removed.id}: "${removed.title}" रिमाइंडर हटवला`, removed.pa);
+            renderFollowUps();
+            showToast(`रिमाइंडर ${removed.id} हटवला गेला व ऑडिट लॉगमध्ये नोंद झाली!`);
+        }
+
+        function renderFollowUps() {
+            document.getElementById('followupGrid').innerHTML = followUps.map((f, idx) => `
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex items-center justify-between gap-4">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="text-xs font-bold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-lg">${f.due}</span>
+                            <span class="text-[11px] font-bold text-[#14532D] bg-green-50 px-2 py-0.5 rounded-lg border border-green-200">${f.autoStatus}</span>
+                        </div>
+                        <h3 class="font-bold text-[#431407] text-sm">${f.title}</h3>
+                        <p class="text-xs text-slate-600 mt-1">जबाबदार: <strong>${f.pa}</strong></p>
+                        <p class="text-[11px] text-slate-500 bg-[#FFF5EB] p-2 rounded-xl mt-2 border border-orange-100">ऑटो संदेश: "आज ${f.title} या प्रकरणाचा फॉलो-अप घ्यावा."</p>
+                    </div>
+                    <div class="flex flex-col gap-2 shrink-0">
+                        <button onclick="sendWhatsApp('${f.phone}','${f.title}','${f.pa}')" title="Auto WhatsApp" class="w-11 h-11 rounded-full bg-[#138808] hover:bg-[#14532D] text-white shadow-md flex items-center justify-center transition">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </button>
+                        <button onclick="deleteFollowUp(${idx})" title="रिमाइंडर हटवा" class="w-11 h-11 rounded-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 flex items-center justify-center transition">
+                            <i class="fas fa-trash-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateInviteRemark(type, idx, val) {
+            const list = type === 'public' ? publicInvites : privateInvites;
+            const target = list[idx];
+            const oldRemark = target.remark;
+            target.remark = val;
+            addAuditLog('Edit', 'निमंत्रणे', `"${target.title}" चा अभिप्राय "${oldRemark}" वरून "${val}" असा बदलला`, 'PA-06 (श्री. फुले)');
+            showToast(`मा. भाऊंचा अभिप्राय सेव्ह झाला: "${val}"`);
+        }
+
+        function sendWish(idx) {
+            birthdays[idx].wished = true;
+            addAuditLog('Edit', 'वाढदिवसाच्या शुभेच्छा', `${birthdays[idx].name} यांना शुभेच्छा संदेश पाठवला`, 'PA-06 (श्री. फुले)');
+            renderBirthdays();
+            showToast(`${birthdays[idx].name} यांना वाढदिवसाच्या शुभेच्छा पाठवल्या!`);
+        }
+
+        function renderBirthdays() {
+            document.getElementById('birthdaysGrid').innerHTML = birthdays.map((b, i) => `
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-sm text-[#431407]">${b.name}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${b.role}</p>
+                    </div>
+                    <button onclick="sendWish(${i})" class="${b.wished ? 'bg-green-100 text-[#14532D] border border-green-200' : 'saffron-gradient text-white'} text-xs font-bold px-3.5 py-2 rounded-xl shrink-0 transition flex items-center gap-1.5">
+                        <i class="fas ${b.wished ? 'fa-check' : 'fa-gift'}"></i> ${b.wished ? 'पाठवल्या' : 'शुभेच्छा'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function submitPaHandover(e) {
+            e.preventDefault();
+            const title = document.getElementById('hoTitle').value.trim();
+            const from = document.getElementById('hoFrom').value;
+            const to = document.getElementById('hoTo').value;
+            const newId = 'HO-' + (101 + handoverLog.length);
+            handoverLog.unshift({ id: newId, title, from, to, status: 'पाठपुरावा सुरू' });
+            addAuditLog('Handover', 'PA Handover', `${newId}: "${title}" फाइल ${from} कडून ${to} कडे हस्तांतरित केली`, from);
+            renderHandover();
+            e.target.reset();
+            document.getElementById('hoTo').selectedIndex = 1;
+            showToast('PA Handover यशस्वीरित्या नोंदवले गेले!');
+        }
+
+        function renderHandover() {
+            document.getElementById('paHandoverTableBody').innerHTML = handoverLog.map(h => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="p-3 font-bold text-[#14532D]">${h.id}</td>
+                    <td class="p-3 font-semibold">${h.title}</td>
+                    <td class="p-3">${h.from}</td>
+                    <td class="p-3 font-bold text-[#EA580C]">${h.to}</td>
+                    <td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-[#C2410C] text-xs font-bold">${h.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function addMeeting(e) {
+            e.preventDefault();
+            const entry = {
+                date: document.getElementById('mtgDate').value.trim(),
+                time: document.getElementById('mtgTime').value.trim(),
+                place: document.getElementById('mtgPlace').value.trim(),
+                subject: document.getElementById('mtgSubject').value.trim(),
+                pa: document.getElementById('mtgPa').value
+            };
+            meetingsList.unshift(entry);
+            addAuditLog('Create', 'बैठक', `${entry.date} (${entry.time}) - "${entry.subject}" (${entry.place}) बैठक नोंदवली`, entry.pa);
+            renderMeetings();
+            e.target.reset();
+            showToast('नवीन बैठक यशस्वीरित्या नोंदवली गेली!');
+        }
+
+        function renderMeetings() {
+            document.getElementById('meetingsTableBody').innerHTML = meetingsList.map(m => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="p-3 font-bold text-[#EA580C] whitespace-nowrap">${m.date}</td>
+                    <td class="p-3 text-slate-600 whitespace-nowrap">${m.time}</td>
+                    <td class="p-3 font-semibold text-[#431407]">${m.place}</td>
+                    <td class="p-3 text-slate-700">${m.subject}</td>
+                    <td class="p-3 font-bold bg-orange-50/40 text-[#C2410C] whitespace-nowrap">${m.pa}</td>
+                </tr>
+            `).join('');
+        }
+
+        function addNewsItem(e) {
+            e.preventDefault();
+            const entry = {
+                date: document.getElementById('newsDate').value.trim(),
+                media: document.getElementById('newsMedia').value.trim(),
+                taluka: document.getElementById('newsTaluka').value,
+                title: document.getElementById('newsTitle').value.trim()
+            };
+            newsList.unshift(entry);
+            addAuditLog('Create', 'बातमी', `${entry.media} (${entry.taluka}) - "${entry.title}" बातमी जोडली`, 'PA-06 (श्री. फुले)');
+            renderNews();
+            e.target.reset();
+            showToast('नवीन बातमी यशस्वीरित्या जोडली गेली!');
+        }
+
+        function renderNews() {
+            document.getElementById('newsCardsGrid').innerHTML = newsList.map(n => `
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 border-t-4 border-t-[#14532D] shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                            <span class="font-bold text-[#14532D] bg-green-50 px-2.5 py-0.5 rounded-full border border-green-200"><i class="fas fa-newspaper mr-1"></i>${n.media}</span>
+                            <span class="text-slate-500 font-semibold">${n.date}</span>
+                        </div>
+                        <h3 class="font-bold text-[#431407] text-sm leading-relaxed">${n.title}</h3>
+                    </div>
+                    <div class="pt-2 border-t border-orange-100 flex items-center justify-between text-xs">
+                        <span class="font-bold text-[#EA580C]"><i class="fas fa-map-marker-alt mr-1"></i>${n.taluka}</span>
+                        <span class="text-[11px] font-semibold text-slate-400">प्रसिद्धी नोंद</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setAuditFilter(filter) {
+            currentAuditFilter = filter;
+            document.querySelectorAll('.audit-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === filter;
+                btn.classList.toggle('bg-[#431407]', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('ring-2', isActive);
+                btn.classList.toggle('ring-[#EA580C]', isActive);
+            });
+            renderAuditLogs();
+        }
+
+        function renderAuditLogs() {
+            const tbody = document.getElementById('auditLogTableBody');
+            if (!tbody) return;
+            const searchTerm = (document.getElementById('auditSearchInput')?.value || '').trim().toLowerCase();
+            const filtered = auditLogs.filter(log => {
+                const matchesFilter = currentAuditFilter === 'all' || log.action === currentAuditFilter;
+                const matchesSearch = !searchTerm ||
+                    log.user.toLowerCase().includes(searchTerm) ||
+                    log.section.toLowerCase().includes(searchTerm) ||
+                    log.description.toLowerCase().includes(searchTerm) ||
+                    log.id.toLowerCase().includes(searchTerm);
+                return matchesFilter && matchesSearch;
+            });
+            document.getElementById('auditCountBadge').textContent = `एकूण नोंदी: ${auditLogs.length}`;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500 text-xs">कोणतीही ऑडिट लॉग नोंद आढळली नाही.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map(log => {
+                let badgeClass = 'bg-slate-100 text-slate-800 border-slate-200';
+                let label = log.action;
+                if (log.action === 'Create') { badgeClass = 'bg-green-100 text-[#14532D] border-green-200'; label = 'जोडले (Create)'; }
+                else if (log.action === 'Edit') { badgeClass = 'bg-orange-100 text-[#C2410C] border-orange-200'; label = 'बदलले (Edit)'; }
+                else if (log.action === 'Delete') { badgeClass = 'bg-red-100 text-red-800 border-red-200'; label = 'हटवले (Delete)'; }
+                else if (log.action === 'Handover') { badgeClass = 'bg-amber-100 text-amber-800 border-amber-200'; label = 'हस्तांतरण (Handover)'; }
+                return `
+                    <tr class="hover:bg-orange-50/40 transition">
+                        <td class="p-3 font-bold text-[#431407]">${log.id}</td>
+                        <td class="p-3 text-slate-500 text-xs whitespace-nowrap">${log.time}</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${badgeClass} whitespace-nowrap">${label}</span></td>
+                        <td class="p-3 font-semibold text-[#431407]">${log.section}</td>
+                        <td class="p-3 text-slate-700">${log.description}</td>
+                        <td class="p-3 font-bold bg-orange-50/40 text-[#C2410C] whitespace-nowrap">${log.user}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== INITIAL RENDER ====================
+        function renderAll() {
+            populatePaSelects();
+            renderUrgentItems();
+            renderAutoNivedan();
+            renderAssurances();
+            renderVisitors();
+            renderFollowUps();
+            renderBirthdays();
+            renderHandover();
+            renderMeetings();
+            renderNews();
+            renderAuditLogs();
+
+            document.getElementById('dashPaOverviewList').innerHTML = paList.slice(0, 4).map(p => `
+                <div class="p-2.5 rounded-xl bg-[#FFF5EB] border border-orange-100 flex items-center justify-between gap-2">
+                    <div class="min-w-0 truncate"><strong class="text-[#EA580C]">${p.code}</strong> <span class="font-bold text-[#431407]">${p.name}</span><span class="text-slate-500 ml-1">• ${p.area}</span></div>
+                    <span class="text-[10px] font-bold text-[#14532D] bg-green-50 px-2 py-0.5 rounded-full border border-green-200 shrink-0">${p.completed}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('vikaskameTableBody').innerHTML = vikaskameList.map(v => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="p-3 font-bold text-[#14532D]">${v.code}</td>
+                    <td class="p-3 font-semibold">${v.area}</td>
+                    <td class="p-3">${v.dept}</td>
+                    <td class="p-3 font-bold text-[#431407]">${v.title}</td>
+                    <td class="p-3 bg-[#FFF5EB] font-semibold text-[#7C2D12]">${v.leader}</td>
+                    <td class="p-3 bg-orange-50/50 font-bold text-[#C2410C]">${v.pa}</td>
+                    <td class="p-3 font-bold text-[#14532D]">${v.budget}</td>
+                    <td class="p-3"><span class="px-2.5 py-0.5 rounded-full ${v.status==='पूर्ण'?'bg-green-100 text-[#14532D]':v.status==='सुरू'?'bg-orange-100 text-[#C2410C]':'bg-amber-100 text-amber-800'} text-xs font-bold">${v.status}</span></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('specialFilesGrid').innerHTML = specialFiles.map(f => `
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 border-t-4 border-t-[#EA580C] shadow-sm space-y-2">
+                    <div class="flex justify-between text-xs"><span class="font-bold text-[#EA580C]">${f.id}</span><span class="text-slate-400">अपडेट: ${f.updated}</span></div>
+                    <h3 class="font-extrabold text-[#431407]">${f.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 bg-[#FFF5EB] p-3 rounded-2xl border border-orange-100 leading-relaxed"><strong>अद्ययावत समरी:</strong> ${f.summary}</p>
+                    <p class="text-xs font-bold text-[#14532D]">जबाबदार: ${f.pa}</p>
+                </div>
+            `).join('');
+
+            const renderInv = (list, type) => list.map((inv, idx) => `
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 shadow-sm space-y-3">
+                    <div>
+                        <span class="text-xs font-bold text-[#EA580C]">${inv.date} • ${inv.place}</span>
+                        <h3 class="font-bold text-[#431407] mt-1">${inv.title}</h3>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">मा. भाऊंचा अभिप्राय (Decision):</label>
+                        <select onchange="updateInviteRemark('${type}', ${idx}, this.value)" class="w-full px-3 py-2 text-xs font-bold rounded-xl border bg-[#FFF5EB] border-orange-200">
+                            <option ${inv.remark==='मा. भाऊ स्वतः जातील'?'selected':''}>मा. भाऊ स्वतः जातील</option>
+                            <option ${inv.remark==='PA जातील'?'selected':''}>PA जातील</option>
+                            <option ${inv.remark==='शुभेच्छा संदेश पाठवावा'?'selected':''}>शुभेच्छा संदेश पाठवावा</option>
+                        </select>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('invitations-sub-public').innerHTML = renderInv(publicInvites, 'public');
+            document.getElementById('invitations-sub-private').innerHTML = renderInv(privateInvites, 'private');
+
+            document.getElementById('paDutiesGrid').innerHTML = paList.map(p => `
+                <div class="bg-white p-5 rounded-3xl border border-orange-200 border-t-4 border-t-[#EA580C] shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-extrabold bg-[#EA580C] text-white px-2.5 py-0.5 rounded-lg">${p.code}</span>
+                            <span class="text-[11px] font-bold bg-green-50 text-[#14532D] border border-green-200 px-2 py-0.5 rounded-lg">पूर्ण: ${p.completed}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-[#431407] mt-2">${p.name}</h3>
+                        <p class="text-xs font-semibold text-[#14532D] mt-0.5"><i class="fas fa-map-marker-alt mr-1"></i>${p.area}</p>
+                        <p class="text-xs text-slate-600 bg-[#FFF5EB] p-2.5 rounded-xl border border-orange-100 mt-3">${p.role}</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-orange-100 flex justify-between text-xs font-bold">
+                        <span class="text-red-600">प्रलंबित: ${p.pending}</span>
+                        <span class="text-[#14532D]">निकाली: ${p.completed}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== CHART.JS INITIALIZERS ====================
+        function initNivedanStats() {
+            if (chartInstances.nivDept) return;
+            chartInstances.nivDept = new Chart(document.getElementById('nivDeptChart'), {
+                type: 'pie',
+                data: { labels: ['आरोग्य (३० - २४%)', 'कृषी (२८ - २३%)', 'नोकरी (२२ - १८%)', 'शिक्षण (१८ - १४%)', 'इतर (२६ - २१%)'], datasets: [{ data: [30, 28, 22, 18, 26], backgroundColor: ['#EA580C','#14532D','#FF9933','#138808','#FDBA74'] }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.nivGender = new Chart(document.getElementById('nivGenderChart'), {
+                type: 'doughnut',
+                data: { labels: ['पुरुष (६२%)', 'स्त्री (३७%)', 'इतर (१%)'], datasets: [{ data: [62, 37, 1], backgroundColor: ['#EA580C','#14532D','#FDBA74'] }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.nivAge = new Chart(document.getElementById('nivAgeChart'), {
+                type: 'bar',
+                data: { labels: ['१८-२५', '२६-४०', '४१-६०', '६०+'], datasets: [{ label: 'निवेदने संख्या', data: [24, 48, 36, 16], backgroundColor: '#EA580C', borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.nivTrend = new Chart(document.getElementById('nivTrendChart'), {
+                type: 'line',
+                data: { labels: ['जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'], datasets: [{ label: 'मासिक निवेदने', data: [18, 24, 19, 26, 22, 31], borderColor: '#138808', backgroundColor: 'rgba(19,136,8,0.12)', fill: true, tension: 0.35 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.nivStatus = new Chart(document.getElementById('nivStatusChart'), {
+                type: 'bar',
+                data: { labels: ['निकाली काढलेले', 'प्रगतीपथावर', 'प्रलंबित'], datasets: [{ label: 'अर्ज संख्या', data: [86, 24, 14], backgroundColor: ['#14532D','#EA580C','#DC2626'], borderRadius: 6 }] },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function initVikasStats() {
+            if (chartInstances.vikTaluka) return;
+            chartInstances.vikTaluka = new Chart(document.getElementById('vikTalukaChart'), {
+                type: 'bar',
+                data: { labels: ['बल्लारपूर', 'मुल', 'पोंभुर्णा', 'चंद्रपूर'], datasets: [{ label: 'मंजूर विकासकामे', data: [118, 96, 74, 66], backgroundColor: ['#EA580C','#14532D','#FF7700','#138808'], borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.vikDept = new Chart(document.getElementById('vikDeptChart'), {
+                type: 'pie',
+                data: { labels: ['PWD रस्ते', 'पाणीपुरवठा', 'ग्रामविकास', 'आरोग्य', 'शिक्षण'], datasets: [{ data: [110, 82, 74, 48, 40], backgroundColor: ['#14532D','#EA580C','#FF9933','#138808','#FDBA74'] }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.vikProgress = new Chart(document.getElementById('vikProgressChart'), {
+                type: 'doughnut',
+                data: { labels: ['पूर्ण (२४८)', 'प्रगतीपथावर (७८)', 'निविदा स्तर (२८)'], datasets: [{ data: [248, 78, 28], backgroundColor: ['#14532D','#EA580C','#FDBA74'] }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.vikBudget = new Chart(document.getElementById('vikBudgetChart'), {
+                type: 'polarArea',
+                data: { labels: ['बल्लारपूर', 'मुल', 'पोंभुर्णा', 'चंद्रपूर'], datasets: [{ label: 'निधी (कोटी ₹)', data: [64.5, 48.2, 39.7, 33.0], backgroundColor: ['rgba(234,88,12,0.75)','rgba(20,83,45,0.75)','rgba(255,119,0,0.75)','rgba(19,136,8,0.75)'] }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.vikYear = new Chart(document.getElementById('vikYearChart'), {
+                type: 'line',
+                data: { labels: ['२०२२', '२०२३', '२०२४', '२०२५', '२०२६'], datasets: [{ label: 'पूर्ण झालेली कामे', data: [42, 68, 95, 165, 248], borderColor: '#EA580C', backgroundColor: 'rgba(234,88,12,0.12)', fill: true, tension: 0.35 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function initVisitorStats() {
+            if (chartInstances.visTaluka) return;
+            chartInstances.visTaluka = new Chart(document.getElementById('visTalukaChart'), {
+                type: 'bar',
+                data: { labels: ['बल्लारपूर', 'मुल', 'पोंभुर्णा', 'चंद्रपूर'], datasets: [{ label: 'अभ्यागत संख्या', data: [18, 11, 7, 6], backgroundColor: '#14532D', borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+            chartInstances.visPurpose = new Chart(document.getElementById('visPurposeChart'), {
+                type: 'pie',
+                data: { labels: ['वैद्यकीय मदत', 'रस्ते/पाणी तक्रार', 'नोकरी/शिक्षण', 'इतर भेट'], datasets: [{ data: [14, 16, 7, 5], backgroundColor: ['#14532D','#EA580C','#FF9933','#138808'] }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        window.onload = renderAll;
+    </script>
+</body>
+</html>
