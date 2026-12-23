@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय — ई-ऑफिस पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --saffron: #ea580c;
+      --saffron-deep: #c2410c;
+      --green: #14532d;
+      --green-mid: #15803d;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 45%, #f0fdf4 100%);
+      color: #1f2937;
+    }
+    .portal-header {
+      background: linear-gradient(115deg, #ff7700 0%, #ea580c 58%, #14532d 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .filigree-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .nav-btn.active {
+      background: #ea580c;
+      color: #ffffff;
+      border-bottom: 3px solid #14532d;
+    }
+    .footer-silhouette {
+      background: linear-gradient(90deg, #14532d 0%, #166534 55%, #c2410c 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Tricolor Accent -->
+  <div class="h-1.5 w-full flex">
+    <div class="w-[82%] bg-[#ea580c]"></div>
+    <div class="w-[8%] bg-white"></div>
+    <div class="w-[10%] bg-[#14532d]"></div>
+  </div>
+
+  <!-- Official Saffron + Green Header -->
+  <header class="portal-header text-white shadow-lg">
+    <img
+      src="vidhan_bhavan.jpg"
+      alt="विधान भवन"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-luminosity pointer-events-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#ea580c]/95 via-[#c2410c]/90 to-[#14532d]/90 pointer-events-none"></div>
+
+    <svg class="filigree-corner top-0 left-0" viewBox="0 0 100 100" fill="none">
+      <path d="M0 0 H90 C45 0 0 45 0 90 Z" fill="#fff7ed"/>
+      <circle cx="22" cy="22" r="14" stroke="#fff7ed" stroke-width="2"/>
+    </svg>
+    <svg class="filigree-corner bottom-0 right-0 rotate-180" viewBox="0 0 100 100" fill="none">
+      <path d="M0 0 H90 C45 0 0 45 0 90 Z" fill="#fff7ed"/>
+    </svg>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-orange-100 shrink-0 ring-2 ring-[#14532d] flex items-center justify-center">
+            <img
+              src="sudhir_bhau.jpg"
+              alt="मा. श्री. सुधीर भाऊ मुनगंटीवार"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top"
+            />
+            <span class="hidden w-full h-full items-center justify-center text-[#ea580c] text-2xl"><i class="fa-solid fa-landmark-dome"></i></span>
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-semibold bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full mb-1">
+              आमदार • बल्लारपूर विधानसभा क्षेत्र
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+              मा. श्री. सुधीर भाऊ मुनगंटीवार जनसंपर्क कार्यालय
+            </h1>
+            <p class="text-xs sm:text-sm text-orange-50 flex flex-wrap items-center gap-2 mt-0.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#4ade80]"></span>
+              <span>जि. चंद्रपूर</span>
+              <span>•</span>
+              <span class="font-semibold">बल्लारपूर • मुल • पोंभुर्णा • चंद्रपूर</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-orange-900/60 text-sm"></i>
+            <input id="globalSearch" type="text" placeholder="नोंदी शोधा..."
+              class="pl-9 pr-3 py-2 rounded-lg bg-white/95 text-gray-900 text-sm w-44 sm:w-56 focus:outline-none focus:ring-2 focus:ring-[#14532d]" />
+          </div>
+
+          <button id="bellBtn" class="relative bg-white text-[#14532d] px-3 py-2 rounded-lg shadow hover:bg-orange-50 transition" title="अतातडीच्या सूचना">
+            <i class="fa-solid fa-bell"></i>
+            <span id="unreadBadge" class="absolute -top-1.5 -right-1.5 bg-[#14532d] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+          </button>
+
+          <button id="openLoginBtn" class="bg-[#14532d] hover:bg-[#166534] text-white px-3.5 py-2 rounded-lg text-sm font-semibold border border-white/30 flex items-center gap-2 transition">
+            <i class="fa-solid fa-user-shield"></i>
+            <span id="currentUserLabel">लॉगिन / PA-01</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Strip (14 Tabs) -->
+  <nav id="tabNav" class="bg-[#fff2e6] border-b-2 border-[#14532d] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 py-2 flex gap-1.5 overflow-x-auto" id="tabButtons"></div>
+  </nav>
+
+  <!-- Active Tab Indicator Bar -->
+  <div class="bg-white border-b border-orange-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="text-xs uppercase tracking-wider font-semibold text-[#14532d] bg-green-100 px-2 py-0.5 rounded">
+          सध्या उघडलेला विभाग
+        </span>
+        <span id="activeTabLabel" class="font-bold text-[#c2410c] flex items-center gap-2"></span>
+      </div>
+      <div class="text-xs text-gray-600" id="recordCounter"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex-1" id="appContent"></main>
+
+  <!-- Footer with Silhouette -->
+  <footer class="footer-silhouette text-white mt-10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved text-orange-300"></i>
+        <span>जनसंपर्क कार्यालय • बल्लारपूर • मुल • पोंभुर्णा • चंद्रपूर</span>
+      </div>
+      <div class="text-orange-100">ऑडिट लॉग व ई-ऑफिस समन्वय प्रणाली सक्रिय</div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 border-t-4 border-[#ea580c] shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-[#14532d] flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-[#ea580c]"></i> कार्यालय लॉगिन
+        </h3>
+        <button id="closeLoginBtn" class="text-gray-500 hover:text-gray-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">स्वीय सहाय्यक / अधिकारी निवडा</label>
+          <select id="loginPaSelect" class="w-full border rounded-lg px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">भूमिका</label>
+          <select id="loginRoleSelect" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="कार्यालय प्रमुख">कार्यालय प्रमुख</option>
+            <option value="स्वीय सहाय्यक (PA)">स्वीय सहाय्यक (PA)</option>
+            <option value="पदाधिकारी समन्वयक">पदाधिकारी समन्वयक</option>
+          </select>
+        </div>
+        <button id="confirmLoginBtn" class="w-full bg-[#14532d] hover:bg-[#166534] text-white py-2.5 rounded-lg font-semibold text-sm">
+          लॉगिन निश्चित करा
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#14532d] text-white px-4 py-2.5 rounded-lg shadow-lg text-sm hidden z-50 border-l-4 border-[#ea580c]"></div>
+
+  <script>
+    const TABS = [
+      { id: "overview", label: "मुख्य आढावा", icon: "fa-gauge-high" },
+      { id: "nivedan", label: "निवेदने", icon: "fa-file-lines" },
+      { id: "vikaskame", label: "३५४ विकासकामे", icon: "fa-helmet-safety" },
+      { id: "visitors", label: "अभ्यागत नोंदवही", icon: "fa-users" },
+      { id: "assurances", label: "मा. भाऊंची आश्वासने", icon: "fa-handshake" },
+      { id: "files", label: "विशेष फाइल्स", icon: "fa-folder-open" },
+      { id: "adhiveshan", label: "अधिवेशन ट्रॅकर", icon: "fa-landmark" },
+      { id: "reminders", label: "फॉलो-अप रिमाइंडर", icon: "fa-clock" },
+      { id: "invitations", label: "निमंत्रणे", icon: "fa-envelope-open-text" },
+      { id: "pas", label: "१२ PA कार्यविभागणी", icon: "fa-id-badge" },
+      { id: "daure", label: "दौरे व क्षेत्रभेटी", icon: "fa-route" },
+      { id: "birthdays", label: "वाढदिवस नोंदवही", icon: "fa-cake-candles" },
+      { id: "handover", label: "PA Handover", icon: "fa-right-left" },
+      { id: "audit", label: "ऑडिट लॉग रिपोर्ट", icon: "fa-shield-halved" }
+    ];
+
+    const TALUKAS = ["बल्लारपूर", "मुल", "पोंभुर्णा", "चंद्रपूर"];
+
+    const PAS = Array.from({ length: 12 }, (_, i) => {
+      const surnames = ["पाटील", "देशमुख", "कुलकर्णी", "जाधव", "गावंडे", "चव्हाण", "मोरे", "शिंदे", "नाईक", "राऊत", "बोबडे", "वैद्य"];
+      const desks = ["आरोग्य व CMRF", "सार्वजनिक बांधकाम", "जलसंपदा व सिंचन", "शिक्षण व वसतिगृह", "वन व पर्यावरण", "महसूल व पुनर्वसन", "ऊर्जा व महावितरण", "नगरपालिका व पाणी", "कृषी व महामंडळ", "क्रीडा व सांस्कृतिक", "अधिवेशन समन्वय", "प्रसिद्धी व माध्यम"];
+      const code = `PA-${String(i + 1).padStart(2, "0")}`;
+      return { code, name: `श्री. ${surnames[i]}`, desk: desks[i], taluka: TALUKAS[i % 4] };
+    });
+
+    const makeTen = (prefix, builder) => Array.from({ length: 10 }, (_, i) => builder(i, `${prefix}-${String(i + 1).padStart(2, "0")}`));
+
+    const state = {
+      activeTab: "overview",
+      daureSubTab: "daure",
+      currentUser: "PA-01 (श्री. पाटील)",
+      unreadAlerts: 3,
+      nivedan: makeTen("NIV", (i, id) => ({
+        id,
+        applicant: `अर्जदार ${i + 1} (${["पाटील", "देशमुख", "कुलकर्णी", "जाधव", "चव्हाण"][i % 5]})`,
+        subject: `प्रकरण क्र. ${101 + i} — ${["रस्ता दुरुस्ती", "CMRF वैद्यकीय मदत", "वीज ट्रान्सफॉर्मर", "पाणीपुरवठा योजना", "शाळा वर्गखोली"][i % 5]}`,
+        taluka: TALUKAS[i % 4],
+        pa: PAS[i % 12].code,
+        status: ["प्रलंबित", "सुरू", "पूर्ण"][i % 3]
+      })),
+      vikaskame: makeTen("VK", (i, id) => ({
+        id,
+        work: `विकासकाम ${i + 1} — ${["सिमेंट रस्ता", "पुलाचे बांधकाम", "प्राथमिक आरोग्य केंद्र", "सभागृह विस्तार", "बंधारा दुरुस्ती"][i % 5]}`,
+        taluka: TALUKAS[i % 4],
+        padadhikari: `पदाधिकारी ${["शर्मा", "वर्मा", "जोशी", "काळे"][i % 4]}`,
+        amount: `${(18 + i * 7)} लक्ष`,
+        status: ["पूर्ण", "सुरू", "मंजूर"][i % 3]
+      })),
+      visitors: makeTen("VIS", (i, id) => ({
+        id,
+        name: `अभ्यागत ${i + 1} (${["नाईक", "राऊत", "मोरे", "शिंदे"][i % 4]})`,
+        taluka: TALUKAS[i % 4],
+        purpose: `शिष्टमंडळ भेट — ${["महसूल", "आरोग्य", "शिक्षण", "वनहक्क"][i % 4]} विषय`,
+        pa: PAS[(i + 2) % 12].code,
+        time: `${9 + (i % 8)}:30`
+      })),
+      assurances: makeTen("AS", (i, id) => ({
+        id,
+        promise: `आश्वासन ${i + 1} — ${["रुग्णवाहिका सेवा", "उपकेंद्र दर्जावाढ", "बस फेरी सुरू करणे", "उद्यान विकसित करणे", "महाविद्यालयीन मैदान"][i % 5]}`,
+        place: `${TALUKAS[i % 4]} मुख्य चौक / सभागृह`,
+        dateTime: `2026-12-${String(10 + i).padStart(2, "0")} 11:00`,
+        status: ["पूर्ण", "सुरू", "प्रलंबित"][i % 3],
+        pa: PAS[i % 12].code
+      })),
+      files: makeTen("FILE", (i, id) => ({
+        id,
+        title: `विशेष संचिका ${i + 1} — धोरणात्मक प्रस्ताव`,
+        dept: ["महसूल", "PWD", "आरोग्य", "वन विभाग"][i % 4],
+        pa: PAS[i % 12].code,
+        summary: "अंतिम मान्यतेसाठी मंत्रालयाकडे पाठवलेला अहवाल."
+      })),
+      adhiveshan: makeTen("ADH", (i, id) => ({
+        id,
+        type: i % 2 === 0 ? "लक्षवेधी सूचना" : "तारांकित प्रश्न",
+        subject: `अधिवेशन विषय ${i + 1} — ${TALUKAS[i % 4]} क्षेत्रातील प्रश्न`,
+        session: "हिवाळी अधिवेशन २०२६",
+        status: ["सादर", "उत्तर प्राप्त", "प्रलंबित"][i % 3]
+      })),
+      reminders: makeTen("FL", (i, id) => ({
+        id,
+        topic: `फॉलो-अप प्रकरण ${i + 1} — आढावा नोंद`,
+        pa: PAS[i % 12].code,
+        date: `2026-12-${String(24 + (i % 6)).padStart(2, "0")}`,
+        time: `${10 + (i % 7)}:00`
+      })),
+      invitations: makeTen("INV", (i, id) => ({
+        id,
+        category: i % 2 === 0 ? "सार्वजनिक" : "खासगी",
+        event: `कार्यक्रम ${i + 1} — ${["उद्घाटन", "सत्कार", "शिबिर", "संमेलन"][i % 4]}`,
+        place: TALUKAS[i % 4],
+        pa: PAS[i % 12].code
+      })),
+      daure: makeTen("DR", (i, id) => ({
+        id,
+        title: `क्षेत्रभेट दौरा ${i + 1} — ${TALUKAS[i % 4]} विकासकामे आढावा व संपर्क दौरा`,
+        date: `2026-12-${String(12 + i).padStart(2, "0")}`,
+        place: `${TALUKAS[i % 4]} ग्रामीण/मुख्य परिसर`,
+        pa: PAS[i % 12].code
+      })),
+      baithak: makeTen("BT", (i, id) => ({
+        id,
+        title: `समन्वय बैठक ${i + 1} — अधिकारी व पदाधिकारी चर्चा`,
+        date: `2026-12-${String(14 + i).padStart(2, "0")}`,
+        place: `${TALUKAS[i % 4]} विश्रामगृह`,
+        pa: PAS[(i + 1) % 12].code
+      })),
+      batmi: makeTen("NEWS", (i, id) => ({
+        id,
+        headline: `बातमी ${i + 1} — ${TALUKAS[i % 4]} क्षेत्रात विकासकामांना गती`,
+        media: ["लोकमत", "सकाळ", "महाराष्ट्र टाइम्स", "तरुण भारत"][i % 4],
+        date: `2026-12-${String(15 + i).padStart(2, "0")}`
+      })),
+      birthdays: makeTen("BD", (i, id) => ({
+        id,
+        name: `मान्यवर ${i + 1} (${["देशमुख", "पाटील", "कुलकर्णी", "बोबडे"][i % 4]})`,
+        role: i % 2 === 0 ? "पदाधिकारी" : "सामाजिक कार्यकर्ते",
+        taluka: TALUKAS[i % 4],
+        date: `${String(20 + i).padStart(2, "0")}-12`
+      })),
+      handover: makeTen("HO", (i, id) => ({
+        id,
+        fromPa: PAS[i % 12].code,
+        toPa: PAS[(i + 1) % 12].code,
+        note: `प्रकरण ${id} व संचिका हस्तांतरण पूर्ण`,
+        time: `2026-12-23 ${9 + i}:15`
+      })),
+      audit: makeTen("AUD", (i, id) => ({
+        id,
+        action: ["Create", "Edit", "Delete", "Handover"][i % 4],
+        module: ["निवेदने", "आश्वासने", "फॉलो-अप", "PA Handover"][i % 4],
+        detail: `नोंद ${id} वर ${state.currentUser} यांनी कृती केली`,
+        time: `2026-12-23 ${10 + i}:05`
+      }))
+    };
+
+    const showToast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    };
+
+    const logAudit = (action, module, detail) => {
+      state.audit.unshift({
+        id: `AUD-${Date.now().toString().slice(-4)}`,
+        action,
+        module,
+        detail: `${detail} (${state.currentUser})`,
+        time: new Date().toLocaleString("mr-IN")
+      });
+    };
+
+    const renderTabs = () => {
+      const wrap = document.getElementById("tabButtons");
+      wrap.innerHTML = TABS.map(t => `
+        <button data-tab="${t.id}" class="nav-btn shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition ${state.activeTab === t.id ? "active shadow" : "text-gray-800 hover:bg-orange-100"}">
+          <i class="fa-solid ${t.icon}"></i>
+          <span>${t.label}</span>
+        </button>
+      `).join("");
+      wrap.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          render();
+        });
+      });
+    };
+
+    const tableHTML = (headers, rows) => `
+      <div class="overflow-x-auto bg-white rounded-xl border border-orange-200 shadow-sm">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[#14532d] text-white">
+            <tr>${headers.map(h => `<th class="px-4 py-3 font-semibold">${h}</th>`).join("")}</tr>
+          </thead>
+          <tbody class="divide-y divide-orange-100">${rows}</tbody>
+        </table>
+      </div>
+    `;
+
+    const fortunerPhotoCard = `
+      <div class="w-full sm:w-56 h-32 rounded-xl overflow-hidden border-2 border-[#14532d]/30 bg-orange-50 shrink-0 shadow-sm flex items-center justify-center">
+        <img src="fortuner_suv.jpg" alt="पांढरी फॉर्च्युनर SUV" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-center" />
+        <span class="hidden items-center gap-2 text-[#14532d] text-xs font-semibold"><i class="fa-solid fa-car-side text-lg text-[#ea580c]"></i>फॉर्च्युनर SUV</span>
+      </div>
+    `;
+
+    const renderContent = () => {
+      const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+      const tabObj = TABS.find(t => t.id === state.activeTab);
+      document.getElementById("activeTabLabel").innerHTML = `<i class="fa-solid ${tabObj.icon}"></i><span>${tabObj.label}</span>`;
+
+      const container = document.getElementById("appContent");
+      let html = "";
+      let count = 0;
+
+      if (state.activeTab === "overview") {
+        count = 14;
+        html = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 space-y-5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                ${[
+                  ["निवेदने", state.nivedan.length, "fa-file-lines", "border-[#ea580c]"],
+                  ["विकासकामे", "३५४", "fa-helmet-safety", "border-[#14532d]"],
+                  ["अभ्यागत", state.visitors.length, "fa-users", "border-[#ea580c]"],
+                  ["आश्वासने", state.assurances.length, "fa-handshake", "border-[#14532d]"]
+                ].map(([k, v, ic, b]) => `
+                  <div class="bg-white rounded-xl p-4 border-t-4 ${b} shadow-sm">
+                    <div class="flex items-center justify-between text-[#14532d]">
+                      <span class="text-xs font-semibold">${k}</span>
+                      <i class="fa-solid ${ic} text-[#ea580c]"></i>
+                    </div>
+                    <div class="text-2xl font-bold mt-2 text-gray-900">${v}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="bg-white rounded-xl p-5 border border-orange-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold text-[#14532d] bg-green-100 px-2.5 py-0.5 rounded">दौरे व क्षेत्रभेटी</span>
+                  <h2 class="text-lg font-bold text-gray-900 mt-2">बल्लारपूर • मुल • पोंभुर्णा • चंद्रपूर संपर्क मोहीम</h2>
+                  <p class="text-sm text-gray-600 mt-1">प्रत्येक विभागात किमान १० नोंदी, बैठक व बातमी सब-टॅब्स उपलब्ध.</p>
+                </div>
+                ${fortunerPhotoCard}
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-4 border border-orange-200 shadow-sm">
+                  <h3 class="font-bold text-[#14532d] mb-3 text-sm">तालुकानिहाय निवेदन व अभ्यागत</h3>
+                  <canvas id="talukaChart" height="170"></canvas>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-orange-200 shadow-sm">
+                  <h3 class="font-bold text-[#c2410c] mb-3 text-sm">आश्वासने सद्यस्थिती</h3>
+                  <canvas id="statusChart" height="170"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 space-y-4">
+              <div class="bg-[#fff7ed] rounded-xl p-5 border-2 border-[#ea580c]/30 shadow-sm">
+                <h3 class="font-bold text-[#14532d] flex items-center gap-2 mb-3">
+                  <i class="fa-solid fa-id-badge text-[#ea580c]"></i> १२ PA कक्ष सारांश
+                </h3>
+                <div class="space-y-2 max-h-96 overflow-y-auto pr-1">
+                  ${PAS.map(p => `
+                    <div class="bg-white p-2.5 rounded-lg border border-orange-100 flex items-center justify-between text-xs">
+                      <div>
+                        <div class="font-bold text-gray-900">${p.code} (${p.name})</div>
+                        <div class="text-gray-500">${p.desk} • ${p.taluka}</div>
+                      </div>
+                      <span class="bg-green-50 text-[#14532d] font-semibold px-2 py-0.5 rounded border border-green-200">सक्रिय</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </aside>
+          </div>
+        `;
+      } else if (state.activeTab === "nivedan") {
+        const list = state.nivedan.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(
+          ["क्र.", "अर्जदार", "विषय", "तालुका", "PA", "स्थिती", "कृती"],
+          list.map(r => `
+            <tr>
+              <td class="px-4 py-3 font-semibold">${r.id}</td>
+              <td class="px-4 py-3">${r.applicant}</td>
+              <td class="px-4 py-3">${r.subject}</td>
+              <td class="px-4 py-3">${r.taluka}</td>
+              <td class="px-4 py-3">${r.pa}</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs bg-orange-100 text-[#c2410c] font-semibold">${r.status}</span></td>
+              <td class="px-4 py-3 flex gap-2">
+                <button onclick="toggleStatus('${r.id}')" class="text-[#14532d] hover:underline text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteNivedan('${r.id}')" class="text-red-600 hover:underline text-xs"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join("")
+        );
+      } else if (state.activeTab === "vikaskame") {
+        const list = state.vikaskame.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "काम", "तालुका", "पदाधिकारी", "तरतूद", "स्थिती"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.work}</td><td class="px-4 py-3">${r.taluka}</td><td class="px-4 py-3">${r.padadhikari}</td><td class="px-4 py-3">${r.amount}</td><td class="px-4 py-3">${r.status}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "visitors") {
+        const list = state.visitors.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "नाव", "तालुका", "हेतू", "PA", "वेळ"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.name}</td><td class="px-4 py-3">${r.taluka}</td><td class="px-4 py-3">${r.purpose}</td><td class="px-4 py-3">${r.pa}</td><td class="px-4 py-3">${r.time}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "assurances") {
+        const list = state.assurances.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "आश्वासन", "ठिकाण", "दिनांक व वेळ", "स्थिती", "संबंधित PA"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.promise}</td><td class="px-4 py-3">${r.place}</td><td class="px-4 py-3">${r.dateTime}</td><td class="px-4 py-3">${r.status}</td><td class="px-4 py-3">${r.pa}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "files") {
+        const list = state.files.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "संचिका", "विभाग", "PA", "सारांश"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.title}</td><td class="px-4 py-3">${r.dept}</td><td class="px-4 py-3">${r.pa}</td><td class="px-4 py-3">${r.summary}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "adhiveshan") {
+        const list = state.adhiveshan.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = `
+          <div class="bg-white rounded-xl border border-orange-200 shadow-sm overflow-hidden mb-4 grid grid-cols-1 md:grid-cols-3">
+            <img src="vidhan_bhavan.jpg" alt="विधान भवन" onerror="this.style.display='none'" class="h-40 md:h-full w-full object-cover" />
+            <div class="md:col-span-2 p-4 flex flex-col justify-center">
+              <span class="text-xs font-bold text-[#14532d] bg-green-100 px-2.5 py-0.5 rounded w-fit">विधान भवन कामकाज</span>
+              <h3 class="text-lg font-bold text-gray-900 mt-1.5">अधिवेशन प्रश्न, लक्षवेधी व शासन उत्तर समन्वय</h3>
+              <p class="text-sm text-gray-600 mt-1">बल्लारपूर, मुल, पोंभुर्णा व चंद्रपूर क्षेत्रातील प्रलंबित शासन उत्तरांचा दैनंदिन आढावा.</p>
+            </div>
+          </div>
+        ` + tableHTML(["क्र.", "प्रकार", "विषय", "अधिवेशन", "स्थिती"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.type}</td><td class="px-4 py-3">${r.subject}</td><td class="px-4 py-3">${r.session}</td><td class="px-4 py-3">${r.status}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "reminders") {
+        const list = state.reminders.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = `
+          <form id="reminderForm" class="bg-white p-4 rounded-xl border border-orange-200 mb-4 grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <input id="remTopic" required placeholder="फॉलो-अप विषय..." class="sm:col-span-2 border rounded-lg px-3 py-2 text-sm" />
+            <select id="remPa" class="border rounded-lg px-3 py-2 text-sm">${PAS.map(p => `<option value="${p.code}">${p.code} (${p.name})</option>`).join("")}</select>
+            <input id="remDate" type="date" required value="2026-12-26" class="border rounded-lg px-3 py-2 text-sm" />
+            <div class="flex gap-2">
+              <input id="remTime" type="time" required value="10:30" class="border rounded-lg px-2 py-2 text-sm w-full" />
+              <button class="bg-[#14532d] text-white px-3 rounded-lg text-sm font-semibold">सेट</button>
+            </div>
+          </form>
+        ` + tableHTML(["क्र.", "विषय", "PA", "दिनांक", "वेळ", "WhatsApp"],
+          list.map(r => `
+            <tr>
+              <td class="px-4 py-3 font-semibold">${r.id}</td>
+              <td class="px-4 py-3">${r.topic}</td>
+              <td class="px-4 py-3">${r.pa}</td>
+              <td class="px-4 py-3">${r.date}</td>
+              <td class="px-4 py-3">${r.time}</td>
+              <td class="px-4 py-3">
+                <button onclick="sendWa('${r.id}')" class="w-8 h-8 rounded-full bg-[#15803d] text-white flex items-center justify-center hover:scale-105 transition" title="Auto WhatsApp Reminder">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </button>
+              </td>
+            </tr>
+          `).join("")
+        );
+      } else if (state.activeTab === "invitations") {
+        const list = state.invitations.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "प्रकार", "कार्यक्रम", "ठिकाण", "PA"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.category}</td><td class="px-4 py-3">${r.event}</td><td class="px-4 py-3">${r.place}</td><td class="px-4 py-3">${r.pa}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "pas") {
+        count = PAS.length;
+        html = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">` + PAS.map(p => `
+          <div class="bg-white p-4 rounded-xl border-l-4 border-[#ea580c] shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-[#14532d]">${p.code} — ${p.name}</span>
+              <span class="text-xs bg-orange-100 text-[#c2410c] px-2 py-0.5 rounded">${p.taluka}</span>
+            </div>
+            <p class="text-sm text-gray-600 mt-2">कार्यविभाग: ${p.desk}</p>
+          </div>
+        `).join("") + `</div>`;
+      } else if (state.activeTab === "daure") {
+        const subButtons = `
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-orange-200 mb-4">
+            <div class="flex gap-2">
+              ${[["daure", "दौरे व क्षेत्रभेटी"], ["baithak", "बैठक"], ["batmi", "बातमी"]].map(([id, lbl]) => `
+                <button data-sub="${id}" class="sub-tab px-4 py-2 rounded-lg text-sm font-semibold ${state.daureSubTab === id ? "bg-[#14532d] text-white" : "bg-orange-50 text-gray-800"}">${lbl}</button>
+              `).join("")}
+            </div>
+            ${fortunerPhotoCard}
+          </div>
+        `;
+        if (state.daureSubTab === "daure") {
+          const list = state.daure.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+          count = list.length;
+          html = subButtons + tableHTML(["क्र.", "तपशील", "दिनांक", "ठिकाण", "PA"], list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.title}</td><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3">${r.place}</td><td class="px-4 py-3">${r.pa}</td></tr>`).join(""));
+        } else if (state.daureSubTab === "baithak") {
+          const list = state.baithak.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+          count = list.length;
+          html = subButtons + tableHTML(["क्र.", "बैठक", "दिनांक", "ठिकाण", "PA"], list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.title}</td><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3">${r.place}</td><td class="px-4 py-3">${r.pa}</td></tr>`).join(""));
+        } else {
+          const list = state.batmi.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+          count = list.length;
+          html = subButtons + tableHTML(["क्र.", "मथळा", "माध्यम", "दिनांक"], list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.headline}</td><td class="px-4 py-3">${r.media}</td><td class="px-4 py-3">${r.date}</td></tr>`).join(""));
+        }
+      } else if (state.activeTab === "birthdays") {
+        const list = state.birthdays.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "नाव", "भूमिका", "तालुका", "दिनांक"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.name}</td><td class="px-4 py-3">${r.role}</td><td class="px-4 py-3">${r.taluka}</td><td class="px-4 py-3">${r.date}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "handover") {
+        const list = state.handover.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "देणारे PA", "घेणारे PA", "नोंद", "वेळ"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3">${r.fromPa}</td><td class="px-4 py-3">${r.toPa}</td><td class="px-4 py-3">${r.note}</td><td class="px-4 py-3">${r.time}</td></tr>`).join("")
+        );
+      } else if (state.activeTab === "audit") {
+        const list = state.audit.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+        count = list.length;
+        html = tableHTML(["क्र.", "कृती", "विभाग", "तपशील", "वेळ"],
+          list.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.id}</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs bg-green-100 text-[#14532d] font-bold">${r.action}</span></td><td class="px-4 py-3">${r.module}</td><td class="px-4 py-3">${r.detail}</td><td class="px-4 py-3">${r.time}</td></tr>`).join("")
+        );
+      }
+
+      container.innerHTML = html;
+      document.getElementById("recordCounter").textContent = `एकूण नोंदी: ${count}`;
+
+      container.querySelectorAll(".sub-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.daureSubTab = btn.dataset.sub;
+          renderContent();
+        });
+      });
+
+      const remForm = document.getElementById("reminderForm");
+      if (remForm) {
+        remForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const newRem = {
+            id: `FL-${state.reminders.length + 1}`,
+            topic: document.getElementById("remTopic").value,
+            pa: document.getElementById("remPa").value,
+            date: document.getElementById("remDate").value,
+            time: document.getElementById("remTime").value
+          };
+          state.reminders.unshift(newRem);
+          logAudit("Create", "फॉलो-अप रिमाइंडर", `${newRem.id} सेट केला`);
+          showToast("ऑटो रिमाइंडर सेट झाला");
+          renderContent();
+        });
+      }
+
+      if (state.activeTab === "overview") {
+        new Chart(document.getElementById("talukaChart"), {
+          type: "bar",
+          data: {
+            labels: TALUKAS,
+            datasets: [{ label: "नोंदी", data: [42, 31, 22, 29], backgroundColor: ["#ea580c", "#14532d", "#f97316", "#166534"] }]
+          },
+          options: { plugins: { legend: { display: false } } }
+        });
+        new Chart(document.getElementById("statusChart"), {
+          type: "doughnut",
+          data: {
+            labels: ["पूर्ण", "सुरू", "प्रलंबित"],
+            datasets: [{ data: [4, 3, 3], backgroundColor: ["#14532d", "#ea580c", "#fdba74"] }]
+          }
+        });
+      }
+    };
+
+    window.toggleStatus = (id) => {
+      const item = state.nivedan.find(x => x.id === id);
+      if (!item) return;
+      const order = ["प्रलंबित", "सुरू", "पूर्ण"];
+      item.status = order[(order.indexOf(item.status) + 1) % order.length];
+      logAudit("Edit", "निवेदने", `${id} स्थिती -> ${item.status}`);
+      showToast(`${id} अद्ययावत केले`);
+      renderContent();
+    };
+
+    window.deleteNivedan = (id) => {
+      state.nivedan = state.nivedan.filter(x => x.id !== id);
+      logAudit("Delete", "निवेदने", `${id} हटवले`);
+      showToast(`${id} हटवले`);
+      renderContent();
+    };
+
+    window.sendWa = (id) => {
+      logAudit("Create", "Auto WhatsApp", `${id} साठी शेड्युल्ड रिमाइंडर सज्ज`);
+      showToast(`${id} साठी ऑटो WhatsApp रिमाइंडर सज्ज`);
+    };
+
+    const render = () => {
+      renderTabs();
+      renderContent();
+    };
+
+    const loginPaSelect = document.getElementById("loginPaSelect");
+    loginPaSelect.innerHTML = PAS.map(p => `<option value="${p.code} (${p.name})">${p.code} (${p.name})</option>`).join("");
+
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginModal").classList.remove("hidden");
+      document.getElementById("loginModal").classList.add("flex");
+    });
+    document.getElementById("closeLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginModal").classList.add("hidden");
+      document.getElementById("loginModal").classList.remove("flex");
+    });
+    document.getElementById("confirmLoginBtn").addEventListener("click", () => {
+      state.currentUser = loginPaSelect.value;
+      document.getElementById("currentUserLabel").textContent = state.currentUser;
+      logAudit("Handover", "लॉगिन", `${state.currentUser} लॉगिन झाले`);
+      document.getElementById("loginModal").classList.add("hidden");
+      document.getElementById("loginModal").classList.remove("flex");
+      showToast("लॉगिन यशस्वी");
+    });
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      state.unreadAlerts = 0;
+      document.getElementById("unreadBadge").textContent = "0";
+      showToast("अतातडीच्या सूचना वाचल्या गेल्या");
+    });
+    document.getElementById("globalSearch").addEventListener("input", renderContent);
+
+    render();
+  </script>
+</body>
+</html>
