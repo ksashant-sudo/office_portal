@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>वेगळा QR कोड जनरेटर व पावती सिस्टीम — श्री सुधीरभाऊ मुनगंटीवार जनसंपर्क कार्यालय</title>
+  <style>
+    :root {
+      --saffron: #ff6b00;
+      --saffron-dark: #e65100;
+      --green: #0b5d3b;
+      --green-dark: #14532d;
+      --bg: #fff8f2;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #fed7aa;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 48%, var(--green) 100%);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.8rem; opacity: 0.94; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .badge-secure {
+      background: rgba(20, 83, 45, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ecfdf5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      background: #fff;
+      color: var(--green-dark);
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.44rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .lang-btn:hover { background: #f0fdf4; }
+
+    .tricolor-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, #ff6b00 0%, #ffffff 35%, #ffffff 65%, #138808 100%);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    /* Demo Switcher Bar */
+    .demo-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .demo-bar-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .demo-chip {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid #fdba74;
+      background: #fff7ed;
+      color: var(--saffron-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .demo-chip:hover { background: #ffedd5; }
+    .demo-chip.active {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: #fff;
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-top: 4px solid var(--green-dark);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+    .card.saffron-top { border-top-color: var(--saffron); }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 0.3rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+    }
+    .btn-primary {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(230, 81, 0, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.04); }
+
+    /* Printable Citizen Receipt */
+    .receipt {
+      border: 2px dashed var(--green-dark);
+      border-radius: 14px;
+      padding: 1.05rem;
+      background: #fff;
+    }
+    .receipt-head {
+      text-align: center;
+      border-bottom: 1.5px solid #e5e7eb;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .receipt-head .office {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .receipt-head .sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .receipt-body {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .qr-box {
+      background: #fff;
+      padding: 10px;
+      border: 2px solid #111827;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    .qr-box svg {
+      width: 118px;
+      height: 118px;
+      display: block;
+    }
+    .receipt-meta {
+      flex: 1;
+      min-width: 175px;
+      font-size: 0.8rem;
+    }
+    .receipt-meta div { margin-bottom: 0.34rem; }
+    .ref-pill {
+      display: inline-block;
+      background: #fff7ed;
+      color: var(--saffron-dark);
+      border: 1px solid #fdba74;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+    }
+    .token-pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--green-dark);
+      border: 1px solid #6ee7b7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+    }
+    .url-preview {
+      margin-top: 0.75rem;
+      background: #f3f4f6;
+      padding: 0.48rem 0.65rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.69rem;
+      word-break: break-all;
+      color: #374151;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+    .btn-action {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-print {
+      background: #fff7ed;
+      border-color: var(--saffron);
+      color: var(--saffron-dark);
+    }
+    .btn-wa {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #fff;
+    }
+    .btn-action:hover {
+      filter: brightness(0.96);
+    }
+
+    /* Citizen Read-Only Status Section */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .status-grid { grid-template-columns: 1fr; }
+    }
+    .cell-card {
+      background: #1e1b4b;
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.15rem;
+      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.22);
+    }
+    .cell-card .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #c7d2fe;
+    }
+    .cell-card .pa-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+    .cell-card .dept {
+      font-size: 0.8rem;
+      color: #e0e7ff;
+      margin-top: 0.25rem;
+    }
+    .cell-card .outward {
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.8rem;
+      color: #86efac;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .masked-summary {
+      background: #fff8f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+    .masked-summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.2rem 0;
+    }
+    .masked-summary span.lbl { color: var(--muted); font-weight: 600; }
+    .masked-summary span.val { font-weight: 800; text-align: right; }
+
+    /* Step-by-Step Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 3px solid #e5e7eb;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -1.96rem;
+      top: 0.25rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #cbd5e1;
+    }
+    .tl-item.done::before {
+      background: #4f46e5;
+      box-shadow: 0 0 0 2px #c7d2fe;
+    }
+    .tl-title { font-size: 0.88rem; font-weight: 800; color: #111827; }
+    .tl-time { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 1px; }
+    .tl-note { font-size: 0.78rem; color: #374151; margin-top: 2px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: none;
+      z-index: 2000;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { display: block; }
+
+    footer {
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding: 1rem;
+      border-top: 1px solid #e5e7eb;
+      background: #fff;
+      margin-top: 1.5rem;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableReceipt, #printableReceipt * { visibility: visible; }
+      #printableReceipt {
+        position: fixed;
+        left: 20px;
+        top: 20px;
+        width: 340px;
+        border: 2px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 id="hdrTitle">श्री सुधीरभाऊ मुनगंटीवार जनसंपर्क कार्यालय</h1>
+        <p id="hdrSub">वेगळा QR कोड जनरेटर व पावती सिस्टीम / Separate QR &amp; Citizen Receipt System</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge-secure" id="hdrBadge">🔒 गोपनीय निवेदने सुरक्षित / Confidential Masked</span>
+        <button type="button" class="lang-btn" id="langToggle">मराठी + English</button>
+      </div>
+    </div>
+  </header>
+  <div class="tricolor-stripe"></div>
+
+  <main class="container">
+    <!-- Demo Receipts Switcher -->
+    <section class="demo-bar">
+      <span class="demo-bar-label" id="demoBarLabel">नमुना पावत्या / Demo Receipts:</span>
+      <div class="demo-chips" id="demoChips"></div>
+    </section>
+
+    <!-- Row 1: Citizen Receipt Generator Form + Printable Receipt -->
+    <section class="grid-2">
+      <!-- Form -->
+      <div class="card saffron-top">
+        <h2 id="formHeading">नवीन निवेदन पावती व युनिक QR / New Receipt &amp; Unique QR</h2>
+        <form id="receiptForm">
+          <div class="form-grid">
+            <div>
+              <label for="applicantInput" id="lblApplicant">निवेदनकर्ता नाव (Applicant Name) *</label>
+              <input type="text" id="applicantInput" required placeholder="उदा. रमेश पाटील" />
+            </div>
+            <div>
+              <label for="talukaInput" id="lblTaluka">तालुका (Taluka) *</label>
+              <select id="talukaInput">
+                <option value="बल्लारपूर|Ballarpur">बल्लारपूर / Ballarpur</option>
+                <option value="मुल|Mul">मुल / Mul</option>
+                <option value="पोंभुर्णा|Pombhurna">पोंभुर्णा / Pombhurna</option>
+                <option value="चंद्रपूर|Chandrapur">चंद्रपूर / Chandrapur</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="subjectInput" id="lblSubject">विषय / श्रेणी (Subject / Category) *</label>
+              <input type="text" id="subjectInput" required placeholder="उदा. शेत रस्ता व कृषी वीज जोडणी निवेदन" />
+            </div>
+            <div>
+              <label for="pinInput" id="lblPin">मोबाइलचे शेवटचे ४ अंक (ऐच्छिक)</label>
+              <input type="text" id="pinInput" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="उदा. 7821" />
+            </div>
+            <div>
+              <label for="dateInput" id="lblDate">दिनांक (Date) *</label>
+              <input type="date" id="dateInput" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="btnGenerate">⚡ नवीन पावती व युनिक QR तयार करा</button>
+        </form>
+      </div>
+
+      <!-- Printable Citizen Receipt Card -->
+      <div class="card">
+        <h2 id="receiptHeading">प्रिंट करण्यायोग्य नागरिक पावती / Printable Citizen Receipt</h2>
+        <div id="printableReceipt" class="receipt">
+          <div class="receipt-head">
+            <div class="office" id="rcOffice">श्री सुधीरभाऊ मुनगंटीवार जनसंपर्क कार्यालय</div>
+            <div class="sub" id="rcSub">अधिकृत निवेदन स्वीकृती पावती व सुरक्षित QR ट्रॅकिंग</div>
+          </div>
+          <div class="receipt-body">
+            <div class="qr-box" id="receiptQrBox"></div>
+            <div class="receipt-meta">
+              <div><strong id="rcRefLbl">संदर्भ क्र.:</strong> <span class="ref-pill" id="rcRefId"></span></div>
+              <div><strong id="rcTokLbl">सुरक्षा टोकन:</strong> <span class="token-pill" id="rcToken"></span></div>
+              <div><strong id="rcNameLbl">अर्जदार (Masked):</strong> <span id="rcMaskedName"></span></div>
+              <div><strong id="rcDateLbl">दिनांक:</strong> <span id="rcDate"></span></div>
+              <div><strong id="rcTalukaLbl">तालुका:</strong> <span id="rcTaluka"></span></div>
+            </div>
+          </div>
+          <div class="url-preview" id="rcUrl"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-action btn-print" onclick="window.print()" id="btnPrint">🖨️ प्रिंट / PDF सेव्ह करा (Print / Save PDF)</button>
+          <button type="button" class="btn-action btn-wa" onclick="shareWhatsApp()" id="btnWa">💬 WhatsApp वर शेअर करा</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Strictly Read-Only Citizen Status View (Scan Simulator) -->
+    <section class="card">
+      <h2>
+        <span id="statusHeading">नागरिक सद्यस्थिती दृश्य (Citizen Status View — Scan Simulator)</span>
+        <span class="badge-secure" style="background: var(--green-dark);" id="statusMaskBadge">🔒 Confidential Masked • Read-Only</span>
+      </h2>
+
+      <div class="status-grid">
+        <!-- Left: Masked Summary & PA Cell Card -->
+        <div>
+          <div class="masked-summary">
+            <div><span class="lbl" id="svLblOffice">कार्यालय:</span><span class="val" id="svOfficeName"></span></div>
+            <div><span class="lbl" id="svLblSubj">विषय:</span><span class="val" id="svSubject"></span></div>
+            <div><span class="lbl" id="svLblName">अर्जदार (Masked):</span><span class="val" id="svMaskedName"></span></div>
+            <div><span class="lbl" id="svLblTaluka">तालुका:</span><span class="val" id="svTaluka"></span></div>
+            <div><span class="lbl" id="svLblRef">संदर्भ क्र.:</span><span class="val" id="svRefId"></span></div>
+          </div>
+
+          <div class="cell-card">
+            <div class="eyebrow" id="svCellEyebrow">जबाबदार कक्ष / Responsible Cell</div>
+            <div class="pa-title" id="svPaTitle"></div>
+            <div class="dept" id="svDeptDesk"></div>
+            <div class="outward">
+              <span id="svOutLbl">जावक क्र. / Outward Ref:</span>
+              <span id="svOutRef"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Step-by-Step Timeline -->
+        <div>
+          <h3 id="svTimelineHeading" style="font-size:0.9rem;font-weight:800;color:var(--green-dark);margin-bottom:0.8rem;">
+            सद्यस्थिती टप्पे / Step-by-Step Status
+          </h3>
+          <div class="timeline" id="svTimeline"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer id="footerNote">
+    * श्री सुधीरभाऊ मुनगंटीवार जनसंपर्क कार्यालय — फक्त नागरिकांसाठी Read-Only मास्क केलेली पावती व QR ट्रॅकिंग प्रणाली (डेमो).
+  </footer>
+
+  <script>
+    let currentLang = "both"; // 'both' | 'mr' | 'en'
+    let seqCounter = 1112;
+
+    // Demo receipts: AWK-2026-1045, JVK-2026-0901, AWK-2026-1112
+    let receipts = [
+      {
+        refId: "AWK-2026-1045",
+        token: "T-9f4k2x",
+        maskedMr: "रमेश ***",
+        maskedEn: "Ramesh ***",
+        talukaMr: "बल्लारपूर",
+        talukaEn: "Ballarpur",
+        subjectMr: "शेत रस्ता व कृषी वीज जोडणी निवेदन",
+        subjectEn: "Farm Road & Agriculture Power Connection",
+        date: "05/12/2026",
+        pin: "7821",
+        paMr: "राजेश (PA-1)",
+        paEn: "Rajesh (PA-1)",
+        deptMr: "कृषी व सहकार कक्ष • Desk: 07172-256069",
+        deptEn: "Agriculture & Cooperation Cell • Desk: 07172-256069",
+        outwardRef: "JVK-2026-0901",
+        steps: [
+          { titleMr: "निवेदन नोंदवले", titleEn: "Application Logged", time: "05/12/2026, 09:45 AM", noteMr: "आवक क्र. AWK-2026-1045 नोंदवून पावती जारी केली.", noteEn: "Logged under AWK-2026-1045 and receipt issued.", done: true },
+          { titleMr: "PA कक्षाकडे वर्ग", titleEn: "Assigned to Cell", time: "05/12/2026, 10:05 AM", noteMr: "कृषी व सहकार कक्षाकडे निवेदन वर्ग करण्यात आले.", noteEn: "Assigned to Agriculture & Cooperation Cell.", done: true },
+          { titleMr: "विभागास पत्र पाठवले", titleEn: "Letter Sent to Dept", time: "05/12/2026, 11:30 AM", noteMr: "जावक क्र. JVK-2026-0901 अन्वये संबंधित विभागास पत्र पाठवले.", noteEn: "Letter sent to concerned department under JVK-2026-0901.", done: true },
+          { titleMr: "अंतिम कार्यवाही पूर्ण", titleEn: "Final Action", time: "प्रतीक्षेत / Awaiting Reply", noteMr: "विभागीय अहवाल प्राप्त होताच येथे अपडेट दिसेल.", noteEn: "Will update once departmental reply is received.", done: false }
+        ]
+      },
+      {
+        refId: "JVK-2026-0901",
+        token: "T-m7r3p8",
+        maskedMr: "सुनीता ***",
+        maskedEn: "Sunita ***",
+        talukaMr: "मुल",
+        talukaEn: "Mul",
+        subjectMr: "प्राथमिक आरोग्य केंद्र रुग्णवाहिका प्रस्ताव",
+        subjectEn: "Primary Health Centre Ambulance Proposal",
+        date: "02/12/2026",
+        pin: "4410",
+        paMr: "अजय (PA-4)",
+        paEn: "Ajay (PA-4)",
+        deptMr: "आरोग्य व CMRF कक्ष • Desk: 07172-256072",
+        deptEn: "Health & CMRF Cell • Desk: 07172-256072",
+        outwardRef: "JVK-2026-0901",
+        steps: [
+          { titleMr: "निवेदन नोंदवले", titleEn: "Application Logged", time: "02/12/2026, 11:10 AM", noteMr: "संदर्भ क्र. JVK-2026-0901 नोंदवून पावती दिली.", noteEn: "Logged under JVK-2026-0901 and receipt issued.", done: true },
+          { titleMr: "PA कक्षाकडे वर्ग", titleEn: "Assigned to Cell", time: "02/12/2026, 11:40 AM", noteMr: "आरोग्य व CMRF कक्षाकडे वर्ग केले.", noteEn: "Assigned to Health & CMRF Cell.", done: true },
+          { titleMr: "विभागास पत्र पाठवले", titleEn: "Letter Sent to Dept", time: "03/12/2026, 02:15 PM", noteMr: "जिल्हा आरोग्य कार्यालयास शिफारस पत्र पाठवले.", noteEn: "Recommendation letter sent to District Health Office.", done: true },
+          { titleMr: "अंतिम कार्यवाही पूर्ण", titleEn: "Final Action", time: "08/12/2026, 04:00 PM", noteMr: "प्रस्ताव मंजूर; कार्यवाही पूर्ण झाली आहे.", noteEn: "Proposal approved; final action completed.", done: true }
+        ]
+      },
+      {
+        refId: "AWK-2026-1112",
+        token: "T-x2v8q5",
+        maskedMr: "प्रकाश ***",
+        maskedEn: "Prakash ***",
+        talukaMr: "पोंभुर्णा",
+        talukaEn: "Pombhurna",
+        subjectMr: "चिंतलधाबा नळ पाणीपुरवठा दुरुस्ती निवेदन",
+        subjectEn: "Chintaldhaba Water Supply Repair Request",
+        date: "10/12/2026",
+        pin: "9034",
+        paMr: "विजय (PA-8)",
+        paEn: "Vijay (PA-8)",
+        deptMr: "पाणीपुरवठा कक्ष • Desk: 07172-256076",
+        deptEn: "Water Supply Cell • Desk: 07172-256076",
+        outwardRef: "JVK-2026-0944",
+        steps: [
+          { titleMr: "निवेदन नोंदवले", titleEn: "Application Logged", time: "10/12/2026, 10:20 AM", noteMr: "आवक क्र. AWK-2026-1112 नोंदवून WhatsApp लिंक पाठवली.", noteEn: "Logged under AWK-2026-1112 and WhatsApp link sent.", done: true },
+          { titleMr: "PA कक्षाकडे वर्ग", titleEn: "Assigned to Cell", time: "10/12/2026, 11:00 AM", noteMr: "पाणीपुरवठा कक्षाकडे निवेदन वर्ग केले.", noteEn: "Assigned to Water Supply Cell.", done: true },
+          { titleMr: "विभागास पत्र पाठवले", titleEn: "Letter Sent to Dept", time: "प्रतीक्षेत / Pending", noteMr: "स्थळ पाहणी अहवालानंतर पत्र पाठवले जाईल.", noteEn: "Letter will be dispatched after site inspection.", done: false },
+          { titleMr: "अंतिम कार्यवाही पूर्ण", titleEn: "Final Action", time: "प्रतीक्षेत / Pending", noteMr: "अंतिम अहवालाची प्रतीक्षा आहे.", noteEn: "Awaiting final report.", done: false }
+        ]
+      }
+    ];
+
+    let activeRefId = receipts[0].refId;
+
+    function formatBi(mr, en) {
+      if (currentLang === "mr") return mr;
+      if (currentLang === "en") return en;
+      return `${mr} / ${en}`;
+    }
+
+    function maskFirstName(fullName) {
+      const first = (fullName || "नागरिक").trim().split(/\s+/)[0];
+      return `${first} ***`;
+    }
+
+    function generateToken() {
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+      let t = "T-";
+      for (let i = 0; i < 6; i++) t += chars[Math.floor(Math.random() * chars.length)];
+      return t;
+    }
+
+    // Pure JS/SVG deterministic QR matrix generator (no external library needed)
+    function generateQrSvg(seedStr) {
+      const size = 21;
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash ^= seedStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const nextBit = () => {
+        hash ^= hash << 13;
+        hash ^= hash >>> 17;
+        hash ^= hash << 5;
+        return (hash >>> 0) % 2 === 1;
+      };
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const finderPixel = (r, c) => {
+        const lr = r >= size - 7 ? r - (size - 7) : r;
+        const lc = c >= size - 7 ? c - (size - 7) : c;
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      };
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let dark = false;
+          if (isFinder(r, c)) dark = finderPixel(r, c);
+          else if (r === 6 || c === 6) dark = (r + c) % 2 === 0;
+          else if (
+            (r === 7 && c < 8) || (c === 7 && r < 8) ||
+            (r === 7 && c >= size - 8) || (c === size - 8 && r < 8) ||
+            (r === size - 8 && c < 8) || (c === 7 && r >= size - 8)
+          ) dark = false;
+          else dark = nextBit();
+          if (dark) rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#111827"/>`;
+        }
+      }
+      const vb = size + 4;
+      return `<svg viewBox="0 0 ${vb} ${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code for ${seedStr}">
+        <rect width="${vb}" height="${vb}" fill="#ffffff"/>
+        ${rects}
+      </svg>`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function renderDemoChips() {
+      const wrap = document.getElementById("demoChips");
+      wrap.innerHTML = receipts.map(r => `
+        <button type="button" class="demo-chip ${r.refId === activeRefId ? "active" : ""}" onclick="selectReceipt('${r.refId}')">
+          ${r.refId} (${formatBi(r.talukaMr, r.talukaEn)})
+        </button>
+      `).join("");
+    }
+
+    function selectReceipt(refId) {
+      activeRefId = refId;
+      renderAll();
+    }
+
+    function renderAll() {
+      const rec = receipts.find(r => r.refId === activeRefId) || receipts[0];
+      const officeName = formatBi(
+        "श्री सुधीरभाऊ मुनगंटीवार जनसंपर्क कार्यालय",
+        "Shri Sudhirbhau Mungantiwar Jansampark Karyalay"
+      );
+
+      renderDemoChips();
+
+      // Dynamic Page Title & Static Labels
+      document.title = `${formatBi("वेगळा QR कोड जनरेटर व पावती सिस्टीम", "Separate QR & Citizen Receipt System")} — ${officeName}`;
+      document.getElementById("hdrTitle").textContent = officeName;
+      document.getElementById("rcOffice").textContent = officeName;
+      document.getElementById("svOfficeName").textContent = officeName;
+      document.getElementById("hdrSub").textContent = formatBi(
+        "वेगळा QR कोड जनरेटर व पावती सिस्टीम",
+        "Separate QR Code Generator & Citizen Receipt System"
+      );
+      document.getElementById("demoBarLabel").textContent = formatBi("नमुना पावत्या:", "Demo Receipts:");
+      document.getElementById("formHeading").textContent = formatBi("नवीन निवेदन पावती व युनिक QR", "Generate New Receipt & Unique QR");
+      document.getElementById("receiptHeading").textContent = formatBi("प्रिंट करण्यायोग्य नागरिक पावती", "Printable Citizen Receipt");
+      document.getElementById("statusHeading").textContent = formatBi("नागरिक सद्यस्थिती दृश्य (Scan Simulator)", "Citizen Status View (Scan Simulator)");
+      document.getElementById("svTimelineHeading").textContent = formatBi("सद्यस्थिती टप्पे", "Step-by-Step Status");
+      document.getElementById("btnPrint").textContent = formatBi("🖨️ प्रिंट / PDF सेव्ह करा", "🖨️ Print / Save PDF");
+      document.getElementById("btnWa").textContent = formatBi("💬 WhatsApp वर शेअर करा", "💬 Share on WhatsApp");
+      document.getElementById("footerNote").textContent = `* ${officeName} — ${formatBi(
+        "फक्त नागरिकांसाठी Read-Only मास्क केलेली पावती व QR ट्रॅकिंग प्रणाली (डेमो).",
+        "Citizen-only Read-Only masked receipt & QR tracking system (Demo)."
+      )}`;
+
+      // Receipt Card
+      const trackUrl = `https://jansampark-office.local/track?t=${rec.token}`;
+      document.getElementById("receiptQrBox").innerHTML = generateQrSvg(`${rec.refId}:${rec.token}`);
+      document.getElementById("rcRefId").textContent = rec.refId;
+      document.getElementById("rcToken").textContent = rec.token;
+      document.getElementById("rcMaskedName").textContent = formatBi(rec.maskedMr, rec.maskedEn);
+      document.getElementById("rcDate").textContent = rec.date;
+      document.getElementById("rcTaluka").textContent = formatBi(rec.talukaMr, rec.talukaEn);
+      document.getElementById("rcUrl").textContent = trackUrl;
+
+      // Read-Only Citizen Status View (Scan Simulator)
+      document.getElementById("svSubject").textContent = formatBi(rec.subjectMr, rec.subjectEn);
+      document.getElementById("svMaskedName").textContent = formatBi(rec.maskedMr, rec.maskedEn);
+      document.getElementById("svTaluka").textContent = formatBi(rec.talukaMr, rec.talukaEn);
+      document.getElementById("svRefId").textContent = rec.refId;
+      document.getElementById("svPaTitle").textContent = formatBi(rec.paMr, rec.paEn);
+      document.getElementById("svDeptDesk").textContent = formatBi(rec.deptMr, rec.deptEn);
+      document.getElementById("svOutRef").textContent = rec.outwardRef;
+
+      document.getElementById("svTimeline").innerHTML = rec.steps.map(s => `
+        <div class="tl-item ${s.done ? "done" : ""}">
+          <div class="tl-title">${formatBi(s.titleMr, s.titleEn)}</div>
+          <div class="tl-time">${s.time}</div>
+          <div class="tl-note">${formatBi(s.noteMr, s.noteEn)}</div>
+        </div>
+      `).join("");
+    }
+
+    function shareWhatsApp() {
+      const rec = receipts.find(r => r.refId === activeRefId);
+      if (!rec) return;
+      const msg =
+        `श्री सुधीरभाऊ मुनगंटीवार जनसंपर्क कार्यालय\n` +
+        `Shri Sudhirbhau Mungantiwar Jansampark Karyalay\n` +
+        `निवेदन पावती (Confidential Masked)\n` +
+        `संदर्भ क्र. / Ref ID: ${rec.refId}\n` +
+        `सुरक्षा टोकन / Token: ${rec.token}\n` +
+        `सद्यस्थिती लिंक / Track Link: https://jansampark-office.local/track?t=${rec.token}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    document.getElementById("receiptForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("applicantInput").value.trim();
+      const [talukaMr, talukaEn] = document.getElementById("talukaInput").value.split("|");
+      const subject = document.getElementById("subjectInput").value.trim();
+      const pin = document.getElementById("pinInput").value.trim();
+      const rawDate = document.getElementById("dateInput").value;
+      const dateFormatted = rawDate
+        ? rawDate.split("-").reverse().join("/")
+        : new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+      seqCounter += 1;
+      const refId = `AWK-2026-${seqCounter}`;
+      const token = generateToken();
+      const masked = maskFirstName(name);
+
+      const newRec = {
+        refId,
+        token,
+        maskedMr: masked,
+        maskedEn: masked,
+        talukaMr,
+        talukaEn,
+        subjectMr: subject,
+        subjectEn: subject,
+        date: dateFormatted,
+        pin,
+        paMr: "राजेश (PA-1)",
+        paEn: "Rajesh (PA-1)",
+        deptMr: "कृषी व सहकार कक्ष • Desk: 07172-256069",
+        deptEn: "Agriculture & Cooperation Cell • Desk: 07172-256069",
+        outwardRef: "प्रतीक्षेत / Pending",
+        steps: [
+          {
+            titleMr: "निवेदन नोंदवले",
+            titleEn: "Application Logged",
+            time: `${dateFormatted}, आत्ताच`,
+            noteMr: `आवक क्र. ${refId} नोंदवून सुरक्षित टोकन ${token} जारी केले.`,
+            noteEn: `Logged under ${refId} with secure token ${token}.`,
+            done: true
+          },
+          { titleMr: "PA कक्षाकडे वर्ग", titleEn: "Assigned to Cell", time: "प्रतीक्षेत / Pending", noteMr: "संबंधित कक्षाकडे पाठवण्याची प्रक्रिया सुरू आहे.", noteEn: "Forwarding to the concerned cell.", done: false },
+          { titleMr: "विभागास पत्र पाठवले", titleEn: "Letter Sent to Dept", time: "प्रतीक्षेत / Pending", noteMr: "विभागीय पत्र तयार झाल्यावर येथे दिसेल.", noteEn: "Will appear once department letter is issued.", done: false },
+          { titleMr: "अंतिम कार्यवाही पूर्ण", titleEn: "Final Action", time: "प्रतीक्षेत / Pending", noteMr: "अंतिम अहवालाची प्रतीक्षा आहे.", noteEn: "Awaiting final action report.", done: false }
+        ]
+      };
+
+      receipts.unshift(newRec);
+      activeRefId = refId;
+      e.target.reset();
+      document.getElementById("dateInput").value = new Date().toISOString().split("T")[0];
+      renderAll();
+      showToast(formatBi(`नवीन पावती तयार: ${refId}`, `New receipt created: ${refId}`));
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "both" ? "mr" : currentLang === "mr" ? "en" : "both";
+      document.getElementById("langToggle").textContent =
+        currentLang === "both" ? "मराठी + English" : currentLang === "mr" ? "मराठी" : "English";
+      renderAll();
+    });
+
+    // Init
+    document.getElementById("dateInput").value = new Date().toISOString().split("T")[0];
+    renderAll();
+  </script>
+</body>
+</html>
